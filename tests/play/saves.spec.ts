@@ -7,7 +7,7 @@ test('progress from the first version of the game still loads', async ({ page })
   });
   await page.reload();
   await page.click('[data-k=linux]');
-  await expect(page.locator('#go')).toHaveText('Continue chapter 1');
+  await expect(page.locator('#go')).toHaveText('Continue chapter 1 of 5');
   await page.click('#go');
   await expect(page.locator('#g')).toHaveText('Find the hidden door code');
 });

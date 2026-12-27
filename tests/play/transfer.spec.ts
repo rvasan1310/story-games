@@ -25,7 +25,7 @@ test('progress moves to another device with a code @phone', async ({ page, brows
   await other.click('#tload');
   await expect(other.locator('#tmsg')).toContainText('Your progress is here');
   await other.click('#tclose');
-  await expect(other.locator('#go')).toHaveText('Start chapter 3');
+  await expect(other.locator('#go')).toHaveText('Start chapter 3 of 5');
   await other.reload();
   await other.click('[data-k=sql]');
   await expect(other.locator('#stats')).toContainText('2/5');

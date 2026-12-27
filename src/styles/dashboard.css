@@ -38,6 +38,22 @@
 #tohub {
   margin-bottom: 14px;
 }
+#dots {
+  display: inline-flex;
+  gap: 7px;
+  margin-left: 14px;
+  vertical-align: middle;
+}
+#dots i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+#dots .on {
+  border-color: var(--glow);
+  background: var(--glow);
+}
 .hero h1 {
   font-size: clamp(38px, 7vw, 52px);
 }

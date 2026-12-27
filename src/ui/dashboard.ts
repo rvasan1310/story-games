@@ -24,15 +24,23 @@ export function showHub() {
       const saved = allSaves.games[g.id];
       const lit = (n: number) => !!saved.done[n]?.length;
       const finished = CHAPTERS.filter(lit).length;
+      // Part 2 counts too, so that players see how much there is.
+      const sequel = sequelOf(g.id);
+      const saves = sequel ? [saved, allSaves.games[sequel.id]] : [saved];
+      const all = saves.length * CHAPTERS.length;
+      const done = saves.reduce(
+        (sum, s) => sum + CHAPTERS.filter((n) => s.done[n]?.length).length,
+        0,
+      );
       const button =
-        finished === 5
+        done === all
           ? 'Finished. Play again'
-          : finished || saved.run?.log?.length
-            ? `Continue (${finished} of 5 done)`
+          : done || saves.some((s) => s.run?.log?.length)
+            ? `Continue (${done} of ${all} done)`
             : 'Start';
       return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
         <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', 'xMidYMin')}</span>
-        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span>${sequelOf(g.id) ? '<span class="parts">Parts 1 and 2</span>' : ''}<span class="cta">${button}</span></span>
+        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${sequel ? '2 parts, ' : ''}${all} chapters</span><span class="cta">${button}</span></span>
       </button>`;
     })
     .join('');
@@ -70,12 +78,15 @@ export function showDashboard() {
   showWhy(finished);
   byId('sh').textContent = game.sheetTitle;
   byId('go').textContent = running
-    ? `Continue chapter ${running.ch}`
+    ? `Continue chapter ${running.ch} of 5`
     : next
-      ? `Start chapter ${next}`
+      ? `Start chapter ${next} of 5`
       : 'Play again from the start';
   byId('go').onclick = () =>
     running ? play(running.ch, running.log, running.carry) : play(next || 1);
+
+  byId('dots').innerHTML = CHAPTERS.map((n) => `<i class="${lit(n) ? 'on' : ''}"></i>`).join('');
+  byId('dots').setAttribute('aria-label', `${finished} of 5 chapters finished`);
 
   byId('stats').innerHTML = [
     [`${finished}/5`, 'chapters finished'],
@@ -98,8 +109,8 @@ export function showDashboard() {
     const label = !open ? 'Locked' : running?.ch === n ? 'Continue' : lit(n) ? 'Replay' : 'Play';
     return `<div class="ch ${open ? '' : 'shut'}"><div>
         <h3>${n}. ${c.name}</h3>
-        <p>${open ? c.line : `Finish chapter ${n - 1} to open this one.`}</p>
-        ${open ? `<ul aria-label="Endings">${endings}</ul>` : ''}
+        <p>${c.line}</p>
+        ${open ? `<ul aria-label="Endings">${endings}</ul>` : `<small>Opens after chapter ${n - 1}</small>`}
       </div><button data-c="${n}" ${open ? '' : 'disabled'}>${label}</button></div>`;
   }).join('');
 

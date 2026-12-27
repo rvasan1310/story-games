@@ -95,7 +95,7 @@ test('all questions wrong still reaches a score, and a chapter can be replayed',
   for (let i = 0; i < 20; i++) await reply(page, false);
   await expect(page.locator('#qend h2')).toHaveText('You know 0 of 10');
   await page.click('[data-play="3"]');
-  await expect(page.locator('#ct')).toHaveText('3. Counting doors');
+  await expect(page.locator('#ct')).toHaveText('Chapter 3 of 5 Counting doors');
   await expect(page.locator('#foot')).toBeVisible();
 });
 
