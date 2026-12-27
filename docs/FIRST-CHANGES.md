@@ -18,13 +18,10 @@ Open `src/games/git/chapters.ts` and find "You climb two hundred steps". Write i
 Open `src/styles/themes.css`. Change `--glow` in `.jungle`, then open the zoo game.
 *You learn: CSS variables. One change shows up in the text, the buttons and the drawings.*
 
-### 3. Remove the "Open every chapter" button
-It is there for testing, and players should not have it. Delete the button in `index.html`, and the code
-that uses it in `src/ui/dashboard.ts`. Search the project for `'all'` to find it all.
-Then run `npm run test:play`. The tests break, because they press that button. That is supposed to happen.
-Read the error, open `tests/play/helpers.ts`, and give the tests another way to unlock chapters
-(hint: set `open: true` in `localStorage`).
-*You learn: finding code, and what tests are for.*
+### 3. Change the tagline, and watch it go live
+Open `index.html` and find "Learn real tech skills by playing". Write it your way. Run `npm test`, commit and push to `main`.
+On GitHub, open the Actions tab and watch the tests run. About a minute later, look at typethestory.com.
+*You learn: how a change on your computer gets to everybody else.*
 
 ### 4. Add a choice
 In any `chapters.ts`, find an `options` list and add a fourth `['Button text', () => { say('What happens.'); }]`.
@@ -63,3 +60,15 @@ Read [ADD-A-CHAPTER.md](ADD-A-CHAPTER.md) and go.
 3. Put `console.log(state)` where you think the problem is.
 4. Try for 15 minutes. Then ask, and say what you tried.
 5. `git diff` shows what you changed. `git restore FILE` undoes it.
+
+## Open every chapter while you are testing
+Players have to finish a chapter to open the next one. To skip that on your own computer, open a game,
+open the browser's console (F12), paste this with the id of your game, and reload the page:
+
+```js
+s = JSON.parse(localStorage.pod7 || '{}');
+s.games = { ...s.games, linux: { ...s.games?.linux, open: true } };
+localStorage.pod7 = JSON.stringify(s);
+```
+
+The ids are the folder names in `src/games`.

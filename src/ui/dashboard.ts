@@ -96,7 +96,6 @@ export function showDashboard() {
       return `<div class="${known ? '' : 'no'}"><dt>${escapeHtml(name)}</dt><dd>${known ? meaning : 'not learned yet'}</dd></div>`;
     })
     .join('');
-  byId('all').textContent = save.open ? 'Lock chapters again' : 'Open every chapter';
   byId('wipe').textContent = 'Erase my progress';
   byId('home').scrollTop = 0;
   sync();
@@ -136,14 +135,6 @@ export function setUpDashboard() {
     const run = save.run;
     if (run?.ch === n && run.log?.length) play(n, run.log, run.carry);
     else play(n);
-  };
-  // Handy while you are testing. Delete this button before a public launch: see docs/FIRST-CHANGES.md
-  byId('all').onclick = () => {
-    save.open = !save.open;
-    writeSave();
-    const scroll = byId('home').scrollTop;
-    showDashboard();
-    byId('home').scrollTop = scroll;
   };
   byId('wipe').onclick = () => {
     if (byId('wipe').textContent !== 'Yes, erase it') {

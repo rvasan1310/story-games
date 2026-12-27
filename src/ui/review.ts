@@ -20,7 +20,7 @@ import { CODE_CHIPS, showScreen } from './screen';
 
 const TRIES = 2;
 
-/** The chapters a review may ask about. "Open every chapter" opens all of the review too. */
+/** The chapters a review may ask about. While testing, `open` opens all of the review too. */
 const chaptersToReview = () =>
   Object.keys(game.chapters)
     .map(Number)

@@ -9,8 +9,13 @@ export async function chooseGame(page: Page, id: string) {
 /** Opens a game's dashboard with every chapter unlocked. */
 export async function openGame(page: Page, id: string) {
   await page.goto('/');
+  await page.evaluate((game) => {
+    const saves = JSON.parse(localStorage.pod7 || '{}');
+    saves.games = { ...saves.games, [game]: { ...saves.games?.[game], open: true } };
+    localStorage.pod7 = JSON.stringify(saves);
+  }, id);
+  await page.reload();
   await chooseGame(page, id);
-  await page.click('#all');
 }
 
 /** Types an answer into whichever input the game uses. */

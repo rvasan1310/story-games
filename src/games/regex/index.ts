@@ -76,8 +76,8 @@ const game: Game = {
   review,
   chapters,
   poster,
-  crop: '520 30 440 400',
-  wideCrop: '430 0 660 460',
+  crop: '564 30 440 400',
+  wideCrop: '440 0 660 460',
   scene,
   forget: { 2: ['rode'], 3: ['other'], 4: ['pell'] },
   /** Quick buttons are signs, not words, so they are typed without spaces around them. */

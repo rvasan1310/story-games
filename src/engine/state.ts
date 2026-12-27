@@ -28,6 +28,7 @@ export const emptySave = (): GameSave => ({
   cmds: [],
   carry: {},
   run: null,
+  /** Opens every chapter. Only for testing: see docs/FIRST-CHANGES.md */
   open: false,
   review: { asked: {}, missed: [], last: null },
 });

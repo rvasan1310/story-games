@@ -95,7 +95,11 @@ const views: Record<string, () => string> = {
 export const scene = () => {
   const { room } = chapter();
   const lit = room === 'shelf' || room === 'sorter';
-  return `<svg viewBox="${wideScreen.matches ? '60 -160 680 822' : '0 0 800 460'}" preserveAspectRatio="xMidYMid slice"><rect y="-700" width="800" height="1800" fill="var(--deep)"/>${lit ? lamp(room === 'shelf' ? 642 : 580) : ''}${views[room]()}</svg>`;
+  // On a computer the picture is half the window. In a tall, narrow one, show more floor and ceiling,
+  // so that nobody at the side is cut off.
+  const height = Math.max(822, (680 * (innerHeight - 60)) / (innerWidth / 2));
+  const view = wideScreen.matches ? `60 ${251 - height / 2} 680 ${height}` : '0 0 800 460';
+  return `<svg viewBox="${view}" preserveAspectRatio="xMidYMid slice"><rect y="-700" width="800" height="1800" fill="var(--deep)"/>${lit ? lamp(room === 'shelf' ? 642 : 580) : ''}${views[room]()}</svg>`;
 };
 
 export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
@@ -103,7 +107,6 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
     [500, 92, -14],
     [1010, 118, 16],
     [1040, 330, -10],
-    [480, 380, 11],
     [640, 66, 7],
     [880, 60, -6],
   ];
@@ -113,5 +116,5 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
       return `<path d="M604 ${206 + n * 30}h${width}" stroke="var(--${lit(n) ? 'glow' : 'mid'})" stroke-width="12" stroke-linecap="round"/>`;
     })
     .join('');
-  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--lit)"/>${back.map(([x, y, turn]) => letter(x, y, 1.5, false, turn)).join('')}<g transform="rotate(-4 750 260)"><rect x="560" y="126" width="380" height="262" rx="8" fill="var(--soft)" opacity=".35" transform="translate(8 12)"/><rect x="560" y="126" width="380" height="262" rx="8" fill="var(--bg)"/><path d="M560 132l190 92 190-92" fill="none" stroke="var(--mid)" stroke-width="6"/><path d="M842 148h74v88h-74z" fill="var(--stamp)"/><path d="M852 158h54v68h-54z" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 6"/><text x="879" y="206" text-anchor="middle" style="font-size:44px;fill:#fff">?</text>${lines}<circle cx="826" cy="214" r="38" fill="none" stroke="var(--ink)" stroke-width="5" opacity=".55"/><path d="M746 200q14-10 28 0t28 0M746 218q14-10 28 0t28 0M746 236q14-10 28 0t28 0" stroke="var(--ink)" stroke-width="5" fill="none" opacity=".55"/></g></svg>`;
+  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--lit)"/>${back.map(([x, y, turn]) => letter(x, y, 1.5, false, turn)).join('')}<g transform="translate(44 0) rotate(-4 750 260)"><rect x="560" y="126" width="380" height="262" rx="8" fill="var(--soft)" opacity=".35" transform="translate(8 12)"/><rect x="560" y="126" width="380" height="262" rx="8" fill="var(--bg)"/><path d="M560 132l190 92 190-92" fill="none" stroke="var(--mid)" stroke-width="6"/><path d="M842 148h74v88h-74z" fill="var(--stamp)"/><path d="M852 158h54v68h-54z" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 6"/><text x="879" y="206" text-anchor="middle" style="font-size:44px;fill:#fff">?</text>${lines}<circle cx="826" cy="214" r="38" fill="none" stroke="var(--ink)" stroke-width="5" opacity=".55"/><path d="M746 200q14-10 28 0t28 0M746 218q14-10 28 0t28 0M746 236q14-10 28 0t28 0" stroke="var(--ink)" stroke-width="5" fill="none" opacity=".55"/></g></svg>`;
 }
