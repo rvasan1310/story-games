@@ -13,8 +13,8 @@
   flex: 1 1 0;
 }
 #hub header img {
-  width: 0.95em;
-  height: 0.95em;
+  width: auto;
+  height: 0.9em;
   margin-right: 0.3em;
   vertical-align: -0.14em;
 }
