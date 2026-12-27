@@ -73,6 +73,7 @@ const game: Game = {
   review,
   chapters,
   poster,
+  showMiddle: true,
   crop: '540 0 460 460',
   wideCrop: '430 0 660 460',
   scene,

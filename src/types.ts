@@ -155,6 +155,8 @@ export interface Game {
   theme: (finished: number) => string;
   /** The big picture. `lit(3)` says whether chapter 3 is finished. */
   poster: (lit: (chapter: number) => boolean, viewBox?: string) => string;
+  /** The front page shows the top of the picture. Set this when the best part is in the middle. */
+  showMiddle?: boolean;
   crop: string;
   wideCrop: string;
   /** The picture beside the terminal, redrawn after every action. */

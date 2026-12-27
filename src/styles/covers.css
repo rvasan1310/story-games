@@ -8,11 +8,11 @@
 
 /* Linux: the ship floats. */
 :is(.game, .hero) .float {
-  animation: float 7s infinite ease-in-out;
+  animation: float 5s infinite ease-in-out;
 }
 @keyframes float {
   50% {
-    transform: translateY(9px);
+    transform: translateY(18px);
   }
 }
 
@@ -43,7 +43,7 @@
 
 /* Networking: windows go off and on again. */
 .window {
-  animation: window 9s infinite;
+  animation: window 6s infinite;
 }
 @keyframes window {
   0%,
@@ -71,46 +71,47 @@
 
 /* SQL: the light in room 313. Slow enough not to flash. */
 .flicker {
-  animation: flicker 7s infinite;
+  animation: flicker 5s infinite;
 }
 @keyframes flicker {
   0%,
-  52%,
-  72%,
+  35%,
+  80%,
   100% {
     opacity: 1;
   }
-  56% {
-    opacity: 0.35;
+  42% {
+    opacity: 0.15;
   }
-  61% {
-    opacity: 0.85;
+  50% {
+    opacity: 0.8;
   }
-  66% {
-    opacity: 0.2;
+  58%,
+  70% {
+    opacity: 0.08;
   }
 }
 
-/* Cybersecurity: the flamingo. */
+/* Cybersecurity: the flamingo. Docker: the elephant breathes. */
 :is(.game, .hero) .bob {
-  animation: bob 4.5s infinite ease-in-out;
+  animation: bob 3.2s infinite ease-in-out;
 }
 @keyframes bob {
   50% {
-    transform: translateY(4px);
+    transform: translateY(10px);
   }
 }
 
 /* Cloud and Python: clouds. Cloud also has candles, once they are lit. */
 .drift {
-  animation: drift 14s infinite ease-in-out;
+  animation: drift 12s infinite ease-in-out;
 }
 .drift.back {
-  animation-delay: -7s;
+  animation-delay: -6s;
 }
 @keyframes drift {
   50% {
-    transform: translateX(26px);
+    transform: translateX(64px);
   }
 }
 .flame {
@@ -124,6 +125,21 @@
   }
   65% {
     transform: scale(1.08, 0.88) rotate(-4deg);
+  }
+}
+
+/* Cloud: the cake is very fresh. */
+.wobble {
+  transform-origin: 768px 310px;
+  animation: wobble 3.4s infinite ease-in-out;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
   }
 }
 
@@ -141,10 +157,10 @@
 
 /* Regex: the letter slides a little. */
 .slide {
-  animation: slide 8s infinite ease-in-out;
+  animation: slide 6s infinite ease-in-out;
 }
 @keyframes slide {
   50% {
-    transform: translate(-10px, 7px);
+    transform: translate(-20px, 12px);
   }
 }

@@ -106,7 +106,7 @@
     position: relative;
     inset: auto;
     display: block;
-    height: 190px;
+    height: clamp(190px, 64vw, 320px);
   }
   .game .txt {
     min-height: 0;

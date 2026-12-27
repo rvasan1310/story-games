@@ -98,7 +98,7 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
   const drops = [...Array(40)]
     .map((_, i) => `M${(i * 149) % 1260} ${(i * 71) % 430}l-10 30`)
     .join('');
-  const rain = `<g class="rain"><path d="${drops}" stroke="var(--soft)" stroke-width="2" opacity=".3"/><path d="${drops}" transform="translate(153 -460)" stroke="var(--soft)" stroke-width="2" opacity=".3"/></g>`;
+  const rain = `<g class="rain"><path d="${drops}" stroke="var(--soft)" stroke-width="2.5" opacity=".55"/><path d="${drops}" transform="translate(153 -460)" stroke="var(--soft)" stroke-width="2.5" opacity=".55"/></g>`;
   return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/>
     <circle cx="930" cy="104" r="58" fill="var(--soft)"/><path d="M930 46a58 58 0 0 1 0 116q26-58 0-116z" fill="var(--lit)"/>
     ${rain}

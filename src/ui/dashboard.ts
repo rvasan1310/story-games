@@ -50,7 +50,7 @@ export function showHub() {
             ? `Continue (${done} of ${all} done)`
             : 'Start';
       return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
-        <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', 'xMidYMin')}</span>
+        <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', g.showMiddle ? 'xMidYMid' : 'xMidYMin')}</span>
         <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${sequel ? '2 parts, ' : ''}${all} chapters</span><span class="cta">${button}</span></span>
       </button>`;
     })

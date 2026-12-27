@@ -32,6 +32,7 @@ const python: Game = {
   review,
   chapters,
   poster,
+  showMiddle: true,
   crop: '520 0 460 460',
   wideCrop: '420 0 640 460',
   scene,
