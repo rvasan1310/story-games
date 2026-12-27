@@ -170,3 +170,13 @@
     margin-top: 12px;
   }
 }
+
+#hub footer small {
+  display: block;
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 14px;
+}
+#hub footer a {
+  color: inherit;
+}
