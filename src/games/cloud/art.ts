@@ -79,7 +79,7 @@ export const scene = () =>
 export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
   const candles = [1, 2, 3, 4, 5].map(
     (n) =>
-      `<path d="M${690 + n * 26} 196v-34" stroke="var(--glow)" stroke-width="8" stroke-linecap="round"/>${lit(n) ? `<path d="M${690 + n * 26} 154q-9-12 0-24 9 12 0 24z" fill="var(--sun)" class="pulse"/>` : ''}`,
+      `<path d="M${690 + n * 26} 196v-34" stroke="var(--glow)" stroke-width="8" stroke-linecap="round"/>${lit(n) ? `<path d="M${690 + n * 26} 154q-9-12 0-24 9 12 0 24z" fill="#ff7f1f" class="flame" style="animation-delay:-${n * 0.37}s"/>` : ''}`,
   );
-  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--sun)"/><circle cx="960" cy="70" r="40" fill="#fff"/>${cloud(470, 110, 0.8)}${cloud(770, 330, 2.1)}${cloud(980, 260, 0.9)}<g transform="translate(768 250)"><path d="M-92-54H92V46H-92z" fill="var(--lit)"/><path d="M-92-54q0-16 16-16H76q16 0 16 16v12q-13 24-26 0-13 28-27 0-13 20-26 0-13 26-27 0-13 20-26 0-13 26-26 0-13 20-26 0z" fill="#fff"/><path d="M-92 4H92" stroke="#fff" stroke-width="10"/><path d="M-120 46h240v14h-240z" fill="var(--ink)"/></g>${candles.join('')}<path d="M0 446h1100v14H0z" fill="var(--ink)"/></svg>`;
+  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--sun)"/><circle cx="960" cy="70" r="40" fill="#fff"/><g class="drift">${cloud(470, 110, 0.8)}${cloud(980, 260, 0.9)}</g><g class="drift back">${cloud(770, 330, 2.1)}</g><g transform="translate(768 250)"><path d="M-92-54H92V46H-92z" fill="var(--lit)"/><path d="M-92-54q0-16 16-16H76q16 0 16 16v12q-13 24-26 0-13 28-27 0-13 20-26 0-13 26-27 0-13 20-26 0-13 26-26 0-13 20-26 0z" fill="#fff"/><path d="M-92 4H92" stroke="#fff" stroke-width="10"/><path d="M-120 46h240v14h-240z" fill="var(--ink)"/></g>${candles.join('')}<path d="M0 446h1100v14H0z" fill="var(--ink)"/></svg>`;
 }

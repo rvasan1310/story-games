@@ -13,6 +13,17 @@ const CHAPTERS = [1, 2, 3, 4, 5];
 
 const sequelOf = (id: string) => Object.values(games).find((g) => g.partOf === id);
 
+/** Pictures that are out of sight stand still, to save battery. */
+let covers: IntersectionObserver | undefined;
+function restCovers() {
+  covers?.disconnect();
+  covers = new IntersectionObserver((cards) => {
+    for (const { target, isIntersecting } of cards)
+      target.classList.toggle('still', !isIntersecting);
+  });
+  document.querySelectorAll('.game').forEach((card) => covers.observe(card));
+}
+
 /** The front page. */
 export function showHub() {
   stopClock();
@@ -44,6 +55,7 @@ export function showHub() {
       </button>`;
     })
     .join('');
+  restCovers();
   byId('hub').scrollTop = 0;
   sync();
 }

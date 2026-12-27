@@ -86,7 +86,7 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
     [0, 1, 2, 3, 4].map((column) => {
       const on = lit(column + 1) && (row + column) % 2 === 0;
       const special = row === 1 && column === 2;
-      return `<rect x="${640 + column * 58}" y="${128 + row * 68}" width="34" height="46" rx="17" fill="var(--${on || special ? 'glow' : 'bg'})" ${special ? 'class="pulse"' : ''}/>`;
+      return `<rect x="${640 + column * 58}" y="${128 + row * 68}" width="34" height="46" rx="17" fill="var(--${on || special ? 'glow' : 'bg'})" ${special ? 'class="flicker"' : ''}/>`;
     }),
   );
   return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/>

@@ -49,10 +49,10 @@ export const poster = (lit, vb) => {
   ];
   return `<svg viewBox="${vb || '0 0 1100 460'}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/>${[...Array(90)].map((_, i) => `<circle cx="${(i * 197) % 1100}" cy="${(i * 83) % 430}" r="${0.8 + (i % 4) * 0.5}" fill="var(--ink)" opacity="${0.4 + (i % 3) * 0.3}"/>`).join('')}
  <circle cx="960" cy="470" r="250" fill="var(--lit)"/><path d="M960 220a250 250 0 0 1 0 500q150-100 150-250t-150-250z" fill="var(--mid)"/>
- <path d="M250 150L170 84h70l90 50zM250 236l-80 66h70l90-50z" fill="var(--mid)"/><path d="M206 170h60v46h-60z" fill="var(--lit)"/><path class="pulse" d="M206 176q-90 17-130 17 40 0 130 17z" fill="var(--glow)"/>
+ <g class="float"><path d="M250 150L170 84h70l90 50zM250 236l-80 66h70l90-50z" fill="var(--mid)"/><path d="M206 170h60v46h-60z" fill="var(--lit)"/><path class="pulse" d="M206 176q-90 17-130 17 40 0 130 17z" fill="var(--glow)"/>
  <path d="M250 150Q560 60 870 112q110 24 150 81-40 57-150 81-310 52-620-38z" fill="var(--lit)"/><path d="M250 193h770q-40 57-150 81-310 52-620-38z" fill="var(--mid)"/><path d="M262 150Q560 66 866 116" stroke="var(--ink)" stroke-width="4" opacity=".5" fill="none"/>
  ${W.map(([x, y, w], i) => `<rect x="${x}" y="${y}" width="${w}" height="92" rx="16" fill="var(--${lit(i + 1) ? 'glow' : 'bg'})"/>${lit(i + 1) ? `<rect x="${x + 8}" y="${y + 8}" width="${w * 0.42}" height="76" rx="10" fill="var(--ink)" opacity=".35"/>` : ''}<text x="${x + w / 2}" y="${y + 60}" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="700" font-size="40" fill="var(--${lit(i + 1) ? 'bg' : 'lit'})">${i + 1}</text>`).join('')}
- <circle cx="942" cy="176" r="30" fill="var(--bg)"/><circle cx="942" cy="176" r="18" fill="var(--glow)" class="pulse"/></svg>`;
+ <circle cx="942" cy="176" r="30" fill="var(--bg)"/><circle cx="942" cy="176" r="18" fill="var(--glow)" class="pulse"/></g></svg>`;
 };
 
 export const scene = () => {

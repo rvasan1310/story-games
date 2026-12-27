@@ -13,3 +13,28 @@ test('players can see how many chapters there are @phone', async ({ page }) => {
   await page.click('#go');
   await expect(page.locator('#ct')).toHaveText('Chapter 1 of 5 Wake up');
 });
+
+test('pictures move gently, rest when out of sight, and stand still when asked @phone', async ({
+  page,
+}) => {
+  const moving = (id: string) =>
+    page.evaluate(
+      (id) =>
+        document
+          .getAnimations()
+          .filter(
+            (a) =>
+              a.playState === 'running' &&
+              (a.effect as KeyframeEffect).target.closest(`[data-k="${id}"]`),
+          ).length,
+      id,
+    );
+  await page.goto('/');
+  for (const id of ['linux', 'python', 'net', 'git', 'sql', 'cyber', 'cloud', 'docker', 'regex']) {
+    await page.locator(`[data-k="${id}"]`).scrollIntoViewIfNeeded();
+    await expect.poll(() => moving(id), id).toBeGreaterThan(0);
+  }
+  if (page.viewportSize().width < 760) expect(await moving('linux')).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});

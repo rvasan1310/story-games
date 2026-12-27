@@ -1,0 +1,150 @@
+/*
+ * The small movements in the pictures on the front page and on top of each game's own page.
+ * One quiet movement for each picture. base.css switches all of it off for people who ask for less motion.
+ */
+.game.still * {
+  animation-play-state: paused !important;
+}
+
+/* Linux: the ship floats. */
+:is(.game, .hero) .float {
+  animation: float 7s infinite ease-in-out;
+}
+@keyframes float {
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+/* Python: the sea rolls, and the lamp turns once it is lit. */
+.wave {
+  animation: wave 11s infinite linear;
+}
+.wave.back {
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+@keyframes wave {
+  to {
+    transform: translateX(184px);
+  }
+}
+.beam {
+  animation: beam 6s infinite ease-in-out;
+}
+.beam.back {
+  animation-delay: -3s;
+}
+@keyframes beam {
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* Networking: windows go off and on again. */
+.window {
+  animation: window 9s infinite;
+}
+@keyframes window {
+  0%,
+  62% {
+    opacity: 1;
+  }
+  64%,
+  92% {
+    opacity: 0.12;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+
+/* Git: it rains. The clock stands still, and that is the story. */
+.rain {
+  animation: rain 2.6s infinite linear;
+}
+@keyframes rain {
+  to {
+    transform: translate(-153px, 460px);
+  }
+}
+
+/* SQL: the light in room 313. Slow enough not to flash. */
+.flicker {
+  animation: flicker 7s infinite;
+}
+@keyframes flicker {
+  0%,
+  52%,
+  72%,
+  100% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0.35;
+  }
+  61% {
+    opacity: 0.85;
+  }
+  66% {
+    opacity: 0.2;
+  }
+}
+
+/* Cybersecurity: the flamingo. */
+:is(.game, .hero) .bob {
+  animation: bob 4.5s infinite ease-in-out;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Cloud: clouds, and candles when they are lit. */
+.drift {
+  animation: drift 14s infinite ease-in-out;
+}
+.drift.back {
+  animation-delay: -7s;
+}
+@keyframes drift {
+  50% {
+    transform: translateX(26px);
+  }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 1.9s infinite ease-in-out;
+}
+@keyframes flame {
+  30% {
+    transform: scale(0.85, 1.12) rotate(3deg);
+  }
+  65% {
+    transform: scale(1.08, 0.88) rotate(-4deg);
+  }
+}
+
+/* Docker: the key in the elephant's back turns. */
+:is(.game, .hero) .key {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: key 3.6s infinite ease-in-out;
+}
+@keyframes key {
+  50% {
+    transform: scaleY(0.05);
+  }
+}
+
+/* Regex: the letter slides a little. */
+.slide {
+  animation: slide 8s infinite ease-in-out;
+}
+@keyframes slide {
+  50% {
+    transform: translate(-10px, 7px);
+  }
+}

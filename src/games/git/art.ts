@@ -94,9 +94,14 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
     const top = 330 + ((i * 53) % 50);
     return `<path d="M${left} 460V${top}l42-30 42 30v${460 - top}z" fill="var(--${i % 2 ? 'deep' : 'mid'})"/><rect x="${left + 32}" y="${top + 24}" width="18" height="24" fill="var(--soft)" opacity="${i % 3 ? 0.25 : 0.9}"/>`;
   });
+  // Two copies, one above the other, so that the rain never runs out.
+  const drops = [...Array(40)]
+    .map((_, i) => `M${(i * 149) % 1260} ${(i * 71) % 430}l-10 30`)
+    .join('');
+  const rain = `<g class="rain"><path d="${drops}" stroke="var(--soft)" stroke-width="2" opacity=".3"/><path d="${drops}" transform="translate(153 -460)" stroke="var(--soft)" stroke-width="2" opacity=".3"/></g>`;
   return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/>
     <circle cx="930" cy="104" r="58" fill="var(--soft)"/><path d="M930 46a58 58 0 0 1 0 116q26-58 0-116z" fill="var(--lit)"/>
-    ${[...Array(34)].map((_, i) => `<path d="M${(i * 149) % 1100} ${(i * 71) % 430}l-10 30" stroke="var(--soft)" stroke-width="2" opacity=".3"/>`).join('')}
+    ${rain}
     ${roofs.join('')}
     <path d="M694 460V150h132v310z" fill="var(--lit)"/><path d="M782 150h44v310h-44z" fill="var(--mid)"/><path d="M682 152l78-120 78 120z" fill="var(--mid)"/><path d="M760 32l78 120h-46z" fill="var(--bg)" opacity=".4"/>
     ${clockFace(760, 214, 48)}${lit(5) ? '<circle cx="760" cy="214" r="62" fill="none" stroke="var(--glow)" stroke-width="7"/>' : ''}${windows.join('')}

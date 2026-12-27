@@ -45,6 +45,12 @@ export const scene = () => {
    })
    .join('')}</svg>`;
 };
+/** The hospital is on battery, so only a few of its windows have light. */
+const HOSPITAL_WINDOWS = [
+  [770.5, 152],
+  [826.6, 192],
+  [798.6, 272],
+];
 export const poster = (
   lit,
   vb,
@@ -58,10 +64,11 @@ export const poster = (
  ]
    .map(
      ([x, y, w], i) =>
-       `<rect x="${x}" y="${y}" width="${w}" height="330" fill="var(--${lit(i + 1) ? 'lit' : 'mid'})"/><path d="M${x + w * 0.68} ${y}h${w * 0.32}v330h-${w * 0.32}z" fill="var(--bg)" opacity=".35"/>${[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((c) => `<rect x="${x + w * 0.12 + c * w * 0.27}" y="${y + 20 + r * 40}" width="${w * 0.17}" height="22" rx="3" fill="var(--${lit(i + 1) ? 'glow' : 'bg'})" opacity="${lit(i + 1) && (r * 3 + c * 5 + i) % 4 === 0 ? 0.35 : 1}"/>`).join('')).join('')}`,
+       `<rect x="${x}" y="${y}" width="${w}" height="330" fill="var(--${lit(i + 1) ? 'lit' : 'mid'})"/><path d="M${x + w * 0.68} ${y}h${w * 0.32}v330h-${w * 0.32}z" fill="var(--bg)" opacity=".35"/>${[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((c) => `<rect x="${x + w * 0.12 + c * w * 0.27}" y="${y + 20 + r * 40}" width="${w * 0.17}" height="22" rx="3" fill="var(--${lit(i + 1) ? 'glow' : 'bg'})" opacity="${lit(i + 1) && (r * 3 + c * 5 + i) % 4 === 0 ? 0.35 : 1}" ${lit(i + 1) && (r * 3 + c * 5 + i) % 7 === 0 ? `class="window" style="animation-delay:-${(r * 2.3 + i * 1.7) % 9}s"` : ''}/>`).join('')).join('')}`,
    )
    .join('')}
- <path d="M800 40h20v18h18v20h-18v18h-20V78h-18V58h18z" fill="var(--alarm)"/><path d="M0 418q300-20 600-6t500-6v60H0z" fill="var(--bg)"/>${[
+ ${lit(3) ? '' : HOSPITAL_WINDOWS.map(([x, y], i) => `<rect x="${x}" y="${y}" width="17.7" height="22" rx="3" fill="var(--glow)" class="window" style="animation-delay:-${i * 3.1}s"/>`).join('')}
+ <path class="pulse" d="M800 40h20v18h18v20h-18v18h-20V78h-18V58h18z" fill="var(--alarm)"/><path d="M0 418q300-20 600-6t500-6v60H0z" fill="var(--bg)"/>${[
    [560, 436],
    [720, 426],
    [880, 440],
