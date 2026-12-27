@@ -1,0 +1,50 @@
+/** Everything that writes into the story window. */
+import { byId } from './dom';
+import { beep } from './music';
+import { game, log, replaying, save, state } from './state';
+
+/** Adds one paragraph. The text may contain HTML, so escape anything from the player first. */
+export function print(html: string, className = '') {
+  const el = document.createElement('p');
+  el.className = className;
+  el.innerHTML = html;
+  byId('out').append(el);
+}
+
+/** Plain storytelling. */
+export const say = (...lines: string[]) => lines.forEach((line) => print(line));
+/** Quieter text that teaches or helps. */
+export const tip = (html: string) => print(html, 'tip');
+/** Output from a command or program. */
+export const output = (html: string) => print(html, 'o');
+
+/** Makes a character: const pip = speaker('PIP'), then pip('HELLO.') */
+export const speaker =
+  (name: string, pitch = 260) =>
+  (...lines: string[]) =>
+    lines.forEach((line) => {
+      print(`<strong>${name}</strong> ${line}`, 'talk');
+      beep(pitch, 0.2, 'sine', 0.05);
+    });
+
+/** Adds quick buttons above the input box. */
+export const chip = (...names: string[]) =>
+  names.forEach((name) => state.chips.includes(name) || state.chips.push(name));
+
+/** Marks glossary entries as learned and adds buttons for the ones you can type. */
+export const learn = (...names: string[]) =>
+  names.forEach((name) => {
+    if (name !== './file' && !game.concepts?.includes(name)) chip(name);
+    if (!replaying && !save.cmds.includes(name)) save.cmds.push(name);
+  });
+
+/** Adds to (or takes from) the air, battery or backup power. */
+export function changeMeter(amount: number) {
+  state.meter = Math.max(0, Math.min(99, state.meter + amount));
+}
+
+/** "Change my last choice" returns here. Also makes sure nobody is stuck with an empty meter. */
+export function checkpoint() {
+  state.checkpoint = log.length;
+  state.meter = Math.max(state.meter, 35);
+}

@@ -1,0 +1,426 @@
+#app {
+  height: 100%;
+  display: grid;
+  grid-template: auto minmax(150px, 36%) minmax(0, 1fr) / minmax(0, 1fr);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 8px 16px;
+  background: var(--deep);
+}
+header h1 {
+  font-size: 25px;
+  flex: 1 1 0;
+}
+#air {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+#air i {
+  display: block;
+  width: clamp(80px, 16vw, 170px);
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+#air b {
+  display: block;
+  height: 100%;
+  background: var(--glow);
+  transition: width 0.6s;
+}
+#scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+}
+#scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#scene text {
+  font:
+    700 20px 'Saira Condensed',
+    sans-serif;
+  fill: var(--ink);
+}
+.eye {
+  transform-origin: 640px 100px;
+}
+.pupil {
+  animation: look 7s infinite ease-in-out;
+}
+@keyframes look {
+  0%,
+  20% {
+    transform: translate(-9px, 5px);
+  }
+  35%,
+  60% {
+    transform: translate(8px, 7px);
+  }
+  75%,
+  100% {
+    transform: translate(-2px, 9px);
+  }
+}
+.pulse {
+  animation: pulse 2.6s infinite ease-in-out;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.spin {
+  animation: spin 24s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 900px) {
+  #app {
+    grid-template: auto minmax(0, 1fr) / 50% minmax(0, 1fr);
+  }
+  header {
+    grid-column: 1/3;
+  }
+}
+@media (max-height: 480px) and (max-width: 899px) {
+  #app {
+    grid-template-rows: auto 0 minmax(0, 1fr);
+  }
+}
+
+#out {
+  position: relative;
+}
+main {
+  display: flex;
+  flex-direction: column;
+}
+#out {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+#more {
+  min-height: 32px;
+  padding: 2px 16px;
+  border-radius: 0;
+  background: var(--mid);
+  color: var(--glow);
+  font-size: 14px;
+  font-weight: 700;
+}
+#app.wrap #code {
+  white-space: pre-wrap;
+  overflow-x: hidden;
+}
+#out p {
+  margin: 0 0 10px;
+  max-width: 68ch;
+  animation: in 0.35s both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+#out .cmd {
+  color: var(--glow);
+  font-weight: 700;
+  margin-top: 14px;
+}
+#out .src {
+  white-space: pre-wrap;
+  border-left: 0;
+  background: var(--deep);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+#cf {
+  align-items: flex-end;
+  padding: 8px;
+}
+#cf textarea {
+  flex: 1;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: 0;
+  resize: none;
+  white-space: pre;
+  overflow-x: auto;
+  padding: 4px 6px;
+  tab-size: 4;
+  caret-color: var(--glow);
+}
+.blink {
+  animation: blink 5s infinite;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.1;
+  }
+}
+@media (max-width: 899px) {
+  #app.code {
+    grid-template-rows: auto minmax(120px, 27%) minmax(0, 1fr);
+  }
+}
+@media (max-height: 480px) and (max-width: 899px) {
+  #app.code {
+    grid-template-rows: auto 0 minmax(0, 1fr);
+  }
+}
+#out .o {
+  white-space: pre-wrap;
+  color: var(--soft);
+}
+#out .o b {
+  color: var(--ink);
+}
+#out .talk {
+  background: var(--mid);
+  padding: 10px 14px;
+  border-radius: 4px 14px 14px 14px;
+  width: fit-content;
+}
+#out .talk strong {
+  color: var(--glow);
+}
+#out .tip {
+  color: var(--soft);
+  font-size: 15px;
+}
+#out code,
+#goal code {
+  color: var(--glow);
+  font-weight: 700;
+}
+.pick {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 14px;
+  max-width: 68ch;
+}
+.pick button {
+  text-align: left;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+.pick button:hover {
+  background: var(--glow);
+}
+.pick button:disabled {
+  background: var(--deep);
+  color: var(--soft);
+  font-weight: 400;
+  cursor: default;
+}
+.pick button.on {
+  background: var(--mid);
+  color: var(--ink);
+  font-weight: 700;
+}
+.clock {
+  height: 10px;
+  background: var(--deep);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.clock b {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--glow);
+}
+.end {
+  background: var(--mid);
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 72ch;
+  margin: 14px 0;
+}
+.end h2 {
+  font:
+    700 38px/1.05 'Saira Condensed',
+    Impact,
+    sans-serif;
+  margin: 0 0 10px;
+}
+.end dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 12px 0;
+  font-size: 15px;
+}
+.end dt {
+  color: var(--glow);
+  font-weight: 700;
+}
+.end dd {
+  margin: 0;
+}
+.end div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.end button:not(.big) {
+  background: var(--deep);
+}
+.end button:not(.big):hover {
+  background: var(--lit);
+}
+#foot {
+  background: var(--deep);
+  padding: 8px 16px 12px;
+}
+#goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+#chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+#chips button {
+  flex: none;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 4px 4px 4px 12px;
+}
+form:focus-within {
+  box-shadow: 0 0 0 2px var(--glow);
+}
+label {
+  color: var(--glow);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 14px;
+}
+input {
+  flex: 1;
+  font: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  min-height: 44px;
+  caret-color: var(--glow);
+}
+input:focus-visible {
+  outline: 0;
+}
+@media (max-width: 480px) {
+  label .h,
+  #air i {
+    display: none;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  header {
+    gap: 4px 10px;
+  }
+  #back {
+    padding: 8px 10px;
+  }
+}
+
+#out .answer {
+  white-space: pre-wrap;
+}
+
+.ringing {
+  animation: ringing 1.5s infinite;
+}
+@keyframes ringing {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0);
+  }
+  5%,
+  15%,
+  25%,
+  35% {
+    transform: rotate(-13deg);
+  }
+  10%,
+  20%,
+  30%,
+  40% {
+    transform: rotate(13deg);
+  }
+}
+.swing {
+  animation: swing 1.6s ease-out;
+}
+@keyframes swing {
+  20% {
+    transform: rotate(18deg);
+  }
+  45% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+
+.flake {
+  animation: flake 9s linear infinite;
+}
+@keyframes flake {
+  from {
+    transform: translate(40px, -480px);
+  }
+  to {
+    transform: translate(-60px, 480px);
+  }
+}
+
+/* Regex: what the pattern found. */
+mark {
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--sun);
+  font-weight: 700;
+}

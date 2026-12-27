@@ -1,0 +1,262 @@
+[
+  {
+    "code": "print(\"hi\")",
+    "out": "hi\n",
+    "error": ""
+  },
+  {
+    "code": "print(4/2, 7//2, -7//2, -7%3, 2**3, 2**-1, 1.5+1, 10*1.0, 0.1+0.2)",
+    "out": "2.0 3 -4 2 8 0.5 2.5 10.0 0.30000000000000004\n",
+    "error": ""
+  },
+  {
+    "code": "x=5\nx+=2\nprint(x, x>3, x==7.0, not x, x if x>9 else \"small\")",
+    "out": "7 True True False small\n",
+    "error": ""
+  },
+  {
+    "code": "print(\"Battery: \" + 42)",
+    "out": "",
+    "error": "TypeError: can only concatenate str (not \"int\") to str"
+  },
+  {
+    "code": "print(\"a\"*3, [1]*2, \"a\"+\"b\" \"c\")",
+    "out": "aaa [1, 1] abc\n",
+    "error": ""
+  },
+  {
+    "code": "print(foo)",
+    "out": "",
+    "error": "NameError: name 'foo' is not defined"
+  },
+  {
+    "code": "Print(\"x\")",
+    "out": "",
+    "error": "NameError: name 'Print' is not defined. Did you mean: 'print'?"
+  },
+  {
+    "code": "if True\n    print(1)",
+    "out": "",
+    "error": "SyntaxError: expected ':'"
+  },
+  {
+    "code": "if 3 > 2:\nprint(1)",
+    "out": "",
+    "error": "IndentationError: expected an indented block after 'if' statement on line 1"
+  },
+  {
+    "code": "  print(1)",
+    "out": "",
+    "error": "IndentationError: unexpected indent"
+  },
+  {
+    "code": "print(\"abc)",
+    "out": "",
+    "error": "SyntaxError: unterminated string literal (detected at line 1)"
+  },
+  {
+    "code": "print(\"abc\"",
+    "out": "",
+    "error": "SyntaxError: '(' was never closed"
+  },
+  {
+    "code": "x = [1,2,3\nprint(x)",
+    "out": "",
+    "error": "SyntaxError: '[' was never closed"
+  },
+  {
+    "code": "for i in range(3): print(i)",
+    "out": "0\n1\n2\n",
+    "error": ""
+  },
+  {
+    "code": "for i in range(5,0,-2):\n    print(i, end=\" \")\nprint()",
+    "out": "5 3 1 \n",
+    "error": ""
+  },
+  {
+    "code": "a=[3,1,2]\na.append(9)\na.sort()\nprint(a, a[-1], a[1:3], a[::-1], len(a), sum(a), min(a), max(a), sorted(a, reverse=True), 3 in a, 7 not in a)",
+    "out": "[1, 2, 3, 9] 9 [2, 3] [9, 3, 2, 1] 4 15 1 9 [9, 3, 2, 1] True True\n",
+    "error": ""
+  },
+  {
+    "code": "a=[1]\nprint(a[5])",
+    "out": "",
+    "error": "IndexError: list index out of range"
+  },
+  {
+    "code": "d={\"a\":1,\"b\":[1,2]}\nd[\"c\"]=None\nprint(d, d[\"a\"], d.get(\"z\"), d.get(\"z\",0), \"a\" in d, len(d))\nfor k,v in d.items():\n    print(k,v)",
+    "out": "{'a': 1, 'b': [1, 2], 'c': None} 1 None 0 True 3\na 1\nb [1, 2]\nc None\n",
+    "error": ""
+  },
+  {
+    "code": "d={\"a\":1}\nprint(d[\"q\"])",
+    "out": "",
+    "error": "KeyError: 'q'"
+  },
+  {
+    "code": "def f(a,b=2):\n    return a*b\nprint(f(3), f(3,4), f(b=1,a=9))",
+    "out": "6 12 9\n",
+    "error": ""
+  },
+  {
+    "code": "def f(a):\n    return a\nf()",
+    "out": "",
+    "error": "TypeError: f() missing 1 required positional argument: 'a'"
+  },
+  {
+    "code": "def f(a):\n    return a\nf(1,2)",
+    "out": "",
+    "error": "TypeError: f() takes 1 positional argument but 2 were given"
+  },
+  {
+    "code": "def f():\n    pass\nprint(f())",
+    "out": "None\n",
+    "error": ""
+  },
+  {
+    "code": "n=0\ndef f():\n    n+=1\nf()",
+    "out": "",
+    "error": "UnboundLocalError: cannot access local variable 'n' where it is not associated with a value"
+  },
+  {
+    "code": "i=0\nwhile True:\n    i+=1\n    if i==3:\n        continue\n    if i>5:\n        break\n    print(i)",
+    "out": "1\n2\n4\n5\n",
+    "error": ""
+  },
+  {
+    "code": "print(1/0)",
+    "out": "",
+    "error": "ZeroDivisionError: division by zero"
+  },
+  {
+    "code": "print(\"5\"+5)",
+    "out": "",
+    "error": "TypeError: can only concatenate str (not \"int\") to str"
+  },
+  {
+    "code": "print(5+\"5\")",
+    "out": "",
+    "error": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+  },
+  {
+    "code": "print(\"a\"<1)",
+    "out": "",
+    "error": "TypeError: '<' not supported between instances of 'str' and 'int'"
+  },
+  {
+    "code": "print(int(\"12\")+1, float(\"2.5\"), str(5)+\"x\", bool(\"\"), int(3.9), round(2.5), round(3.14159,2), abs(-4))",
+    "out": "13 2.5 5x False 3 2 3.14 4\n",
+    "error": ""
+  },
+  {
+    "code": "print(int(\"x\"))",
+    "out": "",
+    "error": "ValueError: invalid literal for int() with base 10: 'x'"
+  },
+  {
+    "code": "print([x*2 for x in range(4) if x%2==0])",
+    "out": "[0, 4]\n",
+    "error": ""
+  },
+  {
+    "code": "a,b=1,2\na,b=b,a\nprint(a,b,(1,),(1,2),True and \"z\", 0 or \"y\", 1<2<3)",
+    "out": "2 1 (1,) (1, 2) z y True\n",
+    "error": ""
+  },
+  {
+    "code": "print(\"it's\", [\"it's\",\"b\"], 'say \"hi\"', \"Hello World\".split(), \"-\".join([\"a\",\"b\"]), \"aXbX\".replace(\"X\",\"_\"), \"abc\".find(\"c\"))",
+    "out": "it's [\"it's\", 'b'] say \"hi\" ['Hello', 'World'] a-b a_b_ 2\n",
+    "error": ""
+  },
+  {
+    "code": "x=3\nif x=3:\n    print(1)",
+    "out": "",
+    "error": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "code": "def f(n):\n    if n<2:\n        return 1\n    return n*f(n-1)\nprint(f(6))",
+    "out": "720\n",
+    "error": ""
+  },
+  {
+    "code": "print(len(5))",
+    "out": "",
+    "error": "TypeError: object of type 'int' has no len()"
+  },
+  {
+    "code": "for x in 5:\n    print(x)",
+    "out": "",
+    "error": "TypeError: 'int' object is not iterable"
+  },
+  {
+    "code": "x=1\nx.append(2)",
+    "out": "",
+    "error": "AttributeError: 'int' object has no attribute 'append'"
+  },
+  {
+    "code": "print(type(5), type(\"a\"), None, range(3))",
+    "out": "<class 'int'> <class 'str'> None range(0, 3)\n",
+    "error": ""
+  },
+  {
+    "code": "def g(w):\n    for c in w:\n        print(c.upper())\ng(\"ab\")",
+    "out": "A\nB\n",
+    "error": ""
+  },
+  {
+    "code": "if True:\n    x=1\n  y=2",
+    "out": "",
+    "error": "IndentationError: unindent does not match any outer indentation level"
+  },
+  {
+    "code": "5=x",
+    "out": "",
+    "error": "SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "code": "x = ",
+    "out": "",
+    "error": "SyntaxError: invalid syntax"
+  },
+  {
+    "code": "print \"hi\"",
+    "out": "",
+    "error": "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?"
+  },
+  {
+    "code": "elif True:\n    pass",
+    "out": "",
+    "error": "SyntaxError: invalid syntax"
+  },
+  {
+    "code": "b=3\nb()",
+    "out": "",
+    "error": "TypeError: 'int' object is not callable"
+  },
+  {
+    "code": "x=\"abc\"\nx[0]=\"z\"",
+    "out": "",
+    "error": "TypeError: 'str' object does not support item assignment"
+  },
+  {
+    "code": "for i,c in enumerate(\"ab\"):\n    print(i,c)",
+    "out": "0 a\n1 b\n",
+    "error": ""
+  },
+  {
+    "code": "x = 5 # comment\n# all\n\nprint(x) # y",
+    "out": "5\n",
+    "error": ""
+  },
+  {
+    "code": "print(\"a\", \"b\", sep=\"-\", end=\"!\\n\")",
+    "out": "a-b!\n",
+    "error": ""
+  },
+  {
+    "code": "t=\"x\"\nt*=3\nprint(t, t[1:], \"%\", not True or True)",
+    "out": "xxx xx % True\n",
+    "error": ""
+  }
+]

@@ -1,0 +1,25 @@
+# Runs every time you push. A green tick means the games still work.
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check the types
+        run: npm run check
+      - name: Quick tests
+        run: npm test
+      - name: Play every game in a real browser
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:play

@@ -1,0 +1,148 @@
+/* One colour set per mood. bg and deep are backgrounds, mid and lit are shapes, glow is the accent,
+   ink and soft are text. A chapter picks one with `look`. */
+
+:root,
+.red {
+  color-scheme: dark;
+  --alarm: #ff5d5d;
+  --bg: #1f0a10;
+  --deep: #32101a;
+  --mid: #5a1a26;
+  --lit: #a2373a;
+  --glow: #ff7a59;
+  --ink: #ffe9df;
+  --soft: #e0aba0;
+}
+.teal {
+  --bg: #06211f;
+  --deep: #0a3432;
+  --mid: #11514d;
+  --lit: #23897f;
+  --glow: #8ff5d6;
+  --ink: #eafff8;
+  --soft: #9fd3c8;
+}
+.plum {
+  --bg: #1c0d24;
+  --deep: #2f163b;
+  --mid: #512763;
+  --lit: #9148a0;
+  --glow: #ffa9dc;
+  --ink: #fff0fa;
+  --soft: #d9b3d8;
+}
+.blue {
+  --bg: #081631;
+  --deep: #0e234d;
+  --mid: #1c3c7c;
+  --lit: #3f70c9;
+  --glow: #a8d8ff;
+  --ink: #f0f7ff;
+  --soft: #acc3e8;
+}
+.rust {
+  --bg: #241207;
+  --deep: #43220c;
+  --mid: #7a3d12;
+  --lit: #d0702a;
+  --glow: #ffd766;
+  --ink: #fff4dc;
+  --soft: #efc391;
+}
+.noir {
+  --bg: #151417;
+  --deep: #232127;
+  --mid: #423e49;
+  --lit: #8a8494;
+  --glow: #ff8577;
+  --ink: #f7f3ee;
+  --soft: #c3bcc9;
+}
+.jungle {
+  --bg: #0b1c11;
+  --deep: #143021;
+  --mid: #28583a;
+  --lit: #4d9857;
+  --glow: #ffa3c4;
+  --ink: #f2fbe9;
+  --soft: #b5d2ac;
+}
+
+.owl {
+  --bg: #11121f;
+  --deep: #1b1d35;
+  --mid: #343765;
+  --lit: #5f63a8;
+  --glow: #ffd36b;
+  --ink: #fdf8e8;
+  --soft: #b9bbdf;
+}
+
+.lagoon {
+  --bg: #06202a;
+  --deep: #0c3240;
+  --mid: #1a586b;
+  --lit: #3b9aae;
+  --glow: #ff9d66;
+  --ink: #fff6ea;
+  --soft: #a7d2da;
+}
+
+/* The only light one. The colours keep their jobs: bg is behind the text, ink is the text. */
+.snow {
+  color-scheme: light;
+  --alarm: #c62828;
+  --bg: #edf4f8;
+  --deep: #d9e7ef;
+  --mid: #bcd3e0;
+  --lit: #7ba5ba;
+  --glow: #a83410;
+  --ink: #14242f;
+  --soft: #43596a;
+}
+
+/* A light one, for the bakery. It has two extra colours for its pictures: sun and leaf. */
+.lemon {
+  color-scheme: light;
+  --alarm: #b3261e;
+  --bg: #fffaf0;
+  --deep: #fdeec2;
+  --mid: #f3d98b;
+  --lit: #d9a84a;
+  --glow: #a5341c;
+  --ink: #3a2212;
+  --soft: #6d5236;
+  --sun: #ffd84a;
+  --leaf: #5fbf6a;
+}
+
+/* A light one, for the circus. Three extra colours for its pictures: sun, sea and tin. */
+.tent {
+  color-scheme: light;
+  --alarm: #a31616;
+  --bg: #fff8f5;
+  --deep: #d3e9e8;
+  --mid: #a9d0cd;
+  --lit: #7fb3b0;
+  --glow: #b32638;
+  --ink: #12282f;
+  --soft: #40616a;
+  --sun: #ffc94d;
+  --sea: #4b93a3;
+  --tin: #90a5b0;
+}
+
+/* A light one, for the room of lost letters. Two extra colours: sun (lamp light) and stamp. */
+.post {
+  color-scheme: light;
+  --alarm: #a12a1c;
+  --bg: #fbfaf2;
+  --deep: #e3e6cf;
+  --mid: #c9cfa9;
+  --lit: #a3ac7c;
+  --glow: #1c4a86;
+  --ink: #20271a;
+  --soft: #535c3e;
+  --sun: #ffd76a;
+  --stamp: #cf4a35;
+}

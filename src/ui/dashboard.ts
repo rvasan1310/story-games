@@ -1,0 +1,158 @@
+/** The front page (pick a subject) and each game's own dashboard. */
+import { byId, escapeHtml } from '../engine/dom';
+import { sync } from '../engine/music';
+import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
+import { play, stopClock } from '../engine/story';
+import { games } from '../games';
+import { setUpReview, showReviewCard } from './review';
+import { showScreen } from './screen';
+
+const CHAPTERS = [1, 2, 3, 4, 5];
+
+const sequelOf = (id: string) => Object.values(games).find((g) => g.partOf === id);
+
+/** The front page. */
+export function showHub() {
+  stopClock();
+  document.documentElement.className = '';
+  showScreen('hub');
+  byId('games').innerHTML = Object.values(games)
+    .filter((g) => !g.partOf)
+    .map((g) => {
+      const saved = allSaves.games[g.id];
+      const lit = (n: number) => !!saved.done[n]?.length;
+      const finished = CHAPTERS.filter(lit).length;
+      const button =
+        finished === 5
+          ? 'Finished. Play again'
+          : finished || saved.run?.log?.length
+            ? `Continue (${finished} of 5 done)`
+            : 'Start';
+      return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
+        <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', 'xMidYMin')}</span>
+        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span>${sequelOf(g.id) ? '<span class="parts">Parts 1 and 2</span>' : ''}<span class="cta">${button}</span></span>
+      </button>`;
+    })
+    .join('');
+  byId('hub').scrollTop = 0;
+  sync();
+}
+
+/** One game's chapters, endings and cheat sheet. */
+export function showDashboard() {
+  stopClock();
+  const lit = (n: number) => !!save.done[n]?.length;
+  const unlocked = (n: number) => n === 1 || save.open || lit(n - 1);
+  const finished = CHAPTERS.filter(lit).length;
+  const found = CHAPTERS.reduce((sum, n) => sum + (save.done[n]?.length || 0), 0);
+  const total = CHAPTERS.reduce((sum, n) => sum + Object.keys(game.chapters[n].endings).length, 0);
+  const running = save.run?.log?.length ? save.run : null;
+  const next = CHAPTERS.find((n) => !lit(n));
+  const phone = matchMedia('(max-width:760px)').matches;
+
+  document.documentElement.className = game.theme(finished);
+  showScreen('home');
+  byId('ship').innerHTML = game.poster(lit, phone ? game.wideCrop : undefined);
+  byId('gt').textContent = game.title;
+  byId('gs').textContent = game.blurb;
+  byId('sh').textContent = game.sheetTitle;
+  byId('go').textContent = running
+    ? `Continue chapter ${running.ch}`
+    : next
+      ? `Start chapter ${next}`
+      : 'Play again from the start';
+  byId('go').onclick = () =>
+    running ? play(running.ch, running.log, running.carry) : play(next || 1);
+
+  byId('stats').innerHTML = [
+    [`${finished}/5`, 'chapters finished'],
+    [`${found}/${total}`, 'endings found'],
+    [`${save.cmds.length}/${Object.keys(game.glossary).length}`, game.counted],
+  ]
+    .map(([number, label]) => `<span><b>${number}</b>${label}</span>`)
+    .join('');
+
+  showOtherPart();
+  showReviewCard();
+  byId('list').innerHTML = CHAPTERS.map((n) => {
+    const c = game.chapters[n];
+    const open = unlocked(n);
+    const endings = Object.entries(c.endings)
+      .map(([key, [title]]) =>
+        save.done[n]?.includes(key) ? `<li class="got">${title}</li>` : '<li>Ending not found</li>',
+      )
+      .join('');
+    const label = !open ? 'Locked' : running?.ch === n ? 'Continue' : lit(n) ? 'Replay' : 'Play';
+    return `<div class="ch ${open ? '' : 'shut'}"><div>
+        <h3>${n}. ${c.name}</h3>
+        <p>${open ? c.line : `Finish chapter ${n - 1} to open this one.`}</p>
+        ${open ? `<ul aria-label="Endings">${endings}</ul>` : ''}
+      </div><button data-c="${n}" ${open ? '' : 'disabled'}>${label}</button></div>`;
+  }).join('');
+
+  byId('sheet').innerHTML = Object.entries(game.glossary)
+    .map(([name, meaning]) => {
+      const known = save.cmds.includes(name);
+      return `<div class="${known ? '' : 'no'}"><dt>${escapeHtml(name)}</dt><dd>${known ? meaning : 'not learned yet'}</dd></div>`;
+    })
+    .join('');
+  byId('all').textContent = save.open ? 'Lock chapters again' : 'Open every chapter';
+  byId('wipe').textContent = 'Erase my progress';
+  byId('home').scrollTop = 0;
+  sync();
+}
+
+/** The link between part 1 and part 2. Nobody has to finish part 1 first. */
+function showOtherPart() {
+  const other = game.partOf ? games[game.partOf] : sequelOf(game.id);
+  byId('part').hidden = !other;
+  if (!other) return;
+  byId('pt').textContent = `Part ${game.partOf ? 1 : 2}: ${other.title}`;
+  byId('pp').textContent = game.partOf
+    ? 'New to this? Part 1 starts from the very beginning.'
+    : `${other.pitch} You can start here if you already know the basics.`;
+  byId('pgo').textContent = `Open part ${game.partOf ? 1 : 2}`;
+  byId('pgo').onclick = () => {
+    setGame(other);
+    showDashboard();
+  };
+}
+
+/** Connects the buttons once, when the page opens. */
+export function setUpDashboard() {
+  byId('games').onclick = (event: Event) => {
+    const card = (event.target as HTMLElement).closest<HTMLElement>('.game');
+    if (!card) return;
+    setGame(games[card.dataset.k!]);
+    showDashboard();
+  };
+  byId('tohub').onclick = showHub;
+  setUpReview();
+  byId('back').onclick = showDashboard;
+  byId('list').onclick = (event: Event) => {
+    const button = (event.target as HTMLElement).closest('button');
+    if (!button || button.disabled) return;
+    const n = +button.dataset.c!;
+    const run = save.run;
+    if (run?.ch === n && run.log?.length) play(n, run.log, run.carry);
+    else play(n);
+  };
+  // Handy while you are testing. Delete this button before a public launch: see docs/FIRST-CHANGES.md
+  byId('all').onclick = () => {
+    save.open = !save.open;
+    writeSave();
+    const scroll = byId('home').scrollTop;
+    showDashboard();
+    byId('home').scrollTop = scroll;
+  };
+  byId('wipe').onclick = () => {
+    if (byId('wipe').textContent !== 'Yes, erase it') {
+      byId('wipe').textContent = 'Yes, erase it';
+      byId('fmsg').textContent = `This erases your progress in ${game.title}. It cannot be undone.`;
+      return;
+    }
+    resetSave();
+    byId('fmsg').textContent = 'Progress erased.';
+    showDashboard();
+  };
+}

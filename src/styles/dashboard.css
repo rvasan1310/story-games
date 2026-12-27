@@ -1,0 +1,160 @@
+#home {
+  height: 100%;
+  overflow-y: auto;
+}
+.hero {
+  position: relative;
+  background: var(--deep);
+  min-height: min(56vh, 460px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero div {
+  position: relative;
+  padding: 20px max(16px, 5vw) 26px;
+  max-width: 620px;
+}
+.snd {
+  padding: 8px 11px;
+  line-height: 0;
+  vertical-align: top;
+}
+#home .hero .snd svg {
+  position: static;
+  display: inline;
+  width: 22px;
+  height: 22px;
+}
+.hero .snd {
+  margin-left: 6px;
+}
+#tohub {
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: clamp(38px, 7vw, 52px);
+}
+.hero p {
+  margin: 8px 0 16px;
+  max-width: 44ch;
+}
+.band {
+  padding: 28px max(16px, 5vw);
+}
+.band h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  background: var(--mid);
+  padding: 16px max(16px, 5vw);
+}
+.stats b {
+  font:
+    700 34px/1 'Saira Condensed',
+    Impact,
+    sans-serif;
+  color: var(--glow);
+  margin-right: 8px;
+}
+.ch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 2px solid var(--mid);
+}
+.ch h3 {
+  font-size: 26px;
+}
+.ch p {
+  margin: 4px 0 8px;
+  color: var(--soft);
+  max-width: 62ch;
+}
+.ch.shut {
+  color: var(--soft);
+}
+.ch ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.ch li {
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--deep);
+}
+.ch li.got {
+  background: var(--glow);
+  color: var(--bg);
+  font-weight: 700;
+}
+.ch button {
+  min-width: 112px;
+}
+.ch button:disabled {
+  background: var(--deep);
+  color: var(--soft);
+  cursor: default;
+}
+.sheet {
+  background: var(--deep);
+}
+.sheet dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 4px 32px;
+  margin: 0;
+}
+.sheet dl div {
+  display: flex;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 15px;
+}
+.sheet dt {
+  flex: 0 0 122px;
+  overflow-wrap: anywhere;
+  color: var(--glow);
+  font-weight: 700;
+}
+.sheet dd {
+  margin: 0;
+}
+.sheet .no {
+  color: var(--soft);
+}
+.sheet .no dt {
+  color: var(--soft);
+  font-weight: 400;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .ch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch button {
+    justify-self: start;
+  }
+}

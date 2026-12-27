@@ -1,0 +1,77 @@
+# Write a chapter
+
+A chapter is one entry in a game's `chapters.ts`. This is a complete, very small one for the Git game:
+
+```ts
+6: {
+  name: 'The spare key',
+  line: 'One sentence for the dashboard.',
+  look: 'noir',                       // a theme from styles/themes.css
+  teach: ['git status'],              // shown at the end. Must be in the glossary
+  know: ['ls', 'cat'],                // quick buttons at the start
+  files: { 'key.txt': 'A small brass key.' },
+  intro() {
+    say('There is a key on the floor.');
+    tip('Wake the Recorder with <code>git init</code>.');
+  },
+  steps: [
+    {
+      goal: 'Wake the Recorder',      // what the player sees
+      hint: 'git init',               // the exact answer
+      learn: 'git init',              // earns this glossary entry
+      check: (a) => ran(a, 'init'),   // true means they did it
+      onPass: () => say('It hums.'),  // what happens next
+    },
+    { choice: 'key' },
+  ],
+  choices: {
+    key: {
+      options: [
+        ['Take it', () => finish('taken')],
+        ['Leave it', () => finish('left')],
+      ],
+    },
+  },
+  endings: {
+    taken: ['Finders keepers', 'It is still warm.'],
+    left: ['Not yours', 'In the morning it is gone.'],
+  },
+},
+```
+
+The dashboard shows chapters 1 to 5. To add a sixth, change `CHAPTERS` in `src/ui/dashboard.ts`.
+
+## Rules that keep it working
+
+- **Every path must end in `finish('...')`.**
+- **No random numbers and no clocks.** Saved games are replayed, so they must always turn out the same.
+- **Every hint must work if you type it exactly.** The browser tests play using only the hints.
+- **Escape anything the player typed** with `escapeHtml()` before you print it.
+- To remember something for a later chapter, set `state.carry.something`, and add it to `forget` in the
+  game's `index.ts` so that replaying the chapter starts clean.
+
+## Writing that people finish
+
+- Start in the middle of something.
+- Keep each block of text under about 60 words.
+- Teach one new thing per task, just before the player needs it.
+- Make every choice change something, even something small.
+- When the player is wrong, say something kind and useful.
+
+## A part 2
+
+A part 2 is a game of its own with five chapters, so nothing about part 1 has to change. See
+`src/games/cyber2`. Follow the steps for a whole new game below, and add two lines to its `index.ts`:
+
+```ts
+partOf: 'cyber',   // opens from part 1's dashboard, and stays off the front page
+song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
+```
+
+## A whole new game
+
+1. Copy a folder in `src/games/` that works like yours: `git` for a terminal, `sql` for a code editor.
+2. Give it a new `id`, and add that id to `GAME_IDS` in `src/engine/state.ts`.
+3. Add it to `src/games/index.ts`.
+4. Add a song with the same id in `src/engine/songs.ts`.
+5. Add the id to `GAMES` in `tests/play/games.spec.ts`, and let the robot play it.

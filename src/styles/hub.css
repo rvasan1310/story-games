@@ -1,0 +1,166 @@
+#hub {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+#hub header {
+  background: var(--bg);
+  padding: 16px max(16px, 3vw);
+}
+#hub header h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  flex: 1 1 0;
+}
+#hub header p {
+  margin: 0;
+  color: var(--soft);
+}
+#games {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(500px, 1fr);
+}
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  background: var(--deep);
+  overflow: hidden;
+}
+.game:hover {
+  background: var(--deep);
+}
+.game:focus-visible {
+  outline-offset: -5px;
+  z-index: 1;
+}
+.game .art {
+  position: absolute;
+  inset: 0 0 42%;
+}
+.game svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.5s;
+}
+.game:hover svg {
+  transform: scale(1.04);
+}
+.game .txt {
+  position: relative;
+  background: var(--bg);
+  padding: 18px 20px 22px;
+  min-height: 36%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.game h2 {
+  font-size: clamp(36px, 4.6vw, 52px);
+}
+.game b {
+  color: var(--glow);
+}
+.game span span {
+  display: block;
+}
+.game .txt > span {
+  font-weight: 400;
+  max-width: 40ch;
+}
+.game .cta {
+  margin-top: auto;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 10px 16px;
+}
+.game:hover .cta {
+  background: var(--glow);
+}
+@media (max-width: 760px) {
+  #games {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .game {
+    min-height: 0;
+    display: block;
+  }
+  .game .art {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: 190px;
+  }
+  .game .txt {
+    min-height: 0;
+  }
+  .game .cta {
+    margin-top: 8px;
+  }
+  #home .hero {
+    display: block;
+    min-height: 0;
+  }
+  .hero #ship {
+    display: block;
+    height: 200px;
+  }
+  #home .hero svg {
+    position: static;
+    display: block;
+  }
+  #home .hero div {
+    padding-top: 18px;
+  }
+}
+#hint {
+  flex: none;
+}
+#scene .lb text {
+  paint-order: stroke;
+  stroke: var(--deep);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+#hub header p {
+  flex: 1 1 100%;
+  order: 3;
+}
+
+.game .txt > .parts {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+/* A card that would be alone in its row gets the whole row. */
+@media (min-width: 761px) {
+  .game:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    min-height: 380px;
+    justify-content: center;
+    background: var(--bg);
+  }
+  .game:last-child:nth-child(3n + 1) .art {
+    inset: 0 50% 0 0;
+  }
+  .game:last-child:nth-child(3n + 1) .txt {
+    margin-left: 50%;
+    padding-left: 32px;
+    min-height: 0;
+  }
+  .game:last-child:nth-child(3n + 1) .cta {
+    margin-top: 12px;
+  }
+}

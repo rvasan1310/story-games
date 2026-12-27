@@ -1,0 +1,28 @@
+{
+  "name": "story-games",
+  "version": "1.0.0",
+  "description": "Story games that teach Linux, Python, networking, Git, SQL and cybersecurity",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:play": "npm run build && playwright test",
+    "format": "prettier --write src tests",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "private": true,
+  "type": "module"
+}

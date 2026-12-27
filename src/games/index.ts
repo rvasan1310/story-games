@@ -1,0 +1,29 @@
+/** Every game on the site, in the order they appear on the front page. A part 2 opens from its part 1. */
+import type { Game } from '../types';
+import cloud from './cloud';
+import cyber from './cyber';
+import cyber2 from './cyber2';
+import docker from './docker';
+import git from './git';
+import linux from './linux';
+import linux2 from './linux2';
+import net2 from './net2';
+import networking from './networking';
+import python from './python';
+import regex from './regex';
+import sql from './sql';
+
+export const games: Record<string, Game> = {
+  linux,
+  python,
+  net: networking,
+  git,
+  sql,
+  cyber,
+  cloud,
+  docker,
+  regex,
+  cyber2,
+  net2,
+  linux2,
+};
