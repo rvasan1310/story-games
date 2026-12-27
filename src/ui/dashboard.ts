@@ -46,9 +46,11 @@ export function showHub() {
       const button =
         done === all
           ? 'Finished. Play again'
-          : done || saves.some((s) => s.run?.log?.length)
+          : done
             ? `Continue (${done} of ${all} done)`
-            : 'Start';
+            : saves.some((s) => s.run?.log?.length)
+              ? 'Continue chapter 1'
+              : 'Start';
       return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
         <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', g.showMiddle ? 'xMidYMid' : 'xMidYMin')}</span>
         <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${sequel ? '2 parts, ' : ''}${all} chapters</span><span class="cta">${button}</span></span>

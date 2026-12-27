@@ -54,6 +54,7 @@ test('the time bar explains itself, starts full and goes down @phone', async ({ 
   await expect(page.locator('#about')).toBeHidden();
   await expect(page.locator('#air')).toContainText('98% left');
   await page.reload();
+  await expect(page.locator('[data-k="linux"] .cta')).toHaveText('Continue chapter 1');
   await page.click('[data-k="linux"]');
   await page.click('#go');
   await expect(page.locator('#about')).toBeHidden();
