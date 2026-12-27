@@ -30,4 +30,5 @@ test('the music button is remembered', async ({ page }) => {
   await page.click('#hub .snd');
   await page.reload();
   await expect(page.locator('#hub .snd')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#hub .snd')).toHaveText('Music off');
 });

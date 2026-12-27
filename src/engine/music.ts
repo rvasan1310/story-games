@@ -80,6 +80,8 @@ function drawButtons() {
     button.setAttribute('aria-label', wanted() ? 'Turn music off' : 'Turn music on');
     button.title = wanted() ? 'Music is on' : 'Music is off';
     button.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="${wanted() ? ICON_ON : ICON_OFF}" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+    // Nothing plays on the front page, so there the button has to say what it does.
+    if (button.closest('#hub')) button.append(wanted() ? 'Music on' : 'Music off');
   });
 }
 
