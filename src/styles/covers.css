@@ -101,7 +101,7 @@
   }
 }
 
-/* Cloud: clouds, and candles when they are lit. */
+/* Cloud and Python: clouds. Cloud also has candles, once they are lit. */
 .drift {
   animation: drift 14s infinite ease-in-out;
 }
