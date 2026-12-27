@@ -1,0 +1,1198 @@
+/**
+ * The cheat sheet: one example for everything that the games teach.
+ *
+ * Each line has the name from the game's glossary, and then three texts:
+ *   [something to type, what it does, when you would use it]
+ * Some names are ideas, and not commands. Those have '' first, and an example in words.
+ */
+export type Example = [code: string, does: string, when: string];
+
+/** Keeps backslashes as they are, for regex. */
+const r = String.raw;
+
+export const examples: Record<string, Record<string, Example>> = {
+  linux: {
+    ls: [
+      'ls Documents',
+      'Shows the names of everything in the folder Documents.',
+      'You are on a computer without windows and icons, and you want to look around.',
+    ],
+    'ls -a': [
+      'ls -a',
+      'Also shows files that start with a dot, like .config.',
+      'A program keeps its settings in a hidden file, and you need to find it.',
+    ],
+    cat: [
+      'cat notes.txt',
+      'Prints all of notes.txt on the screen.',
+      'You want a quick look at a short file, without opening an editor.',
+    ],
+    cd: [
+      'cd Documents',
+      'Moves you into Documents. Type cd .. to go back up.',
+      'Your project is in one folder, and you are standing in another.',
+    ],
+    grep: [
+      'grep error log.txt',
+      'Shows only the lines of log.txt that have "error" in them.',
+      'An app crashed, and its log is ten thousand lines long.',
+    ],
+    'chmod +x': [
+      'chmod +x backup.sh',
+      'Lets backup.sh run as a program.',
+      'You wrote a script, and Linux says "Permission denied" when you start it.',
+    ],
+    './file': [
+      './backup.sh',
+      'Runs backup.sh. The ./ means "from this folder".',
+      'You want to start a script that you made or downloaded.',
+    ],
+    who: [
+      'who',
+      'Shows who is signed in right now, and since when.',
+      'You want to restart a shared computer, and somebody may still be working on it.',
+    ],
+    'ps aux': [
+      'ps aux',
+      'Lists every program that is running, with its number.',
+      'The computer is slow, and you want to know which program is to blame.',
+    ],
+    kill: [
+      'kill 4312',
+      'Asks the program with number 4312 to stop.',
+      'A program hangs, and there is no window to close.',
+    ],
+    tail: [
+      'tail -n 20 log.txt',
+      'Shows the last 20 lines.',
+      'Something went wrong just now. The newest lines are at the end.',
+    ],
+    find: [
+      'find . -name "*.jpg"',
+      'Finds every file that ends in .jpg, here and in all the folders below.',
+      'You know that the photo is somewhere, but not where.',
+    ],
+    '|': [
+      'ls | wc -l',
+      'Sends the list from ls into wc, which counts the lines. Now you know how many files there are.',
+      'One command cannot do the whole job, but two of them together can.',
+    ],
+    'ls -l': [
+      'ls -l',
+      'Shows who owns each file, how big it is, and who may open it.',
+      'You get "Permission denied", and you want to know why.',
+    ],
+    'chmod +r': [
+      'chmod +r notes.txt',
+      'Lets everybody read notes.txt.',
+      'A friend on the same computer cannot open a file that you want to share.',
+    ],
+    mv: [
+      'mv draft.txt final.txt',
+      'Gives the file a new name. With a folder at the end, it moves the file there.',
+      'You want to tidy up, or give something a better name.',
+    ],
+    cp: [
+      'cp settings.txt settings-old.txt',
+      'Makes a copy, and keeps the first one.',
+      'You are about to change an important file, and you want a way back.',
+    ],
+    echo: [
+      'echo "Backup is done"',
+      'Prints: Backup is done',
+      'A script should tell you how far it is.',
+    ],
+    '>': [
+      'ls > list.txt',
+      'Saves the list in list.txt. If that file has something in it already, it is gone.',
+      'You want to keep the answer of a command.',
+    ],
+    '>>': [
+      'date >> diary.txt',
+      "Adds today's date to the end of diary.txt, and keeps the rest.",
+      'You are collecting lines in one file, day after day.',
+    ],
+  },
+  linux2: {
+    'ls -l': [
+      'ls -l report.txt',
+      'Shows something like: -rw-r----- 1 sam staff 812 report.txt',
+      'You want to check who can read a file before you put anything private in it.',
+    ],
+    'r w x': [
+      '',
+      'rw- means: this person may read and change the file, but not run it.',
+      'You read the first part of ls -l, and want to know what the letters say.',
+    ],
+    'owner, group, others': [
+      '',
+      'In rw-r-----, the owner has rw-, the group has r--, and others have --- (nothing).',
+      'Your team may see a file, and the rest of the company may not.',
+    ],
+    '4 + 2 + 1': [
+      '',
+      '7 is 4+2+1: everything. 6 is 4+2: read and write. 5 is 4+1: read and run.',
+      'You see a number like 755 in a guide, and want to know what it allows.',
+    ],
+    'chmod 640': [
+      'chmod 640 salaries.txt',
+      'You can read and change it, your group can only read it, and nobody else can open it.',
+      'A file with private information is open to everybody.',
+    ],
+    groups: [
+      'groups sam',
+      'Shows the groups that sam is in.',
+      'Sam cannot open the team folder, and everybody else can.',
+    ],
+    sudo: [
+      'sudo systemctl restart nginx',
+      'Runs that one command as root, the user who may do anything.',
+      'A job needs more rights than you have, like restarting a web server.',
+    ],
+    'usermod -aG': [
+      'sudo usermod -aG staff sam',
+      'Adds sam to the group staff. He has to sign in again to notice it.',
+      'Somebody new joins the team, and needs the same files.',
+    ],
+    chown: [
+      'sudo chown sam report.txt',
+      'Makes sam the owner of report.txt.',
+      'Somebody left the company, and their files need a new owner.',
+    ],
+    service: [
+      '',
+      'A web server is a service. It starts with the computer, and waits for visitors all day.',
+      'Something has to keep running, even when nobody is signed in.',
+    ],
+    'systemctl status': [
+      'systemctl status nginx',
+      'Shows if the web server nginx is running, and its last few messages.',
+      'A website is down. This is a good first question.',
+    ],
+    'journalctl -u': [
+      'journalctl -u nginx',
+      'Shows everything that nginx has written down.',
+      'A service stopped, and you want to know why.',
+    ],
+    'systemctl restart': [
+      'sudo systemctl restart nginx',
+      'Stops nginx, and starts it again.',
+      'You changed its settings, and it has to read them again.',
+    ],
+    'systemctl enable': [
+      'sudo systemctl enable nginx',
+      'From now on, nginx starts by itself when the computer starts.',
+      'After a power cut, the website should come back without you.',
+    ],
+    script: [
+      '',
+      'A file called morning.sh with three commands in it. You type its name, and all three run.',
+      'You type the same commands every day.',
+    ],
+    $1: [
+      'echo "Hello $1"',
+      'In a script that you start with ./hi.sh Sam, this prints: Hello Sam',
+      'One script should work for any name, file or room.',
+    ],
+    'for ... do ... done': [
+      'for f in *.txt; do echo "$f"; done',
+      'Goes through all the .txt files, and prints the name of each one.',
+      'You have to do the same thing to a hundred files.',
+    ],
+    "'single quotes'": [
+      "echo '$HOME'",
+      'Prints $HOME, just like that. With double quotes, it would print your home folder.',
+      'You are writing a line into a script, and the $ should wait until later.',
+    ],
+    crontab: [
+      'crontab -e',
+      'Opens your list of timed jobs, so that you can add one.',
+      'Something has to happen at night, and you would like to sleep.',
+    ],
+    '0 3 * * *': [
+      '0 3 * * * /home/sam/backup.sh',
+      'Runs the backup every day at three in the morning.',
+      'You want a job to run when nobody is using the computer.',
+    ],
+    '*/10': [
+      '*/10 * * * * /home/sam/check.sh',
+      'Runs the check every ten minutes.',
+      'You want to notice a problem soon, and not tomorrow.',
+    ],
+    'least privilege': [
+      '',
+      'The person who writes the news page can change the news page, and not the passwords.',
+      'You decide what somebody may do. If their account is stolen, the thief gets very little.',
+    ],
+  },
+  python: {
+    'print()': [
+      'print("Hello")',
+      'Shows: Hello',
+      'You want to see something, or find out what your program is doing.',
+    ],
+    'name = value': [
+      'age = 15',
+      'Remembers 15 under the name age.',
+      'You need something again later, like a score or a name.',
+    ],
+    '+': [
+      'print("Py" + "thon")',
+      'Shows: Python. With numbers, it adds: 2 + 3 is 5.',
+      'You want to add up prices, or build a sentence.',
+    ],
+    'f"..."': [
+      'name = "Ada"\nprint(f"Hi {name}")',
+      'Shows: Hi Ada',
+      'A message should have a name or a number in it that changes.',
+    ],
+    if: [
+      'age = 15\nif age >= 13:\n    print("Welcome")',
+      'Shows Welcome, because 15 is at least 13.',
+      'Something should only happen sometimes.',
+    ],
+    else: [
+      'light = "red"\nif light == "green":\n    print("Go")\nelse:\n    print("Wait")',
+      'Shows: Wait',
+      'There are two ways, and one of them must happen.',
+    ],
+    elif: [
+      'score = 70\nif score > 90:\n    print("A")\nelif score > 60:\n    print("B")',
+      'Shows: B',
+      'There are more than two ways, like grades or menu choices.',
+    ],
+    'and / not': [
+      'rain = True\numbrella = False\nif rain and not umbrella:\n    print("You get wet")',
+      'Shows: You get wet. Both parts have to be true.',
+      'A decision depends on two things.',
+    ],
+    for: [
+      'for name in ["Ada", "Sam"]:\n    print(name)',
+      'Shows Ada, and then Sam.',
+      'You have a list, and want to do something with each thing in it.',
+    ],
+    'range()': [
+      'for n in range(3):\n    print(n)',
+      'Shows 0, 1 and 2. It starts at 0, and stops before 3.',
+      'You want to do something exactly 3, or 3000, times.',
+    ],
+    '[list]': [
+      'pets = ["cat", "dog"]\nprint(pets[0])',
+      'Shows: cat. Python counts from 0.',
+      'You have many things of one kind, like songs or scores.',
+    ],
+    while: [
+      'n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1',
+      'Shows 3, 2 and 1, and then stops.',
+      'You do not know how often: until the battery is full, or the player gives up.',
+    ],
+    def: [
+      'def greet(name):\n    print("Hi " + name)\n\ngreet("Sam")',
+      'Teaches Python the word greet, and uses it. Shows: Hi Sam',
+      'You are writing the same lines for the third time.',
+    ],
+    return: [
+      'def double(n):\n    return n * 2\n\nprint(double(4))',
+      'Hands 8 back, and print shows it.',
+      'A function works something out, and you need the answer.',
+    ],
+    '{"key": value}': [
+      'ages = {"Ada": 36, "Sam": 15}\nprint(ages["Sam"])',
+      'Shows: 15',
+      'You want to look something up by its name, like in a phone book.',
+    ],
+    '.append()': [
+      'pets = ["cat"]\npets.append("dog")\nprint(pets)',
+      "Shows: ['cat', 'dog']",
+      'The list grows while the program is running.',
+    ],
+  },
+  net: {
+    'IP address': [
+      '',
+      '192.168.1.20 could be your phone at home, and 192.168.1.1 your router.',
+      'You want to connect to a printer, a camera or a server.',
+    ],
+    'ip addr': [
+      'ip addr',
+      'Shows the addresses of this computer. Look for the word inet.',
+      'Somebody asks "What is your IP?", or you want to know if you got one at all.',
+    ],
+    ping: [
+      'ping example.com',
+      'Sends small messages, and shows how long each answer takes. Ctrl+C stops it.',
+      'A page does not load, and you want to know if the other side is there.',
+    ],
+    gateway: [
+      '',
+      'At home, the gateway is your router. Everything for the internet goes there first.',
+      'You can reach the printer, and not the internet. Then look at the gateway.',
+    ],
+    traceroute: [
+      'traceroute example.com',
+      'Lists every stop between you and example.com.',
+      'Something is slow or broken on the way, and you want to know where.',
+    ],
+    ssh: [
+      'ssh sam@192.168.1.50',
+      'Signs you in to that computer as sam. What you type now happens over there.',
+      'The server is in another building, or in another country.',
+    ],
+    'ip route': [
+      'ip route',
+      'Shows where traffic goes. The line with "default" is your way to the internet.',
+      'You have an address, but nothing outside answers.',
+    ],
+    '/24': [
+      '',
+      '192.168.1.20/24 and 192.168.1.77/24 are neighbors. 192.168.2.5 is not.',
+      'Two devices are next to each other, and cannot see each other.',
+    ],
+    'ip addr add': [
+      'sudo ip addr add 192.168.1.50/24 dev eth0',
+      'Gives this computer the address 192.168.1.50. It is gone after a restart.',
+      'A server needs an address right now, and nothing hands them out.',
+    ],
+    DNS: [
+      '',
+      'You type example.com, DNS answers with a number, and your browser goes there.',
+      'A site works by its number, but not by its name. Then DNS is the problem.',
+    ],
+    nslookup: [
+      'nslookup example.com',
+      'Shows the address that belongs to example.com, and who told you.',
+      'You want to check if a name leads to the right place.',
+    ],
+    '/etc/resolv.conf': [
+      'cat /etc/resolv.conf',
+      'Shows which DNS server this computer asks.',
+      'Names lead to strange places, and you want to know who is giving the answers.',
+    ],
+    port: [
+      '',
+      'Websites use port 443, and ssh uses port 22. Same address, different doors.',
+      'One service works and another does not, on the same computer.',
+    ],
+    'ss -tln': [
+      'ss -tln',
+      'Lists the ports on this computer that wait for visitors.',
+      'You want to know what a server has open, before somebody else finds out.',
+    ],
+    ufw: [
+      'sudo ufw allow 443',
+      'Lets visitors in on port 443, for a website.',
+      'You want to close everything, and open only what you need.',
+    ],
+  },
+  net2: {
+    DHCP: [
+      '',
+      'You join the wifi at a cafe, and a second later you have an address. That was DHCP.',
+      'Many devices come and go, and nobody wants to type in numbers.',
+    ],
+    '169.254': [
+      '',
+      'Your laptop shows 169.254.10.3. It asked for an address, and nobody answered.',
+      'The wifi looks fine, and nothing works. This number tells you why.',
+    ],
+    lease: [
+      '',
+      'A cafe lends an address for an hour. After that, somebody else can have it.',
+      'A place has many visitors, and not enough addresses for all of them forever.',
+    ],
+    'dhcp-range': [
+      'dhcp-range=192.168.1.50,192.168.1.150,12h',
+      'Gives away the addresses from .50 to .150, for twelve hours each.',
+      'You set up a small network with dnsmasq, and choose how many devices fit.',
+    ],
+    dhclient: [
+      'sudo dhclient eth0',
+      'Asks for an address on the network card eth0.',
+      'DHCP works again, and your computer still has the old address, or none.',
+    ],
+    ipcalc: [
+      'ipcalc 192.168.1.0/24',
+      'Shows the first address, the last one, and that 254 devices fit.',
+      'You are planning a network, and do not want to count by hand.',
+    ],
+    '/22 or /26': [
+      '',
+      'A /26 has room for 62 devices. A /22 has room for 1022.',
+      'Ten tills need a small network. A whole school needs a big one.',
+    ],
+    broadcast: [
+      '',
+      'In 192.168.1.0/24, it is 192.168.1.255. Everybody hears what is sent there.',
+      'A device wants to ask everybody at once: "Who can give me an address?"',
+    ],
+    'private address': [
+      '',
+      '192.168.1.20 is used in millions of homes at the same time. That is fine, because it stays inside.',
+      'You want to know if an address is inside your network, or out on the internet.',
+    ],
+    'public address': [
+      'curl ifconfig.me',
+      'Asks a website which address it sees when you visit.',
+      'Somebody outside needs to reach you, or a server has to let you in.',
+    ],
+    NAT: [
+      '',
+      'Five phones at home, one address outside. The router remembers which answer belongs to whom.',
+      'Many devices have to share one connection.',
+    ],
+    MASQUERADE: [
+      'sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE',
+      'Everything that leaves through eth0 gets the address of this router.',
+      'You are turning a Linux computer into a router.',
+    ],
+    'conntrack -L': [
+      'sudo conntrack -L',
+      'Lists every connection that the router is remembering, with both addresses.',
+      'Somebody outside complains about your address, and you need to know which device it was.',
+    ],
+    tcpdump: [
+      'sudo tcpdump -i eth0 port 53',
+      'Shows every DNS question that passes by on eth0.',
+      'Two computers disagree about what was sent. This shows you.',
+    ],
+    'Discover, Offer, Request, Ack': [
+      '',
+      '"Is there an address for me?" "Take this one." "Yes, please." "It is yours."',
+      'Somebody does not get an address, and you want to see at which step it stops.',
+    ],
+    'ip neigh': [
+      'ip neigh',
+      'Lists the devices nearby, with their IP address and their hardware address.',
+      'You know the IP address of a strange device, and want to know which device it is.',
+    ],
+    'bridge fdb show': [
+      'bridge fdb show',
+      'Lists hardware addresses, and the socket where each of them was seen.',
+      'You have found a bad device on paper, and now you need the cable.',
+    ],
+    'ip link set': [
+      'sudo ip link set eth0 down',
+      'Switches eth0 off. With up at the end, it goes on again.',
+      'You want to cut off one cable, without walking to it.',
+    ],
+    'bottom to top': [
+      '',
+      'No internet? Is the cable in? Is there an address? Does the router answer? Does the outside? Do names work?',
+      'Everything seems broken, and people are asking when it will work again.',
+    ],
+    'ip route replace': [
+      'sudo ip route replace default via 192.168.1.1',
+      'From now on, traffic for the internet goes to 192.168.1.1.',
+      'Your computer is using the wrong router.',
+    ],
+  },
+  git: {
+    'git init': [
+      'git init',
+      'Starts keeping the history of the folder that you are in.',
+      'You begin a new project, and want to be able to go back later.',
+    ],
+    'git status': [
+      'git status',
+      'Shows which files changed, and which are ready to be saved.',
+      'You do not remember what you were doing. It is always safe to type.',
+    ],
+    'git add': [
+      'git add index.html',
+      'Puts index.html into the next save. A dot instead of a name takes everything.',
+      'You changed five files, and only two of them belong together.',
+    ],
+    'git commit': [
+      'git commit -m "Fix the menu"',
+      'Saves what you added, with a note.',
+      'Something works. Save it before you break it again.',
+    ],
+    'git diff': [
+      'git diff',
+      'Shows the lines that you changed and have not added yet. A minus is old, a plus is new.',
+      'It worked an hour ago, and you want to know what you did.',
+    ],
+    'git log --oneline': [
+      'git log --oneline',
+      'Lists every save, one on each line, with the newest first.',
+      'You want to find the day when something changed.',
+    ],
+    'git show': [
+      'git show a1b2c3d',
+      'Opens that one save: who, when, and which lines.',
+      'You found a suspicious line in the log, and want to look inside.',
+    ],
+    'git restore': [
+      'git restore index.html',
+      'Throws away your changes in index.html, and brings back the saved one. This cannot be undone.',
+      'Your idea did not work, and you want a clean start.',
+    ],
+    'git branch': [
+      'git branch',
+      'Lists your branches, with a star next to the one you are on.',
+      'You forgot which version you are working on.',
+    ],
+    'git switch -c': [
+      'git switch -c new-menu',
+      'Makes a branch called new-menu, and moves you to it.',
+      'You want to try something, without touching the version that works.',
+    ],
+    'git switch': [
+      'git switch main',
+      'Moves you back to the branch main. Your files change with it.',
+      'Somebody needs a quick fix in the real version.',
+    ],
+    'git merge': [
+      'git merge new-menu',
+      'Brings the work from new-menu into the branch that you are on.',
+      'Your experiment worked, and it should become part of the project.',
+    ],
+    conflict: [
+      '',
+      'You wrote "Open at 9", and a friend wrote "Open at 10", in the same line. Git asks you to choose.',
+      'It happens when people work on the same file. It is normal, and nothing is broken.',
+    ],
+    'git revert': [
+      'git revert a1b2c3d',
+      'Makes a new save that undoes that old one. The history stays.',
+      'A bad change is already online, and other people have it too.',
+    ],
+  },
+  sql: {
+    'SELECT ... FROM': [
+      'SELECT name, city FROM customers;',
+      'Shows two columns, for every customer.',
+      'You want to see what is in a table.',
+    ],
+    '*': [
+      'SELECT * FROM customers;',
+      'Shows all of the columns.',
+      'You see a table for the first time, and want to know what is in it.',
+    ],
+    WHERE: [
+      "SELECT * FROM customers WHERE city = 'Rome';",
+      'Shows only the customers from Rome.',
+      'You do not want everybody. You want the ones that match.',
+    ],
+    'ORDER BY': [
+      'SELECT * FROM orders ORDER BY price DESC;',
+      'Puts the most expensive order first. Without DESC, the cheapest comes first.',
+      'You want the newest, the biggest, or A to Z.',
+    ],
+    LIKE: [
+      "SELECT * FROM customers WHERE name LIKE 'Mc%';",
+      'Finds McBride and McKay. The % stands for anything.',
+      'You only remember how a name begins.',
+    ],
+    DISTINCT: [
+      'SELECT DISTINCT city FROM customers;',
+      'Shows each city once, even if a hundred customers live there.',
+      'You want to know which cities there are, and not see them again and again.',
+    ],
+    'AND / OR': [
+      "SELECT * FROM customers WHERE city = 'Rome' AND age < 20;",
+      'Both have to be true. With OR, one of them is enough.',
+      'You are looking for something with two conditions.',
+    ],
+    'COUNT(*)': [
+      'SELECT COUNT(*) FROM orders;',
+      'Answers with one number: how many orders there are.',
+      'Somebody asks "How many?"',
+    ],
+    'GROUP BY': [
+      'SELECT city, COUNT(*) FROM customers GROUP BY city;',
+      'Shows each city, with the number of customers in it.',
+      'Somebody asks "How many in each city?", or in each month.',
+    ],
+    LIMIT: [
+      'SELECT * FROM orders ORDER BY price DESC LIMIT 3;',
+      'Shows the three most expensive orders.',
+      'You want a top three, or only a small look at a huge table.',
+    ],
+    JOIN: [
+      'SELECT customers.name, orders.price\nFROM customers\nJOIN orders ON orders.customer_id = customers.id;',
+      'Shows who paid what. The names come from one table, and the prices from another.',
+      'The answer is spread over two tables.',
+    ],
+    'IS NULL': [
+      'SELECT * FROM customers WHERE phone IS NULL;',
+      'Finds everybody without a phone number. With = NULL, you would find nobody.',
+      'You want to know what is missing.',
+    ],
+    'LEFT JOIN': [
+      'SELECT customers.name, orders.price\nFROM customers\nLEFT JOIN orders ON orders.customer_id = customers.id;',
+      'Shows every customer, also those who never ordered. Their price is empty.',
+      'You want to find who did not buy, come or answer.',
+    ],
+    INSERT: [
+      "INSERT INTO customers (name, city) VALUES ('Ada', 'Rome');",
+      'Adds Ada from Rome as a new row.',
+      'Somebody fills in a form, and it has to be saved.',
+    ],
+    UPDATE: [
+      "UPDATE customers SET city = 'Paris' WHERE name = 'Ada';",
+      'Changes the city of Ada. Without the WHERE, everybody moves to Paris.',
+      'Something is wrong, or has changed.',
+    ],
+    DELETE: [
+      'DELETE FROM orders WHERE id = 7;',
+      'Removes order 7. Without the WHERE, it removes all of them.',
+      'Something should not be there. Run it as a SELECT first, to see what you would lose.',
+    ],
+  },
+  cyber: {
+    phishing: [
+      '',
+      '"Your package is waiting. Pay $1 now." It wants your card, and there is no package.',
+      'A message is in a hurry, and wants a password, money or a click.',
+    ],
+    "sender's address": [
+      '',
+      'help@mybank.com.account-check.example is not from mybank.com. Read the end of the address first.',
+      'A message says that it comes from your bank, your school or your boss.',
+    ],
+    grep: [
+      'grep "Failed password" auth.log',
+      'Shows only the sign-ins that went wrong.',
+      'You want to know if somebody is trying to get in.',
+    ],
+    '| wc -l': [
+      'grep "Failed password" auth.log | wc -l',
+      'Answers with a number: how many times it went wrong.',
+      'Three wrong passwords are a tired person. Three thousand are a robot.',
+    ],
+    'brute force': [
+      '',
+      '1234, password, summer... A program can try thousands of them while you read this.',
+      'You see many failed sign-ins from one address, and then one that works.',
+    ],
+    'ufw deny from': [
+      'sudo ufw deny from 203.0.113.9',
+      'Blocks everything that comes from that address.',
+      'One address is attacking you, and you want it to stop now.',
+    ],
+    hash: [
+      '',
+      'A good website does not keep your password. It keeps the fingerprint, and compares.',
+      'You want to check something without keeping the secret itself.',
+    ],
+    sha256sum: [
+      'sha256sum photo.jpg',
+      'Prints 64 letters and numbers. Change one dot in the photo, and all of them are different.',
+      'You want to know if a file is still exactly the same, or if a download is the real one.',
+    ],
+    passphrase: [
+      '',
+      '"correct" is weak. Four random words, like "lamp river tuba snow", are strong, and easy to remember.',
+      'You need a password that you have to type by yourself.',
+    ],
+    'usermod -L': [
+      'sudo usermod -L sam',
+      'Locks the password of sam. With -U, it is open again.',
+      "Somebody stole Sam's password, and you need time to think.",
+    ],
+    'two-step sign-in': [
+      '',
+      'The thief has your password, but not your phone. So they cannot get in.',
+      'Turn it on for your email first. Every other password can be reset from there.',
+    ],
+    diff: [
+      'diff old.conf new.conf',
+      'Shows only the lines that are different.',
+      'Something changed in a long file, and nobody says what.',
+    ],
+    'chmod o-w': [
+      'chmod o-w gates.conf',
+      'Other people can no longer change gates.conf.',
+      'You find an important file that anybody can write to.',
+    ],
+    contain: [
+      '',
+      'Take the infected laptop off the wifi first. Then find out what happened.',
+      'Something bad is happening right now.',
+    ],
+    evidence: [
+      'cp auth.log auth-copy.log',
+      'Keeps a copy of the log, before anybody cleans up.',
+      'You want to know later how they got in.',
+    ],
+    backup: [
+      'cp -r photos /media/usb/photos',
+      'Copies the whole folder to a USB drive.',
+      'Before anything goes wrong. Afterwards, it is too late.',
+    ],
+  },
+  cyber2: {
+    alert: [
+      '',
+      '"Sam signed in from Brazil." Maybe Sam is on vacation. Maybe it is not Sam.',
+      'A tool shows you something odd, and a person has to look at it.',
+    ],
+    'false alarm': [
+      '',
+      'Sam really is in Brazil. Close the alert, and write that down.',
+      'The same alert will ring again tomorrow, and your note saves somebody ten minutes.',
+    ],
+    severity: [
+      '',
+      "A loud alarm about a printer can wait. A quiet one about the boss's account cannot.",
+      'Ten alerts are waiting, and you can only begin with one.',
+    ],
+    escalate: [
+      '',
+      '"This looks real. Here is what I saw, and when." Then it goes to somebody with more rights.',
+      'You are sure that it is serious, or you are not sure and it could be.',
+    ],
+    baseline: [
+      '',
+      'Sam signs in at 9, Monday to Friday. So Sunday at 3 a.m. is strange.',
+      'You want to notice what is unusual. For that, you need to know what is usual.',
+    ],
+    cut: [
+      "cut -d ' ' -f 2 signins.txt",
+      'Shows only the second word of every line.',
+      'The lines are long, and you only care about the names.',
+    ],
+    'uniq -c': [
+      'sort names.txt | uniq -c',
+      'Shows each name once, with how often it was there.',
+      'You want to know who appears the most.',
+    ],
+    sort: [
+      'sort names.txt',
+      'Puts the lines in order, from A to Z.',
+      'You want to see things that belong together next to each other.',
+    ],
+    timeline: [
+      '',
+      '09:02 email opened. 09:03 password typed. 09:10 files copied. Now it is a story.',
+      'You have to explain what happened, and in which order.',
+    ],
+    'cat a b': [
+      'cat doors.log signins.log | sort',
+      'Joins both logs, and puts the lines in order. It works when every line begins with the time.',
+      'Two logs each know a part of the story.',
+    ],
+    'outgoing traffic': [
+      '',
+      'A camera that sends 40 GB at night is sending it to somebody.',
+      'You are looking for stolen data, or for a device that works for somebody else.',
+    ],
+    'grep -v': [
+      'grep -v office signins.txt',
+      'Hides every line with "office" in it, and shows the rest.',
+      'Most lines are normal, and you want them out of the way.',
+    ],
+    'sort -n -k': [
+      'sort -n -k 3 traffic.txt',
+      'Sorts by the number in the third column. The biggest is at the bottom.',
+      'You want to know who sent the most.',
+    ],
+    'ufw deny out to': [
+      'sudo ufw deny out to 203.0.113.9',
+      'Nothing on this computer can send to that address any more.',
+      'Something inside is talking to a stranger.',
+    ],
+    'head -n 1': [
+      'sort signins.txt | head -n 1',
+      'Shows only the first line, which is the earliest one.',
+      'You want to know when it all began.',
+    ],
+    'default password': [
+      '',
+      'The camera came with admin and admin. So did every other camera of that kind.',
+      'You plug in something new: a router, a camera, a printer. Change it first.',
+    ],
+    report: [
+      '',
+      '"On Tuesday at 03:12, somebody signed in as Sam. We locked the account at 03:20."',
+      'It is over, and your boss, or the next shift, has to understand it in two minutes.',
+    ],
+    'clean backup': [
+      '',
+      "They got in on Tuesday. So Monday's backup is good, and Wednesday's has the thief in it.",
+      'You are bringing files back after an attack.',
+    ],
+  },
+  cloud: {
+    'the cloud': [
+      '',
+      'Your photos on your phone are also on a computer in a big building, far away.',
+      'You need a computer or space today, and do not want to buy one.',
+    ],
+    'aws sts get-caller-identity': [
+      'aws sts get-caller-identity',
+      'Shows the account and the user that you are signed in with.',
+      'Something says "access denied", and you may be the wrong user.',
+    ],
+    instance: [
+      '',
+      'You rent one for an afternoon, test your website on it, and give it back.',
+      'You need a computer that is always on, and not under your desk.',
+    ],
+    region: [
+      '',
+      'us-east-1 is in Virginia, and eu-west-1 is in Ireland. Your list only shows one of them.',
+      'You choose one close to your visitors. And when something is "gone", you look here first.',
+    ],
+    'aws configure set region': [
+      'aws configure set region eu-west-1',
+      'From now on, every command looks at Ireland.',
+      'You are tired of typing --region every time.',
+    ],
+    'aws ec2 describe-instances': [
+      'aws ec2 describe-instances',
+      'Lists the computers that you rent in this region.',
+      'You want to know what is running, and what you are paying for.',
+    ],
+    'aws ec2 start-instances': [
+      'aws ec2 start-instances --instance-ids i-0abc12345def67890',
+      'Switches on the computer with that ID.',
+      'You stopped it for the weekend to save money, and it is Monday.',
+    ],
+    bucket: [
+      '',
+      'my-band-photos-2026 is a good name. photos was taken long ago.',
+      'You have many files, like pictures for a website, or backups.',
+    ],
+    'aws s3 mb': [
+      'aws s3 mb s3://my-band-photos-2026',
+      'Makes a new, empty bucket. Nobody else can see it.',
+      'You start a project, and it needs a place for its files.',
+    ],
+    'aws s3 cp': [
+      'aws s3 cp poster.jpg s3://my-band-photos-2026/',
+      'Copies poster.jpg into the bucket. Swap the two, and it comes back.',
+      'You want to upload or download a file.',
+    ],
+    'aws s3 ls': [
+      'aws s3 ls s3://my-band-photos-2026',
+      'Lists the files in that bucket. Without a name, it lists your buckets.',
+      'You want to check if the upload worked.',
+    ],
+    'public bucket': [
+      '',
+      'The pictures of an online shop are public. The list of its customers must never be.',
+      'You decide who may see a file. When you are not sure, keep it private.',
+    ],
+    'aws s3api delete-bucket-policy': [
+      'aws s3api delete-bucket-policy --bucket my-band-photos-2026',
+      'Removes the rules of that bucket, also the one that lets strangers read it.',
+      'You find out that a bucket is open to the whole world.',
+    ],
+    IAM: [
+      '',
+      'Ada may start computers. Sam may only look at photos. IAM keeps that list.',
+      'More than one person uses the same account.',
+    ],
+    policy: [
+      '',
+      'AmazonS3ReadOnlyAccess means: you may look at files, and not change them.',
+      'You want to give somebody exactly enough rights for their job.',
+    ],
+    'access key': [
+      '',
+      'A backup program uses a key to sign in, because it cannot type a password.',
+      'A program needs your account. Keep the key out of your code, and out of GitHub.',
+    ],
+    'aws iam update-access-key': [
+      'aws iam update-access-key --user-name sam --access-key-id AKIAIOSFODNN7EXAMPLE --status Inactive',
+      'Switches that key off. With Active, it works again.',
+      'A key may have leaked. Do this first, and look for the reason later.',
+    ],
+    'aws iam attach-user-policy': [
+      'aws iam attach-user-policy --user-name sam --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess',
+      'From now on, sam may look at all the files in S3.',
+      'Somebody new needs rights. Give the smallest policy that works.',
+    ],
+    'pay for what you use': [
+      '',
+      'A computer for one hour can cost a few cents. A big one, forgotten for a month, can cost thousands.',
+      'You are planning a project. Set an alarm for the bill before you do anything else.',
+    ],
+    'aws ec2 terminate-instances': [
+      'aws ec2 terminate-instances --instance-ids i-0abc12345def67890',
+      'Deletes that computer for good. You cannot get it back.',
+      'A test is over, and you do not want to pay for it any more.',
+    ],
+    'security group': [
+      '',
+      'Port 443 is open for everybody. Port 22 is only open for the office.',
+      'You put a computer online, and decide who may knock.',
+    ],
+    '0.0.0.0/0': [
+      '',
+      'A rule for 0.0.0.0/0 on port 443 is a shop with an open door. On port 22, it is an open back door.',
+      'You read a security group, and want to know if the whole world may come in.',
+    ],
+    'aws ec2 revoke-security-group-ingress': [
+      'aws ec2 revoke-security-group-ingress --group-id sg-0abc12345def67890 --protocol tcp --port 22 --cidr 0.0.0.0/0',
+      'The world can no longer reach port 22.',
+      'You find a door that should not be open.',
+    ],
+    'load balancer': [
+      '',
+      'Three tills in a supermarket, and somebody who sends you to the shortest line.',
+      'One computer is not enough for all of your visitors.',
+    ],
+    'auto scaling group': [
+      '',
+      'You say: at least 2, at most 8. At night one of them breaks, and a new one starts by itself.',
+      'You want to sleep, even when a computer does not.',
+    ],
+    'availability zone': [
+      '',
+      'us-east-1a and us-east-1b are different buildings. If one loses power, the other goes on.',
+      'Your website should survive a fire, a flood or a broken cable.',
+    ],
+    'scale out and in': [
+      '',
+      'Eight computers on the day of the concert, and two on the day after.',
+      'You have busy days and quiet days, and only want to pay for what you need.',
+    ],
+  },
+  docker: {
+    image: [
+      '',
+      'The image called postgres has a whole database in it, ready to start.',
+      'You want to use a program without installing it.',
+    ],
+    container: [
+      '',
+      'One image of a game server, and three containers from it: three games at once.',
+      'You want something to run, and to throw it away later.',
+    ],
+    'docker images': [
+      'docker images',
+      'Lists the images that you have, and how big they are.',
+      'Your disk is full, or you forgot the name of one.',
+    ],
+    'docker run -d': [
+      'docker run -d --name web nginx',
+      'Starts the web server nginx in the background, and calls it web.',
+      'You want to try a program in ten seconds.',
+    ],
+    'docker ps': [
+      'docker ps',
+      'Lists what is running, with names and ports.',
+      'A website is down, and you want to know if it is even running.',
+    ],
+    '-p 8080:80': [
+      'docker run -d -p 8080:80 nginx',
+      'Now http://localhost:8080 on your computer shows the website inside.',
+      'It is running, and your browser cannot reach it.',
+    ],
+    'docker stop': [
+      'docker stop web',
+      'Stops web. You can start it again with docker start web.',
+      'You need a break, and not a goodbye.',
+    ],
+    'docker rm': [
+      'docker rm web',
+      'Throws the stopped container web away. The image stays.',
+      'You want to use the name again, or tidy up.',
+    ],
+    Dockerfile: [
+      'FROM python:3.13-slim\nCOPY game.py .\nCMD ["python", "game.py"]',
+      'Three lines, and your game runs on every computer that has Docker.',
+      'You want to share a program, and not the trouble of setting it up.',
+    ],
+    FROM: [
+      'FROM node:22',
+      'Starts with an image that already has Node.js in it.',
+      'It is the first line of a Dockerfile. Choose the one with the language that you use.',
+    ],
+    'docker build -t': [
+      'docker build -t my-game .',
+      'Makes an image called my-game from the Dockerfile in this folder. Mind the dot.',
+      'You wrote a Dockerfile, or changed your code.',
+    ],
+    'docker ps -a': [
+      'docker ps -a',
+      'Also lists the containers that have stopped.',
+      'You started something, and docker ps does not show it.',
+    ],
+    CMD: [
+      'CMD ["python", "game.py"]',
+      'Runs game.py when somebody starts the container.',
+      'Your container stops at once, because nobody told it what to do.',
+    ],
+    layer: [
+      '',
+      'You changed one line of code, and the build takes two seconds, because the other steps were kept.',
+      'Your builds are slow. Put the steps that rarely change at the top.',
+    ],
+    'exit code': [
+      '',
+      'Exited (0): finished. Exited (1): something went wrong. Look at the logs.',
+      'A container has stopped, and you want to know if that was a problem.',
+    ],
+    'docker logs': [
+      'docker logs web',
+      'Shows everything that web has printed.',
+      'It stopped, or behaves strangely, and you want to know why.',
+    ],
+    '-e NAME=value': [
+      'docker run -d -e POSTGRES_PASSWORD=secret postgres',
+      'Starts a database, and tells it which password to use.',
+      'The same image needs other settings on your computer than on the real server.',
+    ],
+    'docker exec': [
+      'docker exec web ls /etc/nginx',
+      'Lists the files in that folder, inside web.',
+      'You want to look into the box while it is running.',
+    ],
+    rebuild: [
+      'docker build -t my-game .',
+      'Makes the image again, with your new files. Then start a new container from it.',
+      'You changed your code, and still see the old version.',
+    ],
+    'docker cp': [
+      'docker cp web:/etc/nginx/nginx.conf .',
+      'Copies that file out of web, into this folder.',
+      'Something in a container has to be saved, before you throw it away.',
+    ],
+    'docker volume create': [
+      'docker volume create game-data',
+      'Makes an empty volume called game-data.',
+      'You start something that has to remember things.',
+    ],
+    volume: [
+      '',
+      'The game server gets an update, and all the players keep their scores.',
+      'Data has to be there tomorrow, even if the container is not.',
+    ],
+    '-v guestbook:/data': [
+      'docker run -d -v game-data:/data my-game',
+      'What the program saves in /data goes into the volume game-data.',
+      'You start a database, or anything else that saves files.',
+    ],
+    'docker tag': [
+      'docker tag my-game ada/my-game:1.0',
+      'Gives the same image a second name, with your user name and a version.',
+      'You want to put it online, and the name has to say whose it is.',
+    ],
+    registry: [
+      '',
+      'Docker Hub is the biggest one. When you run nginx for the first time, it comes from there.',
+      'You want to share an image, or use one that somebody else made.',
+    ],
+    'docker push': [
+      'docker push ada/my-game:1.0',
+      'Uploads your image to Docker Hub.',
+      'Another computer, or another person, should be able to run it.',
+    ],
+    'compose.yaml': [
+      'services:\n  web:\n    image: nginx\n    ports:\n      - "8080:80"',
+      'Describes a container with its image and its port, in a file that you can keep in Git.',
+      'Your project needs more than one container, or your docker run line is getting very long.',
+    ],
+    'docker compose up -d': [
+      'docker compose up -d',
+      'Starts everything in compose.yaml, in the background.',
+      'It is morning, and you want your whole project to run.',
+    ],
+    'docker compose down': [
+      'docker compose down',
+      'Stops and removes all of it. The volumes stay.',
+      'You are done for today.',
+    ],
+  },
+  regex: {
+    'plain text': [
+      'cat',
+      'Finds "cat" in "a cat", and also in "category".',
+      'You know exactly what you are looking for.',
+    ],
+    '.': ['c.t', 'Finds cat, cot and c-t.', 'One letter could be anything, or is hard to read.'],
+    [r`\d`]: [
+      r`\d`,
+      'In "Room 42", it finds the 4 and the 2.',
+      'You are looking for numbers, and it does not matter which.',
+    ],
+    '+': [
+      r`\d+`,
+      'In "Room 42", it finds 42 as one piece.',
+      'You do not know how long it is, but there is at least one.',
+    ],
+    [r`\.`]: [
+      r`\d+\.\d+`,
+      'Finds 3.14, and not 3x14.',
+      'You mean a real dot, like in a price or a file name.',
+    ],
+    '[abc]': ['gr[ae]y', 'Finds gray and grey.', 'There are two or three ways to write something.'],
+    '[A-Z]': [
+      '[A-Z][a-z]+',
+      'Finds words like Rome and Ada, with a capital at the start.',
+      'You are looking for names.',
+    ],
+    '{3}': [
+      r`\d{3}-\d{4}`,
+      'Finds 555-0142.',
+      'You know how long it has to be, like a phone number.',
+    ],
+    [r`\b`]: [
+      r`\bcat\b`,
+      'Finds cat, and not category.',
+      'You want the whole word, and not a piece of another one.',
+    ],
+    '[^abc]': [r`[^0-9]`, 'In "12a4", it finds the a.', 'You want to find what does not belong.'],
+    '^': [
+      '^Error',
+      'Finds Error, but only at the start of a line.',
+      'In a log, the first word says what kind of line it is.',
+    ],
+    $: [
+      r`\.jpg$`,
+      'Finds .jpg, but only at the end of a line.',
+      'You have a list of files, and want one kind.',
+    ],
+    '?': ['colou?r', 'Finds color and colour.', 'Something may be there, or not.'],
+    '|': ['cat|dog', 'Finds cat, and finds dog.', 'You are looking for one of a few words.'],
+    '.*': [
+      'Total.*',
+      'Finds "Total: 45 dollars": the word, and the rest of the line.',
+      'You know how it begins, and want everything after it.',
+    ],
+    greedy: [
+      '<.*>',
+      'In "<b>hi</b>", it takes all of it, and not only <b>.',
+      'Your pattern finds much more than you wanted.',
+    ],
+    '.*?': [
+      '<.*?>',
+      'In "<b>hi</b>", it finds <b>, and then </b>.',
+      'You want to stop at the first end, and not at the last one.',
+    ],
+    '()': [
+      r`(\d+):(\d+)`,
+      'In "17:45", it finds the time, and remembers 17 and 45.',
+      'You need the pieces, and not only the whole thing.',
+    ],
+    $1: [
+      '$2 $1',
+      'After (\\w+) (\\w+) has found "Ada Quill", this turns it into "Quill Ada".',
+      'You want to change the order of things in a thousand lines at once.',
+    ],
+    [r`\w`]: [
+      r`\w+`,
+      'In "red-hot tea", it finds red, hot and tea.',
+      'You are looking for words, and do not care which.',
+    ],
+    [r`\s`]: [
+      r`bus\s+stop`,
+      'Finds "bus stop", even with five spaces in between.',
+      'People, and scanners, are not careful with spaces.',
+    ],
+    '{2,4}': [
+      r`\b\d{2,4}\b`,
+      'Finds 42 and 2026, and not 7.',
+      'The length can change a little, and not too much.',
+    ],
+    'piece by piece': [
+      r`^\d+ \w+ \w+$`,
+      'First \\d+, then a space and \\w+, then one more. At the end, it finds "14 Harbor Rise".',
+      'The pattern is long. Test each piece before you add the next one.',
+    ],
+  },
+};

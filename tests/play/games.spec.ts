@@ -62,7 +62,13 @@ for (const id of GAMES) {
     for (const [n, script] of TYPED[id] || []) await playChapter(page, n, [0], script);
     await page.click('#back');
     const missing = await page.locator('#list li:not(.got)').count();
-    const unlearned = await page.locator('#sheet .no dt').allInnerTexts();
+    await page
+      .locator('#sheet details')
+      .evaluateAll((all) => all.forEach((d: any) => (d.open = true)));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    const unlearned = await page.locator('#sheet .no b').allInnerTexts();
     expect({ problems, missing, unlearned }).toEqual({ problems: [], missing: 0, unlearned: [] });
   });
 

@@ -80,3 +80,6 @@ song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
 
 Open `src/games/why.ts`. It has the "What is this?" text of every game, and one "In real life" line for each chapter.
 If your chapter teaches something new, change that line, so that players know when they would use it.
+
+Then open `src/games/examples.ts`. Everything in your game's `glossary` needs a line there: something to type, what it does,
+and when you would use it. Players see it when they tap that line in the cheat sheet. `npm test` tells you if one is missing.

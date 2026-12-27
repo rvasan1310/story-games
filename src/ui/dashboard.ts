@@ -2,6 +2,7 @@
 import { byId, escapeHtml } from '../engine/dom';
 import { sync } from '../engine/music';
 import { why } from '../games/why';
+import { examples } from '../games/examples';
 import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
 import { play, stopClock } from '../engine/story';
 import { games } from '../games';
@@ -104,13 +105,24 @@ export function showDashboard() {
 
   byId('sheet').innerHTML = Object.entries(game.glossary)
     .map(([name, meaning]) => {
-      const known = save.cmds.includes(name);
-      return `<div class="${known ? '' : 'no'}"><dt>${escapeHtml(name)}</dt><dd>${known ? meaning : 'not learned yet'}</dd></div>`;
+      const title = `<b>${escapeHtml(name)}</b>`;
+      if (!save.cmds.includes(name))
+        return `<div class="no">${title}<span>not learned yet</span></div>`;
+      return `<details><summary>${title}<span>${meaning}</span></summary>${showExample(name)}</details>`;
     })
     .join('');
   byId('wipe').textContent = 'Erase my progress';
   byId('home').scrollTop = 0;
   sync();
+}
+
+/** What opens when the player taps a line of the cheat sheet. */
+function showExample(name: string) {
+  const [code, does, when] = examples[game.id][name];
+  const top = code
+    ? `<h4>Try it</h4><pre>${escapeHtml(code)}</pre><h4>What it does</h4>`
+    : '<h4>For example</h4>';
+  return `<div>${top}<p>${escapeHtml(does)}</p><h4>When you'd use it</h4><p>${escapeHtml(when)}</p></div>`;
 }
 
 /** The link between part 1 and part 2. Nobody has to finish part 1 first. */
