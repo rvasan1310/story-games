@@ -1,0 +1,177 @@
+/**
+ * Why anybody would want to learn this.
+ *
+ * `what`, `who` and `after` are on the game's page, for people who have never heard of the tool.
+ * `chapters` has one line for the end of each chapter: where that skill turns up in real life.
+ * Keep it short, and write it for somebody who is new to all of it.
+ */
+export interface Why {
+  title: string;
+  what: string;
+  who: string;
+  after: string;
+  chapters: [string, string, string, string, string];
+}
+
+export const why: Record<string, Why> = {
+  linux: {
+    title: 'What is Linux?',
+    what: 'A system that runs computers, like Windows or macOS. You often control it by typing instead of clicking.',
+    who: 'Most websites run on Linux computers, and Android phones are built on it. People in IT and security use it every day.',
+    after: 'move around a computer, find files and fix small problems, just by typing.',
+    chapters: [
+      'A website is down, and its computer is far away. You connect to it, look at its files with these commands, and start the broken program again.',
+      'A computer is suddenly very slow. You list what is running, find the program that is stuck, and stop it.',
+      'An app crashed at night. You search thousands of lines in its log for the few that say why.',
+      '"Permission denied" is one of the most common errors on Linux. Now you know where to look first.',
+      'People put commands that they type every day into a script. After that, one word does the whole job.',
+    ],
+  },
+  linux2: {
+    title: 'What does a system administrator do?',
+    what: 'They keep computers safe and working. They decide who may do what, and which programs run by themselves.',
+    who: 'Everybody who looks after a server, and many people who work with the cloud.',
+    after:
+      'set permissions, repair a program that stopped, and let the computer do a job every night.',
+    chapters: [
+      'A file with passwords that everybody can read is a real way to get hacked. Checking permissions is one of the first things a security team does.',
+      'When somebody new joins a team, you give them the rights for their job, and no more.',
+      'A website goes down because one service has stopped. This is how you see that, read why, and start it again.',
+      'Nobody sets up a hundred computers by hand. They write one script, and let it go through the list.',
+      'Backups usually run in the middle of the night, on a schedule just like this one.',
+    ],
+  },
+  python: {
+    title: 'What is Python?',
+    what: 'A language for telling a computer what to do. It reads almost like English, so many people start with it.',
+    who: 'Scientists, people who work with data and AI, web developers, and anybody who is tired of doing the same thing by hand.',
+    after: 'write small programs that decide, repeat and remember things.',
+    chapters: [
+      'Every message with your name in it, like "Hi Sam, your order has shipped", is made this way.',
+      'If the password is right, let them in. If not, say no. Every app is full of small decisions like this.',
+      'Renaming one photo is easy. Renaming five thousand is a loop with a few lines.',
+      'Programmers put a job into a function once, and then use it everywhere. When it has a mistake, they fix it in one place.',
+      'A contact list, a shopping cart, the scores in a game: they are all lists and dictionaries, with loops that go through them.',
+    ],
+  },
+  net: {
+    title: 'What is networking?',
+    what: 'How computers find each other and talk. It is what happens between your phone and a website.',
+    who: 'The people who keep the internet working in schools, hospitals and offices. Security teams need it too.',
+    after: 'find out why something is offline, one step at a time.',
+    chapters: [
+      '"The internet is not working." The first thing that a technician does is ping, to see how far it still works.',
+      'When a video call is slow, traceroute shows the way that your data takes, and where it gets stuck.',
+      'A new printer or server that nobody can reach often has one wrong number in its address.',
+      'When a website has moved and people still land on the old one, the reason is often DNS, the phone book of the internet.',
+      'Every open port is a door. Before a server goes online, somebody checks which ones are open, and closes the rest.',
+    ],
+  },
+  net2: {
+    title: 'What does a network engineer do?',
+    what: 'They give thousands of phones an address, keep groups apart, and share a single way out to the internet.',
+    who: 'The people who set up the wifi at schools, stadiums and airports.',
+    after:
+      'explain how home wifi works, plan the size of a network, and find a problem from the bottom up.',
+    chapters: [
+      'Your phone gets an address by DHCP every time it joins a wifi network. When the addresses run out, the wifi shows full bars, and nothing loads.',
+      'Offices put guests, workers and payment machines on separate networks, so that a guest cannot reach the money.',
+      'Your router at home does this right now. All of your devices share one public address.',
+      'When nobody can explain a problem, engineers look at the traffic itself. It shows what the computers really said.',
+      'Good technicians do not guess. Cable, address, router, name, and then the app: one thing at a time.',
+    ],
+  },
+  git: {
+    title: 'What is Git?',
+    what: 'A way to save every version of your work, so that you can go back, or try something without breaking it.',
+    who: 'Almost every programmer. It is also how many people work on the same project without overwriting each other.',
+    after: 'save your work in steps, look at old versions, and undo a mistake.',
+    chapters: [
+      'No more "essay_final_v2_REALLY_final". Each commit is a saved step, with a note that says what changed.',
+      'Something worked yesterday, and today it does not. Git shows you exactly which lines are different.',
+      'A team tries a new idea on a branch. If it does not work, the real project was never touched.',
+      'Two people changed the same line. This happens in every team, and a person has to decide what stays.',
+      'A bad change is already online. Reverting it is often the quickest way to repair the site.',
+    ],
+  },
+  sql: {
+    title: 'What is SQL?',
+    what: 'A language for asking questions about information that is kept in tables. That is how most apps keep it.',
+    who: 'Developers, analysts, banks, shops and hospitals. It is one of the most useful skills in an office.',
+    after: 'find, count, combine and change information in a database.',
+    chapters: [
+      'When you look up your order in a shop, something like this runs: show me the orders where the customer is you.',
+      'Finding every customer whose name starts with "Mc", without the doubles, is one line of SQL.',
+      '"How many did we sell in each city?" Offices answer questions like that with GROUP BY, all day long.',
+      'Names are in one table and orders are in another. A JOIN puts them side by side.',
+      'An UPDATE without a WHERE changes every row. Many people in tech have done that once, and never again.',
+    ],
+  },
+  cyber: {
+    title: 'What is cybersecurity?',
+    what: 'Keeping computers, accounts and information safe from people who should not have them.',
+    who: 'Security teams in companies, banks, hospitals and governments. The first habits are useful for everybody.',
+    after:
+      'spot a fake email, read a sign-in log, and know what to do first when something is wrong.',
+    chapters: [
+      'Many real attacks begin with one email. Looking at the address of the sender takes five seconds.',
+      'Computers on the internet get wrong passwords from strangers all day long. The log shows who tries, and how often.',
+      'Long passphrases and a second step at sign-in stop most stolen passwords from working.',
+      'Security tools compare fingerprints of files all the time. If a file changed and nobody knows why, somebody looks.',
+      'Real teams practice this. Stop the damage first, keep the evidence, and then repair.',
+    ],
+  },
+  cyber2: {
+    title: 'What does a security analyst do?',
+    what: 'They look at alarms all day, and work out which ones are real.',
+    who: 'Security operations centers, or SOCs. For many people, it is the first job in security.',
+    after: 'sort alarms, find what is unusual in a log, and write a short report.',
+    chapters: [
+      'Real teams get more alarms than they can read. Knowing which ones can wait is a big part of the job.',
+      'A sign-in at 3 a.m. is only strange if you know what a normal night looks like.',
+      'One log is a hint. Three logs that agree on the time are a story that you can prove.',
+      'Stolen data has to leave through the network. That is why analysts also watch what goes out.',
+      'After every incident, somebody writes down what happened, so that it does not happen twice. Clear writing is a security skill.',
+    ],
+  },
+  cloud: {
+    title: 'What is the cloud?',
+    what: 'Renting computers and storage from a big company, instead of buying your own. AWS, from Amazon, is one of the biggest.',
+    who: 'Companies of every size, from a shop with one website to the apps on your phone.',
+    after: 'explain what cloud words mean, keep files private, and know why a bill can explode.',
+    chapters: [
+      'A new company does not buy a server. It rents one, and it is ready in a few minutes.',
+      'Files with private information leak again and again because somebody made a bucket public by mistake.',
+      'A key that lands on GitHub can be found within minutes. Switch it off first, and ask questions later.',
+      'People have woken up to bills of thousands of dollars. Set a budget alarm on your first day.',
+      'Shops grow for Black Friday and shrink again on Monday, with a group of computers like this one.',
+    ],
+  },
+  docker: {
+    title: 'What is Docker?',
+    what: 'A way to pack a program into a box with everything that it needs, so that it runs the same on every computer.',
+    who: 'People who build and run websites and apps. It solves an old problem: "But it works on my computer!"',
+    after: 'start a program in a box, read why it stopped, and build a box of your own.',
+    chapters: [
+      'You want to try a database for an hour. You start it in a container, and afterwards you throw it away. Nothing is left on your computer.',
+      'A team keeps a Dockerfile next to its code. Somebody new can run the whole project on the first day.',
+      'When an app stops at night, "docker logs" is often the first thing that anybody types.',
+      'Databases in containers keep their data in volumes. People who forget that do it only once.',
+      'One file that starts the website, the database and everything else is how many developers begin their day.',
+    ],
+  },
+  regex: {
+    title: 'What is regex?',
+    what: 'A way to describe what a text looks like, so that a computer can find it. Like "two letters, a dash and three numbers".',
+    who: 'Programmers, security analysts, writers, and people with a very large and messy spreadsheet.',
+    after:
+      'search for a kind of text instead of one exact word, and change thousands of lines at once.',
+    chapters: [
+      'Searching a long document for any number, and not for one number, is where most people start.',
+      'When a website says "this is not a valid postcode", there is often a pattern like yours behind it.',
+      'Analysts search logs with patterns like these, to find every line that starts with an error.',
+      'Dates from two countries, in one list? Groups turn them all around in one go.',
+      'Forms, search tools and code editors all use patterns that somebody built like this, piece by piece.',
+    ],
+  },
+};

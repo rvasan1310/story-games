@@ -158,3 +158,20 @@
     justify-self: start;
   }
 }
+
+#why summary {
+  font:
+    700 32px/1.1 'Saira Condensed',
+    Impact,
+    sans-serif;
+  cursor: pointer;
+}
+#why div {
+  max-width: 68ch;
+}
+#why p {
+  margin: 12px 0 0;
+}
+#why b {
+  color: var(--glow);
+}

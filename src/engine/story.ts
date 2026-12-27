@@ -5,6 +5,7 @@
  *   play() -> intro() -> nextStep() -> [player types] -> act() -> game.run()
  *          -> passTask() -> nextStep() -> ... -> finish('ending')
  */
+import { why } from '../games/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
 import { beep } from './music';
@@ -156,7 +157,7 @@ export function finish(key: string) {
   panel.className = 'end';
   panel.innerHTML = `
     <h2>${title}</h2><p>${summary}</p>
-    ${won ? `<dl>${lessons}</dl><p>${game.realNote}</p>` : ''}
+    ${won ? `<dl>${lessons}</dl><p class="real"><b>In real life:</b> ${why[game.id].chapters[n - 1]}</p><p>${game.realNote}</p>` : ''}
     <div>
       ${won && game.chapters[n + 1] ? `<button class="big" data-a="next">Play chapter ${n + 1}</button>` : ''}
       <button ${won ? '' : 'class="big"'} data-a="again">${won ? c.redo || 'Change my last choice' : 'Try again from here'}</button>

@@ -8,7 +8,7 @@
 import type { Game, GameSave } from '../types';
 
 const STORAGE_KEY = 'pod7';
-const GAME_IDS = [
+export const GAME_IDS = [
   'linux',
   'python',
   'net',

@@ -82,3 +82,19 @@ for (const id of GAMES) {
     );
   });
 }
+
+test('new players see what a tool is for, and the end of a chapter says when to use it @phone', async ({
+  page,
+}) => {
+  await openGame(page, 'docker');
+  await expect(page.locator('#why')).toContainText('What is Docker?');
+  await expect(page.locator('#wb')).toBeVisible();
+  await playChapter(page, 1, [0]);
+  await expect(page.locator('.end .real')).toContainText(
+    'In real life: You want to try a database',
+  );
+  await page.click('[data-a=home]');
+  await expect(page.locator('#wb')).toBeHidden();
+  await page.click('#why summary');
+  await expect(page.locator('#wb')).toBeVisible();
+});

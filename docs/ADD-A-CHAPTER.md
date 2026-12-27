@@ -75,3 +75,7 @@ song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
 3. Add it to `src/games/index.ts`.
 4. Add a song with the same id in `src/engine/songs.ts`.
 5. Add the id to `GAMES` in `tests/play/games.spec.ts`, and let the robot play it.
+
+## Say what it is good for
+Open `src/games/why.ts`. It has the "What is this?" text of every game, and one "In real life" line for each chapter.
+If your chapter teaches something new, change that line, so that players know when they would use it.

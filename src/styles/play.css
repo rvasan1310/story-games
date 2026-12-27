@@ -424,3 +424,10 @@ mark {
   box-shadow: 0 0 0 2px var(--sun);
   font-weight: 700;
 }
+
+/* At the end of a chapter: where this turns up outside the game. */
+.end .real {
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 6px;
+}

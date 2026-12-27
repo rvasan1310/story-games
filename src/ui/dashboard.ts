@@ -1,6 +1,7 @@
 /** The front page (pick a subject) and each game's own dashboard. */
 import { byId, escapeHtml } from '../engine/dom';
 import { sync } from '../engine/music';
+import { why } from '../games/why';
 import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
 import { play, stopClock } from '../engine/story';
 import { games } from '../games';
@@ -38,6 +39,16 @@ export function showHub() {
   sync();
 }
 
+/** What the tool is good for. Open for new players, and folded away once they have finished a chapter. */
+function showWhy(finished: number) {
+  const { title, what, who, after } = why[game.id];
+  byId('why').open = !finished;
+  byId('wq').textContent = title;
+  byId('wa').textContent = what;
+  byId('wb').innerHTML = `<b>Who uses it?</b> ${who}`;
+  byId('wc').innerHTML = `<b>After this story, you can</b> ${after}`;
+}
+
 /** One game's chapters, endings and cheat sheet. */
 export function showDashboard() {
   stopClock();
@@ -55,6 +66,7 @@ export function showDashboard() {
   byId('ship').innerHTML = game.poster(lit, phone ? game.wideCrop : undefined);
   byId('gt').textContent = game.title;
   byId('gs').textContent = game.blurb;
+  showWhy(finished);
   byId('sh').textContent = game.sheetTitle;
   byId('go').textContent = running
     ? `Continue chapter ${running.ch}`
