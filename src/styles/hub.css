@@ -12,6 +12,12 @@
   font-size: clamp(32px, 5vw, 46px);
   flex: 1 1 0;
 }
+#hub header img {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.14em;
+}
 #hub header p {
   margin: 0;
   color: var(--soft);

@@ -1,4 +1,6 @@
-# Story games that teach real tech skills
+# Type the Story
+
+Story games that teach real tech skills. Play them at [typethestory.com](https://typethestory.com).
 
 Nine browser games, and a part 2 for three of them. Each one has five chapters, choices that matter, several endings and its own music.
 
