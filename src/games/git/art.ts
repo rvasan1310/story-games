@@ -87,7 +87,7 @@ export function scene() {
 export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
   const windows = [1, 2, 3, 4].map(
     (n) =>
-      `<rect x="742" y="${412 - n * 44}" width="36" height="30" rx="15" fill="var(--${lit(n) ? 'glow' : 'bg'})"/>`,
+      `<rect x="743" y="${402 - n * 30}" width="34" height="20" rx="10" fill="var(--${lit(n) ? 'glow' : 'bg'})"/>`,
   );
   const roofs = [...Array(9)].map((_, i) => {
     const left = 380 + i * 84;
