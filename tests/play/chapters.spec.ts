@@ -38,3 +38,24 @@ test('pictures move gently, rest when out of sight, and stand still when asked @
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
+
+test('the time bar explains itself, starts full and goes down @phone', async ({ page }) => {
+  await page.goto('/');
+  await page.click('[data-k="linux"]');
+  await page.click('#go');
+  await expect(page.locator('#air')).toContainText('100% left');
+  await expect(page.locator('#about')).toContainText('Air is your time');
+  await page.click('#abok');
+  await expect(page.locator('#about')).toBeHidden();
+  await page.click('#air');
+  await expect(page.locator('#about')).toBeVisible();
+  await page.fill('#in', 'ls');
+  await page.press('#in', 'Enter');
+  await expect(page.locator('#about')).toBeHidden();
+  await expect(page.locator('#air')).toContainText('98% left');
+  await page.reload();
+  await page.click('[data-k="linux"]');
+  await page.click('#go');
+  await expect(page.locator('#about')).toBeHidden();
+  await expect(page.locator('#air')).toContainText('98% left');
+});

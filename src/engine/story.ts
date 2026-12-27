@@ -9,7 +9,7 @@ import { why } from '../games/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
 import { beep } from './music';
-import { changeMeter, checkpoint, learn, output, say, tip } from './print';
+import { changeMeter, checkpoint, FULL_METER, learn, meterLeft, output, say, tip } from './print';
 import {
   carriedIn,
   game,
@@ -24,7 +24,7 @@ import {
   writeSave,
 } from './state';
 import type { Task } from '../types';
-import { focusInput, refresh, showScreen } from '../ui/screen';
+import { focusInput, refresh, showAbout, showScreen } from '../ui/screen';
 import { showDashboard } from '../ui/dashboard';
 
 export const chapter = () => game.chapters[state.chapter];
@@ -148,7 +148,7 @@ export function finish(key: string) {
   const found = (save.done[n] || []).length;
   const total = Object.keys(c.endings).length;
   const summary = won
-    ? `Chapter ${n} of 5 done. ${game.meter}: ${state.meter}%. Endings found: ${found} of ${total}.`
+    ? `Chapter ${n} of 5 done. ${game.meter} left: ${meterLeft()}%. Endings found: ${found} of ${total}.`
     : 'You can pick up from the last safe point, with a little more time.';
   const lessons = c.teach
     .map((name) => `<dt>${escapeHtml(name)}</dt><dd>${game.glossary[name]}</dd>`)
@@ -169,7 +169,8 @@ export function finish(key: string) {
     </div>`;
   byId('out').append(panel);
 
-  const { checkpoint: back, meter: left } = state;
+  const { checkpoint: back } = state;
+  const left = meterLeft();
   panel.onclick = async (event) => {
     const button = (event.target as HTMLElement).closest('button');
     const action = button?.dataset.a;
@@ -178,7 +179,7 @@ export function finish(key: string) {
     if (action === 'new') play(n, [], carriedIn);
     if (action === 'home') showDashboard();
     if (action === 'copy') {
-      const result = `I finished chapter ${n} of ${game.title}, a story game that teaches ${game.topic}.\nEnding: ${title} (${found} of ${total} found), ${game.meter}: ${left}%.\n${game.shareQuestion}`;
+      const result = `I finished chapter ${n} of ${game.title}, a story game that teaches ${game.topic}.\nEnding: ${title} (${found} of ${total} found), ${game.meter} left: ${left}%.\n${game.shareQuestion}`;
       try {
         await navigator.clipboard.writeText(result);
         button!.textContent = 'Copied';
@@ -203,6 +204,7 @@ function handle(line: string) {
 export function act(line: string) {
   const isChoice = line[0] === '#';
   if (state.over || isChoice !== !!state.choice) return;
+  showAbout(false);
   log.push(line);
   handle(line);
   beep(isChoice ? 330 : 620, 0.06);
@@ -241,7 +243,7 @@ export async function play(n: number, oldLog: string[] = [], carry = save.carry)
     choice: null,
     ask: null,
     over: false,
-    meter: 62,
+    meter: FULL_METER,
     trust: (n > 1 && carriedIn.trust) || 0,
     carry: JSON.parse(JSON.stringify(carriedIn)),
     flags: {},
@@ -269,6 +271,8 @@ export async function play(n: number, oldLog: string[] = [], carry = save.carry)
   save.run = state.over ? null : { ch: n, log, carry: carriedIn };
   writeSave();
   refresh();
+  // New players see what the meter is. It closes when they type something.
+  showAbout(n === 1 && !log.length && !Object.keys(save.done).length);
   focusInput();
   sync();
 }

@@ -7,7 +7,7 @@ import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/s
 import { play, stopClock } from '../engine/story';
 import { games } from '../games';
 import { setUpReview, showReviewCard } from './review';
-import { showScreen } from './screen';
+import { focusInput, showAbout, showScreen } from './screen';
 
 const CHAPTERS = [1, 2, 3, 4, 5];
 
@@ -175,6 +175,11 @@ export function setUpDashboard() {
   byId('tohub').onclick = showHub;
   setUpReview();
   byId('back').onclick = showDashboard;
+  byId('air').onclick = () => showAbout(byId('about').hidden);
+  byId('abok').onclick = () => {
+    showAbout(false);
+    focusInput();
+  };
   byId('list').onclick = (event: Event) => {
     const button = (event.target as HTMLElement).closest('button');
     if (!button || button.disabled) return;

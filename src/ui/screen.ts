@@ -1,6 +1,7 @@
 /** Draws the playing screen: picture, meter, goal, buttons and input. */
 import { byId, escapeHtml, wideScreen } from '../engine/dom';
 import { game, log, state } from '../engine/state';
+import { meterLeft } from '../engine/print';
 import { fillEditor } from './input';
 
 /** Shows one of the four screens and hides the others. */
@@ -20,6 +21,14 @@ wideScreen.onchange = () => {
   if (!byId('app').hidden) drawScene();
 };
 
+/** Says what the meter is. Opens by itself in the first chapter, and when the player taps the meter. */
+export function showAbout(open: boolean) {
+  byId('ab').innerHTML =
+    `<b>${game.meter}</b> is your time. Most things you type use a little of it. If it runs out, you try again from the last safe point.`;
+  byId('about').hidden = !open;
+  byId('air').setAttribute('aria-expanded', String(open));
+}
+
 export const currentGoal = (): [string, string] =>
   state.over
     ? [`Chapter ${state.chapter} complete`, '']
@@ -38,8 +47,8 @@ export function refresh() {
   const locked = state.over || !!state.choice;
   byId('app').classList.toggle('code', isCode);
   byId('ml').textContent = game.meter;
-  byId('airn').textContent = state.meter;
-  byId('airb').style.width = state.meter + '%';
+  byId('airn').textContent = meterLeft();
+  byId('airb').style.width = meterLeft() + '%';
   byId('g').textContent = currentGoal()[0];
   byId('app').classList.toggle('wrap', game.id === 'sql');
   byId('hint').hidden = state.over;

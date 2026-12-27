@@ -105,13 +105,19 @@
       <header>
         <button id="back">Chapters</button>
         <h1 id="ct"></h1>
-        <div id="air">
-          <span><span id="ml">Air</span> <span id="airn">62</span>%</span
-          ><i><b id="airb" style="width: 62%"></b></i>
-        </div>
+        <button id="air" aria-expanded="false" aria-controls="about">
+          <span
+            ><span id="ml">Air</span> <span><span id="airn">100</span>% left</span></span
+          >
+          <i><b id="airb" style="width: 100%"></b></i>
+        </button>
         <button class="snd"></button>
       </header>
       <div id="scene" aria-hidden="true"></div>
+      <div id="about" hidden>
+        <p id="ab"></p>
+        <button id="abok">Got it</button>
+      </div>
 
       <main>
         <div id="out" role="log" aria-live="polite" tabindex="0" aria-label="Story"></div>

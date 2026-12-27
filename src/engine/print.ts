@@ -38,9 +38,16 @@ export const learn = (...names: string[]) =>
     if (!replaying && !save.cmds.includes(name)) save.cmds.push(name);
   });
 
+/** A full meter. One turn uses one point, so this is how many turns a chapter has at the start. */
+export const FULL_METER = 62;
+
+/** What the player sees: how much is left, out of 100. It only shows 0 when it is really empty. */
+export const meterLeft = (points: number = state.meter) =>
+  points > 0 ? Math.max(1, Math.round((points / FULL_METER) * 100)) : 0;
+
 /** Adds to (or takes from) the air, battery or backup power. */
 export function changeMeter(amount: number) {
-  state.meter = Math.max(0, Math.min(99, state.meter + amount));
+  state.meter = Math.max(0, Math.min(FULL_METER, state.meter + amount));
 }
 
 /** "Change my last choice" returns here. Also makes sure nobody is stuck with an empty meter. */
