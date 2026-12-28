@@ -78,7 +78,7 @@ export function refresh() {
  */
 function scrollStory() {
   const out = byId('out');
-  const actions = out.querySelectorAll('.pick:has(.on), .cmd:not(.echo)');
+  const actions = out.querySelectorAll('.cmd:not(.echo)');
   const last = actions[actions.length - 1];
   out.scrollTop = log.length && last ? last.offsetTop - 8 : 0;
   showMore();

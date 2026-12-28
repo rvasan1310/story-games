@@ -117,10 +117,12 @@ function choose(answer: string) {
   if (!choice || (answer === 'late' ? !choice.late : !choice.options[+answer])) return;
   stopClock();
   state.choice = null;
-  state.choiceBox.querySelectorAll('button').forEach((button: HTMLButtonElement) => {
-    button.disabled = true;
-    if (button.dataset.i === answer) button.className = 'on';
-  });
+  // Only the answer stays in the story. The ones that nobody picked would be in the way.
+  const line = document.createElement('p');
+  line.className = 'cmd chose';
+  line.textContent =
+    answer === 'late' ? 'You ran out of time.' : `You chose: ${choice.options[+answer][0]}`;
+  state.choiceBox.replaceWith(line);
   if (answer === 'late') choice.late!();
   else choice.options[+answer][1]();
   if (!state.over) choice.after?.();

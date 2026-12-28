@@ -110,9 +110,14 @@ export function setUpInput() {
     act(text);
   };
   byId('hint').onclick = () => {
+    // The newest hint takes the place of the last one, so that they do not pile up.
+    const out = byId('out');
+    out.querySelectorAll('.hint').forEach((old: Element) => old.remove());
+    const before = out.children.length;
     if (state.choice) genericHint();
     else game.showHint();
-    byId('out').scrollTop = byId('out').scrollHeight;
+    [...out.children].slice(before).forEach((line: Element) => line.classList.add('hint'));
+    out.scrollTop = out.scrollHeight;
   };
   byId('chips').onclick = (event: Event) => {
     const name = (event.target as HTMLElement).closest('button')?.textContent;
