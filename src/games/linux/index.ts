@@ -58,6 +58,7 @@ const linux: Game = {
   review,
   chapters,
   poster,
+  showsCommands: true,
   crop: '600 0 460 460',
   wideCrop: '270 40 800 330',
   scene,

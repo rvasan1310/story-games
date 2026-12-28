@@ -5,6 +5,7 @@
  *   play() -> intro() -> nextStep() -> [player types] -> act() -> game.run()
  *          -> passTask() -> nextStep() -> ... -> finish('ending')
  */
+import { hideCommand } from './show';
 import { why } from '../games/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
@@ -207,6 +208,7 @@ export function act(line: string) {
   const isChoice = line[0] === '#';
   if (state.over || isChoice !== !!state.choice) return;
   showAbout(false);
+  hideCommand();
   log.push(line);
   handle(line);
   beep(isChoice ? 330 : 620, 0.06);
@@ -273,6 +275,7 @@ export async function play(n: number, oldLog: string[] = [], carry = save.carry)
   save.run = state.over ? null : { ch: n, log, carry: carriedIn };
   writeSave();
   refresh();
+  hideCommand();
   // New players see what the meter is. It closes when they type something.
   showAbout(n === 1 && !log.length && !Object.keys(save.done).length);
   focusInput();

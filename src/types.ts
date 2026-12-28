@@ -157,6 +157,8 @@ export interface Game {
   poster: (lit: (chapter: number) => boolean, viewBox?: string) => string;
   /** The front page shows the top of the picture. Set this when the best part is in the middle. */
   showMiddle?: boolean;
+  /** Draws what each command does, over the picture. See engine/show.ts. */
+  showsCommands?: boolean;
   crop: string;
   wideCrop: string;
   /** The picture beside the terminal, redrawn after every action. */

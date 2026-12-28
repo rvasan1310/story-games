@@ -6,7 +6,8 @@
  */
 import { byId, escapeHtml } from './dom';
 import { changeMeter, output, print, say, tip } from './print';
-import { game, history, state } from './state';
+import { game, history, replaying, state } from './state';
+import { showCommand } from './show';
 import { chapter, finish, passTask } from './story';
 
 /** Makes a file. Files belong to ORIN unless you say otherwise, so players cannot change them. */
@@ -150,6 +151,12 @@ export const builtins = {
       if (!/^\.\.?$/.test(x) && !state.seen.includes(x)) state.seen.push(x);
     });
     emit('ls', { fl, here: (r.parts || [])[1], parts: r.parts });
+    if (r.n.d)
+      state.drawn = {
+        fl,
+        names: Object.keys(r.n.d).sort(),
+        parts: { path: r.parts, folders: Object.keys(r.n.d).filter((x) => r.n.d[x].d) },
+      };
     state.html =
       names.map((x) => line(x, show)).join(fl.includes('l') ? '\n' : '   ') || '<i>(empty)</i>';
     return names.map((x) => line(x, (y) => y)).join('\n');
@@ -194,15 +201,15 @@ export const builtins = {
         'The word first, then the file: <code>grep word file.txt</code>',
       );
     const low = (x) => (fl.includes('i') ? x.toLowerCase() : x),
-      hit = input('grep', f, i)
-        .split('\n')
+      all = input('grep', f, i).split('\n'),
+      hit = all
         .map((l, k) => [l, k + 1])
         .filter(([l]) => low(l).includes(low(w)) !== fl.includes('v'));
     if (!hit.length)
       state.tips.push(
         'No lines matched. <code>grep</code> says nothing when it finds nothing. Capital letters count, so check those too.',
       );
-    emit('grep', { hits: hit.map((x) => x[0]) });
+    emit('grep', { hits: hit.map((x) => x[0]), all });
     const pre = (k) => (fl.includes('n') ? k + ':' : '');
     state.html = hit
       .map(
@@ -294,7 +301,8 @@ export const builtins = {
       );
     const m = a[0].match(/^([ugoa]*)([+-])([rwx]+)$/),
       n = a[0].match(/^([0-7])[0-7][0-7]$/),
-      n1 = n && +n[1];
+      n1 = n && +n[1],
+      was = mode(r.n);
     // `open` means everybody may change the file, which is almost never a good idea.
     if (/^[go]*[go]-/.test(a[0])) r.n.open = false;
     else if (m) for (const k of m[3]) r.n[k] = m[2] === '+';
@@ -308,7 +316,7 @@ export const builtins = {
         `chmod: invalid mode: '${a[0]}'`,
         'Try <code>+x</code> to allow running or <code>+r</code> to allow reading.',
       );
-    emit('chmod', { n: r.n, file: r.parts.at(-1) });
+    emit('chmod', { n: r.n, file: r.parts.at(-1), was, now: mode(r.n) });
     return '';
   },
   cp(a) {
@@ -494,6 +502,8 @@ export function runShell(raw: string, filledIn = raw) {
   state.events = [];
   state.tips = [];
   state.html = null;
+  state.drawn = null;
+  const from = [...state.cwd];
   let text = '';
   let worked = true;
   let costs = false;
@@ -530,6 +540,7 @@ export function runShell(raw: string, filledIn = raw) {
   if (worked && text && !target) output(state.html || escapeHtml(text));
   if (worked && text && !target) emit('shown', { text });
   state.tips.forEach(tip);
+  if (game.showsCommands && !replaying && !raw.includes('|')) drawCommand(last, from);
   for (const [name, data] of state.events) {
     if (state.over || state.choice) break;
     if (name === 'forbidden') game.onForbidden?.(data);
@@ -557,6 +568,24 @@ export function runShell(raw: string, filledIn = raw) {
   const verdict = state.task.check(attempt);
   if (verdict === true) passTask(attempt);
   else if (typeof verdict === 'string' && verdict) tip(verdict);
+}
+
+/** Gives the panel over the picture what it needs, see show.ts. */
+function drawCommand([name, ...args]: string[], from: string[]) {
+  /** The rooms that the player knows about, so that the map does not spoil anything. */
+  const rooms = (path: string[]) => {
+    const here = find('/' + path.join('/')).n?.d || {};
+    return Object.keys(here).filter(
+      (x) => here[x].d && (state.seen.includes(x) || from.includes(x) || state.cwd.includes(x)),
+    );
+  };
+  const events = state.events
+    .filter(([key]: [string]) => key !== 'ls' || state.drawn)
+    .map(([key, data]: [string, any]) => [
+      key,
+      key === 'ls' ? state.drawn : key === 'cd' ? { rooms } : data,
+    ]);
+  showCommand({ name, args, from, events });
 }
 
 /* ---------- used by every game that has a terminal ---------- */

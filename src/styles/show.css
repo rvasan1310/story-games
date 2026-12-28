@@ -1,0 +1,250 @@
+/* The panel over the picture that shows what a command does. The drawings are in engine/show.ts. */
+#show {
+  grid-area: 2 / 1;
+  align-self: end;
+  justify-self: center;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+  max-width: 480px;
+  margin: 10px;
+  padding: 10px 12px 12px;
+  background: var(--bg);
+  border: 2px solid var(--mid);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  animation: show 0.25s both;
+}
+#show[hidden] {
+  display: none;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+#show p {
+  margin: 0 0 9px;
+  overflow-wrap: anywhere;
+}
+#show b {
+  color: var(--glow);
+}
+#show svg {
+  flex: none;
+  width: 34px;
+  height: 40px;
+}
+#show .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#show small {
+  color: var(--soft);
+}
+
+/* ls: the folder opens, and the files come out */
+#show .row > .folder {
+  width: 54px;
+  height: 44px;
+}
+#show .lid {
+  transform-origin: 32px 50px;
+  animation: lid 0.4s 0.15s both;
+}
+@keyframes lid {
+  from {
+    transform: skewX(14deg) scaleY(1.4);
+  }
+}
+#show .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#show .card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 6px;
+  background: var(--deep);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  animation: card 0.45s calc(0.35s + var(--i) * 0.13s) both cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+#show .card svg {
+  width: 15px;
+  height: 18px;
+}
+#show .secret {
+  border: 2px dashed var(--glow);
+  animation-duration: 0.9s;
+}
+@keyframes card {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) scale(0.3);
+  }
+}
+
+/* cat, grep and running a file: lines of text */
+#show .page {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--deep);
+  border-radius: 6px;
+  font-size: 13px;
+}
+#show i {
+  display: block;
+  overflow: hidden;
+  font-style: normal;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+#show i[style] {
+  animation: line 0.35s calc(0.25s + var(--i) * 0.2s) both;
+}
+@keyframes line {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+#show .miss {
+  opacity: 0.22;
+  animation: miss 0.7s 0.7s both;
+}
+@keyframes miss {
+  from {
+    opacity: 1;
+  }
+}
+#show .hit {
+  margin: 2px -6px;
+  padding: 2px 6px;
+  background: var(--mid);
+  border-radius: 4px;
+  animation: hit 0.5s 0.9s both;
+}
+@keyframes hit {
+  from {
+    background: none;
+  }
+}
+#show .steps i[style] {
+  animation: step 0.5s calc(0.3s + var(--i) * 0.45s) both;
+}
+@keyframes step {
+  from {
+    opacity: 0.25;
+  }
+  50% {
+    color: var(--glow);
+    opacity: 1;
+  }
+}
+#show .gear {
+  width: 44px;
+  height: 44px;
+  animation: gear 2.2s both ease-in-out;
+}
+@keyframes gear {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* cd: a small map, with a dot for the player */
+#show .map {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-top: 12px;
+}
+#show .rooms {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px solid var(--mid);
+}
+#show .node {
+  padding: 4px 9px;
+  background: var(--deep);
+  border: 2px solid var(--mid);
+  border-radius: 6px;
+}
+#show .here {
+  border-color: var(--glow);
+}
+#show u {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--glow);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+
+/* chmod: the lock and the three letters */
+#show .letters {
+  display: flex;
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 700;
+}
+#show .letters span {
+  width: 32px;
+  padding: 3px 0;
+  text-align: center;
+  background: var(--deep);
+  border-radius: 6px;
+}
+#show .letters .new {
+  background: var(--glow);
+  color: var(--bg);
+  animation: flip 0.6s 0.4s both;
+}
+@keyframes flip {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+#show .letters .bad {
+  outline: 2px solid var(--glow);
+}
+#show .lock.open path {
+  transform-origin: 26px 28px;
+  transform: rotate(38deg);
+  animation: unlock 0.5s 0.4s both;
+}
+@keyframes unlock {
+  from {
+    transform: none;
+  }
+}
+#show .shake {
+  animation: shake 0.4s 0.2s both;
+}
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@media (max-height: 480px) and (max-width: 899px) {
+  #show {
+    display: none;
+  }
+}
