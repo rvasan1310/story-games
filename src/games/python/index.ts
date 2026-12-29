@@ -4,7 +4,7 @@ import { runPython } from '../../engine/python';
 import { output, print, tip } from '../../engine/print';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
-import { state } from '../../engine/state';
+import { game, state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, errorTips, glossary } from './chapters';
 import { review } from './review';
@@ -76,12 +76,15 @@ const python: Game = {
     if (result.err) {
       output(`line ${result.err.l}\n${result.err.t}: ${escapeHtml(result.err.m)}`);
       tip(
-        (errorTips[result.err.t] ||
+        ((/positional arg|no arguments/.test(result.err.m)
+          ? 'Count the values between the brackets, and compare them with the <code>def</code>. Inside a class, the first one is always <code>self</code>.'
+          : errorTips[result.err.t]) ||
           'Read the last line of the error first. It says what went wrong.') +
           ' Mistakes cost no battery.',
       );
       return;
     }
+    game.onRun?.(result);
     if (!spendTurn()) return;
     const verdict = task.check(result, again);
     if (verdict === true) passTask(result);

@@ -94,6 +94,8 @@ export interface Question {
   /** The glossary entry it practises. */
   idea: string;
   ask: string;
+  /** Code that is in the editor already. */
+  start?: string;
   /** One good answer. For a question with `options`, it must be one of them. */
   answer: string;
   /** Makes it a multiple choice question. */
@@ -175,6 +177,8 @@ export interface Game {
   /** Handles what the player typed. */
   run: (input: string) => void;
   /** Facts carried between chapters that must be forgotten when a chapter restarts. */
+  /** Called with what the player's code did, so that the picture can show it. */
+  onRun?(result: any): void;
   forget?: Record<number, string[]>;
   /** Extra terminal commands for games that use the shared shell. */
   commands?: Record<string, (args: string[], stdin?: string) => string>;

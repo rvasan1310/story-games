@@ -54,6 +54,16 @@ export const why: Record<string, Why> = {
       'A contact list, a shopping cart, the scores in a game: they are all lists and dictionaries, with loops that go through them.',
     ],
   },
+  python2: {
+    title: 'What is object-oriented programming?',
+    what: 'A way to keep things that belong together in one place: what something is, and what it can do. You describe it once, and then build as many as you need.',
+    who: 'Almost everybody who writes bigger programs. Games, apps and websites are full of objects.',
+    after:
+      'write a class, build objects from it, and say why that beats a pile of loose variables.',
+    chapters: [
+      'In a game, every enemy is an object from one class. In a shop, every order is. The programmer writes it once, and there can be a million.',
+    ],
+  },
   net: {
     title: 'What is networking?',
     what: 'How computers find each other and talk. It is what happens between your phone and a website.',

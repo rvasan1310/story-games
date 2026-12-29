@@ -11,7 +11,8 @@ const PICKS = [
 ];
 
 const GAMES = (
-  process.env.GAMES || 'linux,python,net,git,sql,cyber,cyber2,net2,linux2,cloud,docker,regex,cyber3'
+  process.env.GAMES ||
+  'linux,python,net,git,sql,cyber,cyber2,net2,linux2,cloud,docker,regex,cyber3,python2'
 ).split(',');
 
 /** Endings the player reaches by typing: [chapter, goal phrase, answers]. */

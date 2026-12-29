@@ -178,19 +178,26 @@ const questions: Question[] = [
   },
 ];
 
-const setText = (set: Record<string, any>) =>
+export const setText = (set: Record<string, any>) =>
   Object.entries(set)
     .map(([name, value]) => `${name} = ${showValue(value)}`)
     .join(', ');
 const code = (text: string) => `<code>${escapeHtml(text)}</code>`;
 
 /** Compares one run of the player's code with ours. Returns '' if they did the same. */
-function difference(mine: any, best: any, { look = [], calls = [] }: Question): string {
+function difference(mine: any, best: any, { look = [], calls = [], asks = [] }: Question): string {
   for (const name of look) {
     const value = mine.v(name);
     if (value === undefined) return `There is no variable called ${code(name)} yet.`;
     if (JSON.stringify(value) !== JSON.stringify(best.v(name)))
       return `${code(name)} should be ${code(showValue(best.v(name)))}, but it is ${code(showValue(value))}.`;
+  }
+  // A few lines to try after the program, like Robot("Ivy").name
+  for (const line of asks) {
+    const [a, b] = [mine.ask(line), best.ask(line)];
+    if (a.err) return `${code(line)} stopped with an error: ${escapeHtml(a.err)}`;
+    if (JSON.stringify(a.v) !== JSON.stringify(b.v))
+      return `${code(line)} should give ${code(showValue(b.v))}, but it gave ${code(showValue(a.v))}.`;
   }
   const [got, want] = [mine.out.trimEnd(), best.out.trimEnd()];
   for (const [name, ...values] of calls) {
@@ -206,13 +213,13 @@ function difference(mine: any, best: any, { look = [], calls = [] }: Question): 
     if (b.out && a.out !== b.out) return `${call} should print ${code(b.out.trimEnd())}.`;
     if (b.out && !got) return 'The function is right. Now call it, so that it runs.';
   }
-  if (calls.length ? !want || got === want : look.length || got === want) return '';
+  if (calls.length || asks.length ? !want || got === want : look.length || got === want) return '';
   if (!got) return 'That ran, but it did not print anything.';
   if (!want) return `It should print nothing, but it printed ${code(got)}.`;
   return `It should print ${code(want.replace(/\n/g, ' / '))}, but it printed ${code(got.slice(0, 80).replace(/\n/g, ' / '))}.`;
 }
 
-function check(question: Question, typed: string): Verdict {
+export function check(question: Question, typed: string): Verdict {
   const sets: Record<string, any>[] = question.sets || [{}];
   let output = '';
   for (const [i, set] of sets.entries()) {

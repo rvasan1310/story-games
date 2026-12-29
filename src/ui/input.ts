@@ -37,7 +37,7 @@ export function editorKeys(event: KeyboardEvent, submit: () => void) {
   } else if (event.key === 'Enter') {
     event.preventDefault();
     const line = lineBeforeCursor(box);
-    const deeper = game.id === 'python' && /:\s*(#.*)?$/.test(line) ? '    ' : '';
+    const deeper = /^python/.test(game.id) && /:\s*(#.*)?$/.test(line) ? '    ' : '';
     typeInto(box, '\n' + line.match(/^ */)![0] + deeper);
   } else if (event.key === 'Tab' && !event.shiftKey) {
     event.preventDefault();
@@ -58,6 +58,7 @@ const PAIRS: Record<string, [string, number]> = {
   '( )': ['()', 1],
   '[ ]': ['[]', 1],
   indent: ['    ', 0],
+  'f""': ['f""', 1],
 };
 
 /** What a quick button types in the code editor: [text, cursor steps back]. */

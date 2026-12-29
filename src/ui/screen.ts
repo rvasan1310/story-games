@@ -67,6 +67,7 @@ export const currentGoal = (): [string, string] =>
 
 export const CODE_CHIPS: Record<string, string[]> = {
   python: ['print()', '" "', ':', '=', '==', '( )', '[ ]', 'indent'],
+  python2: ['self', '.', '( )', ':', '=', '" "', 'f""', 'indent'],
   sql: ['SELECT', '*', 'FROM', 'WHERE', "' '", '=', 'AND', ','],
 };
 
@@ -122,5 +123,8 @@ export function showMore() {
 /** Puts the cursor in the input, but not on phones, where that would open the keyboard. */
 export function focusInput() {
   if (!matchMedia('(hover:hover)').matches || state.over || state.choice) return;
-  byId(game.mode === 'code' ? 'code' : 'in').focus();
+  const box = byId(game.mode === 'code' ? 'code' : 'in');
+  box.focus();
+  // The cursor is at the end, but a long line should still be read from the start.
+  box.scrollLeft = 0;
 }

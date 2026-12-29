@@ -2,6 +2,8 @@ import { expect, type Page } from '@playwright/test';
 
 /** Opens a game's dashboard from the front page. A part 2 opens from its part 1. */
 export async function chooseGame(page: Page, id: string) {
+  // A draft has no link yet.
+  if (id === 'python2') return void (await page.goto(`/?try=${id}`));
   await page.click(`[data-k=${id.replace(/[23]$/, '')}]`);
   if (/[23]$/.test(id)) await page.click(`[data-part=${id}]`);
 }

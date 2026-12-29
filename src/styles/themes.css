@@ -163,3 +163,12 @@
   --panda: #c9592b;
   --skin: #e9c1a4;
 }
+.blueprint {
+  --bg: #0c2744;
+  --deep: #12385f;
+  --mid: #1f5286;
+  --lit: #4b8cc9;
+  --glow: #ffd766;
+  --ink: #f3f9ff;
+  --soft: #b9d5ee;
+}

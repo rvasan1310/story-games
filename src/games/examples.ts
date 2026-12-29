@@ -225,6 +225,43 @@ export const examples: Record<string, Record<string, Example>> = {
       'You decide what somebody may do. If their account is stolen, the thief gets very little.',
     ],
   },
+  python2: {
+    class: [
+      'class Dog:\n    pass',
+      'Describes a new kind of thing, called Dog. There is no dog yet.',
+      'You have many things of the same kind, like players, orders or messages.',
+    ],
+    object: [
+      'class Dog:\n    pass\n\nrex = Dog()\nprint(type(rex).__name__)',
+      'Shows: Dog',
+      'You need one real thing from the drawing, or a thousand of them.',
+    ],
+    'thing.name': [
+      'class Dog:\n    pass\n\nrex = Dog()\nrex.age = 3\nprint(rex.age)',
+      'Shows: 3',
+      'Something has its own value, like the price of one product.',
+    ],
+    __init__: [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\nrex = Dog("Rex")\nprint(rex.name)',
+      'Shows: Rex',
+      'Nobody should be able to build one and forget something important.',
+    ],
+    self: [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\nrex, kit = Dog("Rex"), Dog("Kit")\nprint(rex.name, kit.name)',
+      'Shows: Rex Kit. Each dog keeps its own name.',
+      'Inside a class, whenever you mean this one and not the others.',
+    ],
+    'list of objects': [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\ndogs = [Dog("Rex"), Dog("Kit")]\nfor dog in dogs:\n    print(dog.name)',
+      'Shows: Rex, and then Kit.',
+      'You want to do the same for all of them: draw every enemy, or send every order.',
+    ],
+    method: [
+      'class Dog:\n    def bark(self):\n        return "Woof"\n\nrex = Dog()\nprint(rex.bark())',
+      'Shows: Woof',
+      'A thing should be able to do something with its own values.',
+    ],
+  },
   python: {
     'print()': [
       'print("Hello")',

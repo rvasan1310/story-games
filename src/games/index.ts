@@ -11,6 +11,7 @@ import linux2 from './linux2';
 import net2 from './net2';
 import networking from './networking';
 import python from './python';
+import python2 from './python2';
 import regex from './regex';
 import sql from './sql';
 
@@ -28,4 +29,5 @@ export const games: Record<string, Game> = {
   net2,
   linux2,
   cyber3,
+  python2,
 };

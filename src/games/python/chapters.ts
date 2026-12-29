@@ -33,6 +33,8 @@ export const errorTips: Record<string, string> = {
   Stopped:
     'The loop never ended, so Pip pulled the plug. Something inside the loop has to change, or it runs forever.',
   IndexError: 'That position is not in the list. The first item is number 0.',
+  AttributeError:
+    'There is nothing with that name after the dot. Check the spelling, or give it a value first.',
   KeyError: 'That name is not in the dictionary.',
   ZeroDivisionError: 'Nothing can be divided by zero.',
 };

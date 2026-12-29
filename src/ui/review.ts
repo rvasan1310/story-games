@@ -112,8 +112,8 @@ function ask() {
   byId('qnote').innerHTML = q.note || '';
   byId('qintro').hidden = at > 0;
   byId('qout').innerHTML = '';
-  byId('qcode').value = '';
-  byId('qcode').rows = game.mode === 'line' ? 1 : 3;
+  byId('qcode').value = q.start || '';
+  byId('qcode').rows = game.mode === 'line' ? 1 : q.start ? q.start.split('\n').length + 2 : 3;
   byId('qn').textContent = isRepeat()
     ? `Once more: ${at - total + 1} of ${queue.length - total}`
     : `Question ${at + 1} of ${total}`;
