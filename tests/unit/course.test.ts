@@ -48,6 +48,17 @@ describe('the Python course', () => {
     }
   });
 
+  it('has a short example for every word that really shows what it says', () => {
+    for (const id of parts)
+      for (const [name, [, , code, shows]] of Object.entries(games[id].words!)) {
+        const { shown, err } = runPython(code, {}, { input: ['Ada'] });
+        expect((shown + (err ? `${err.t}: ${err.m}` : '')).trim(), name).toBe(shows);
+        expect(code.split('\n').length, name).toBeLessThan(16);
+        // So that it fits on a phone.
+        for (const line of code.split('\n')) expect(line.length, line).toBeLessThan(41);
+      }
+  });
+
   it('answers the usual mistakes of part 2 and 3', () => {
     const says = (goal: string, code: string) =>
       String(judge(tasks.find(([name]) => name.includes(goal))![1], code));

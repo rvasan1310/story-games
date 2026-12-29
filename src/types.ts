@@ -218,5 +218,5 @@ export interface Shown {
 /** Gives back [what it says, what it looks like], or nothing. `data` came with the event. */
 export type Draw = (shown: Shown, data: any) => [says: string, picture: string] | undefined;
 
-/** The word, what it means, and why it matters. */
-export type Words = Record<string, [means: string, why: string]>;
+/** The word, what it means, why it matters, a tiny example, and what the example shows. */
+export type Words = Record<string, [means: string, why: string, code: string, shows: string]>;

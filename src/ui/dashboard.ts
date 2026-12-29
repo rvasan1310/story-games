@@ -150,8 +150,8 @@ export function showDashboard() {
   byId('words').hidden = !game.words;
   byId('wordlist').innerHTML = Object.entries(game.words || {})
     .map(
-      ([name, [means, reason]]) =>
-        `<details><summary>${escapeHtml(name)}</summary><p>${escapeHtml(means)}</p><p><b>Why it matters:</b> ${escapeHtml(reason)}</p></details>`,
+      ([name, [means, reason, code, shows]]) =>
+        `<details><summary>${escapeHtml(name)}</summary><p>${escapeHtml(means)}</p><pre>${escapeHtml(code)}</pre><p class="shows"><b>Shows:</b></p><pre class="out">${escapeHtml(shows)}</pre><p><b>Why it matters:</b> ${escapeHtml(reason)}</p></details>`,
     )
     .join('');
   byId('wipe').textContent = 'Erase my progress';

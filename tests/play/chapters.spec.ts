@@ -94,6 +94,7 @@ test('Python names what you just did, shows what it remembers, and lists the wor
   await page.click('[data-k="python"]');
   await page.click('#wordlist summary:text("variable")');
   await expect(page.locator('#wordlist')).toContainText('A name that remembers a value');
+  await expect(page.locator('#wordlist details[open] .out')).toHaveText('10');
   await page.click('#go');
   const run = async (code: string) => {
     await page.fill('#code', code);
