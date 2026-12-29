@@ -58,10 +58,7 @@ it('says something useful about the usual mistakes', () => {
       'return',
     ],
   ];
-  const plain = (text: string) =>
-    String(text)
-      .replace(/&#34;/g, '"')
-      .replace(/&#39;/g, "'");
+  const plain = (text: string) => String(text).replace(/&#34;/g, '"').replace(/&#39;/g, "'");
   for (const [goal, code, part] of mistakes) expect(plain(says(goal, code)), code).toContain(part);
 });
 
