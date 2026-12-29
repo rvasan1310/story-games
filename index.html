@@ -6,6 +6,21 @@
     <!-- Phones like to turn addresses in the stories into links. Nobody should be able to write to a made-up thief. -->
     <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
     <meta name="chrome" content="nointentdetection" />
+    <script>
+      // For a few seconds after an update, a file may not have arrived everywhere. Then try again, five times at most.
+      addEventListener(
+        'error',
+        ({ target }) => {
+          const file = target && (target.src || target.href);
+          if (!file || !file.startsWith(location.origin + '/assets/')) return;
+          const tries = +(sessionStorage.retries || 0);
+          if (tries > 4) return;
+          sessionStorage.retries = tries + 1;
+          setTimeout(() => location.reload(), 2000);
+        },
+        true,
+      );
+    </script>
     <title>Type the Story: learn tech skills by playing</title>
     <meta
       name="description"

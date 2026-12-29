@@ -50,3 +50,10 @@ preview?.snapshot?.(() => ({
 }));
 if (preview?.ready) preview.ready(start);
 else start(preview?.data ?? {});
+
+// Everything has arrived, so the next problem gets new tries. See the start of index.html.
+try {
+  sessionStorage.removeItem('retries');
+} catch {
+  /* private window */
+}

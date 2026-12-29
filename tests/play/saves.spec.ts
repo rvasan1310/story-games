@@ -32,3 +32,13 @@ test('the music button is remembered', async ({ page }) => {
   await expect(page.locator('#hub .snd')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#hub .snd')).toHaveText('Music off');
 });
+
+test('the page tries again when a file has not arrived yet', async ({ page }) => {
+  let missing = 2;
+  await page.route('**/assets/index-*.js', (route) =>
+    missing-- > 0 ? route.fulfill({ status: 404, body: '' }) : route.continue(),
+  );
+  await page.goto('/');
+  await expect(page.locator('[data-k="linux"]')).toBeVisible({ timeout: 12000 });
+  expect(await page.evaluate(() => sessionStorage.retries)).toBeUndefined();
+});
