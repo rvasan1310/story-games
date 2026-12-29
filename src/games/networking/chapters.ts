@@ -38,6 +38,15 @@ export const glossary: Record<string, string> = {
   ufw: 'the firewall: allow or deny a port',
 };
 
+/** Chapter 3 has two addresses that look alike. Says which one the player just tried. */
+const notTheGateway = () => {
+  const ip = state.command === 'ping' && state.reply?.ip;
+  if (ip === '10.0.5.10')
+    return 'Close! <code>10.0.5.10</code> is the server itself: house 10. The gateway is the router, house 1: <code>10.0.5.1</code>';
+  if (ip === '10.0.55.10')
+    return 'That is the server talking to itself, so of course it answers. The gateway is the router: <code>10.0.5.1</code>';
+  return ip ? 'The gateway is the router next to the server: <code>10.0.5.1</code>' : '';
+};
 const pinged = (ip, ok) => () =>
   state.reply?.ip === ip && state.command === 'ping' && (ok == null || state.reply.ok === ok);
 export const chapters: Record<number, Chapter> = {
@@ -459,6 +468,7 @@ export const chapters: Record<number, Chapter> = {
         goal: 'See if it can reach its own gateway, 10.0.5.1',
         hint: 'ping 10.0.5.1',
         check: pinged('10.0.5.1', false),
+        miss: notTheGateway,
         onPass() {
           noor('No answer. The router is <i>right there</i>. I can see it. I could kick it.');
           say(
@@ -490,14 +500,17 @@ export const chapters: Record<number, Chapter> = {
         onPass() {
           state.world.reach = ['10.0.5.1', '10.0.0.1', '10.0.3.1', '10.0.0.25'];
           noor('It took it. Nothing exploded. Is that the whole thing?');
-          say('Almost. Never trust a fix that you have not tested.');
+          say(
+            'Almost. Never trust a fix that you have not tested. Can the server reach the router now?',
+          );
         },
       },
       {
-        goal: 'Ping the gateway again',
+        goal: 'Ping the gateway again: the router, 10.0.5.1',
         hint: 'ping 10.0.5.1',
         learn: 'ping',
         check: pinged('10.0.5.1', true),
+        miss: notTheGateway,
         onPass() {
           up('pump');
           changeMeter(15);
@@ -546,6 +559,9 @@ export const chapters: Record<number, Chapter> = {
         ],
         after() {
           learn('/24');
+          tip(
+            'So there are two addresses here. <code>10.0.5.1</code> is the router, which is the <b>gateway</b>. <code>10.0.5.10</code> is what the server should be.',
+          );
         },
       },
       two: {

@@ -112,7 +112,8 @@ export const commands: Record<string, (args: string[]) => string> = {
       ok =
         ip === '127.0.0.1' ||
         (state.world.reach || []).includes(ip) ||
-        hosts[state.host].ip.split('/')[0] === ip,
+        // A device always answers itself, at the address that it has right now.
+        (state.world.ip?.[state.host] || hosts[state.host].ip).split('/')[0] === ip,
       h = `PING ${t}${t !== ip ? ` (${ip})` : ''}`;
     state.reply = { ip, ok, t };
     return ok

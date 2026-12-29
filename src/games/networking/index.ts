@@ -125,6 +125,10 @@ const networking: Game = {
     else {
       const help = task.miss?.();
       if (help) tip(help);
+      else if (state.command === 'ping' && String(task.hint).startsWith('ping '))
+        tip(
+          'Good to know, but that is not the one we need now. Read the goal again, or press Hint.',
+        );
     }
   },
 };

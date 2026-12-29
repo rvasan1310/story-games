@@ -385,3 +385,25 @@ test('Lost letters: careless patterns are caught and explained', async ({ page }
   await type('3-2-1', 'they need a dollar sign');
   await type('$1-$2-$3', 'The first line should be 1984-11-03 Bergen');
 });
+
+test('Networking: mixing up the server and its gateway is explained', async ({ page }) => {
+  await openGame(page, 'net');
+  await page.click('[data-c="3"]');
+  const out = page.locator('#out');
+  await answer(page, 'ip addr');
+  await page.locator('#out .pick button').nth(1).click();
+  // The server does not have this address yet, so nobody answers.
+  await answer(page, 'ping 10.0.5.10');
+  await expect(out).toContainText('100% packet loss');
+  await expect(out).toContainText('is the server itself: house 10');
+  await answer(page, 'ping 10.0.55.10');
+  await expect(out).toContainText('the server talking to itself');
+  await answer(page, 'ping 10.0.5.1');
+  await answer(page, 'ip addr add 10.0.5.10/24 dev eth0');
+  // Now it does, but the goal is still to reach the router.
+  await answer(page, 'ping 10.0.5.10');
+  await expect(out).toContainText('reply from 10.0.5.10');
+  await expect(page.locator('#g')).toContainText('10.0.5.1');
+  await answer(page, 'ping 10.0.5.1');
+  await expect(out).toContainText('the best noise I have ever hated');
+});
