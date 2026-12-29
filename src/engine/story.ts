@@ -150,8 +150,9 @@ export function finish(key: string) {
 
   const found = (save.done[n] || []).length;
   const total = Object.keys(c.endings).length;
+  const chapters = Object.keys(game.chapters).length;
   const summary = won
-    ? `Chapter ${n} of 5 done. ${game.meter} left: ${meterLeft()}%. Endings found: ${found} of ${total}.`
+    ? `Chapter ${n} of ${chapters} done. ${game.meter} left: ${meterLeft()}%. Endings found: ${found} of ${total}.`
     : 'You can pick up from the last safe point, with a little more time.';
   const lessons = c.teach
     .map((name) => `<dt>${escapeHtml(name)}</dt><dd>${game.glossary[name]}</dd>`)
@@ -162,7 +163,7 @@ export function finish(key: string) {
   panel.innerHTML = `
     <h2>${title}</h2><p>${summary}</p>
     ${won ? `<dl>${lessons}</dl><p class="real"><b>In real life:</b> ${why[game.id].chapters[n - 1]}</p><p>${game.realNote}</p>` : ''}
-    ${won ? `<p class="next">${next ? `<b>Next: ${next.name}.</b> ${next.line}` : 'That was the last chapter.'}</p>` : ''}
+    ${won ? `<p class="next">${next ? `<b>Next: ${next.name}.</b> ${next.line}` : game.draft ? 'The next chapter is still being written.' : 'That was the last chapter.'}</p>` : ''}
     <div>
       ${won && next ? `<button class="big" data-a="next">Play chapter ${n + 1}</button>` : ''}
       <button ${won ? '' : 'class="big"'} data-a="again">${won ? c.redo || 'Change my last choice' : 'Try again from here'}</button>
@@ -260,7 +261,8 @@ export async function play(n: number, oldLog: string[] = [], carry = save.carry)
 
   setReplaying(true);
   showScreen('app');
-  byId('ct').innerHTML = `<small><span>Chapter </span>${n} of 5</small> ${c.name}`;
+  byId('ct').innerHTML =
+    `<small><span>Chapter </span>${n} of ${Object.keys(game.chapters).length}</small> ${c.name}`;
   c.intro();
   if (c.steps) nextStep();
   for (const line of oldLog) {

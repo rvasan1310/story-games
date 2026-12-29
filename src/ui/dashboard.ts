@@ -6,12 +6,13 @@ import { examples } from '../games/examples';
 import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
 import { play, stopClock } from '../engine/story';
 import { games } from '../games';
+import type { Game } from '../types';
 import { setUpReview, showReviewCard } from './review';
 import { focusInput, showAbout, showScreen } from './screen';
 
-const CHAPTERS = [1, 2, 3, 4, 5];
+const chaptersOf = (g: Game) => Object.keys(g.chapters).map(Number);
 
-const sequelOf = (id: string) => Object.values(games).find((g) => g.partOf === id);
+const sequelOf = (id: string) => Object.values(games).find((g) => g.partOf === id && !g.draft);
 
 /** Pictures that are out of sight stand still, to save battery. */
 let covers: IntersectionObserver | undefined;
@@ -34,15 +35,15 @@ export function showHub() {
     .map((g) => {
       const saved = allSaves.games[g.id];
       const lit = (n: number) => !!saved.done[n]?.length;
-      const finished = CHAPTERS.filter(lit).length;
+      const finished = chaptersOf(g).filter(lit).length;
       // Part 2 counts too, so that players see how much there is.
       const sequel = sequelOf(g.id);
-      const saves = sequel ? [saved, allSaves.games[sequel.id]] : [saved];
-      const all = saves.length * CHAPTERS.length;
-      const done = saves.reduce(
-        (sum, s) => sum + CHAPTERS.filter((n) => s.done[n]?.length).length,
-        0,
-      );
+      const parts = sequel ? [g, sequel] : [g];
+      const saves = parts.map((part) => allSaves.games[part.id]);
+      const all = parts.flatMap(chaptersOf).length;
+      const done = parts.flatMap((part, i) =>
+        chaptersOf(part).filter((n) => saves[i].done[n]?.length),
+      ).length;
       const button =
         done === all
           ? 'Finished. Play again'
@@ -76,12 +77,13 @@ function showWhy(finished: number) {
 export function showDashboard() {
   stopClock();
   const lit = (n: number) => !!save.done[n]?.length;
+  const chapters = chaptersOf(game);
   const unlocked = (n: number) => n === 1 || save.open || lit(n - 1);
-  const finished = CHAPTERS.filter(lit).length;
-  const found = CHAPTERS.reduce((sum, n) => sum + (save.done[n]?.length || 0), 0);
-  const total = CHAPTERS.reduce((sum, n) => sum + Object.keys(game.chapters[n].endings).length, 0);
+  const finished = chapters.filter(lit).length;
+  const found = chapters.reduce((sum, n) => sum + (save.done[n]?.length || 0), 0);
+  const total = chapters.reduce((sum, n) => sum + Object.keys(game.chapters[n].endings).length, 0);
   const running = save.run?.log?.length ? save.run : null;
-  const next = CHAPTERS.find((n) => !lit(n));
+  const next = chapters.find((n) => !lit(n));
   const phone = matchMedia('(max-width:760px)').matches;
 
   document.documentElement.className = game.theme(finished);
@@ -92,18 +94,18 @@ export function showDashboard() {
   showWhy(finished);
   byId('sh').textContent = game.sheetTitle;
   byId('go').textContent = running
-    ? `Continue chapter ${running.ch} of 5`
+    ? `Continue chapter ${running.ch} of ${chapters.length}`
     : next
-      ? `Start chapter ${next} of 5`
+      ? `Start chapter ${next} of ${chapters.length}`
       : 'Play again from the start';
   byId('go').onclick = () =>
     running ? play(running.ch, running.log, running.carry) : play(next || 1);
 
-  byId('dots').innerHTML = CHAPTERS.map((n) => `<i class="${lit(n) ? 'on' : ''}"></i>`).join('');
-  byId('dots').setAttribute('aria-label', `${finished} of 5 chapters finished`);
+  byId('dots').innerHTML = chapters.map((n) => `<i class="${lit(n) ? 'on' : ''}"></i>`).join('');
+  byId('dots').setAttribute('aria-label', `${finished} of ${chapters.length} chapters finished`);
 
   byId('stats').innerHTML = [
-    [`${finished}/5`, 'chapters finished'],
+    [`${finished}/${chapters.length}`, 'chapters finished'],
     [`${found}/${total}`, 'endings found'],
     [`${save.cmds.length}/${Object.keys(game.glossary).length}`, game.counted],
   ]
@@ -112,21 +114,25 @@ export function showDashboard() {
 
   showOtherPart();
   showReviewCard();
-  byId('list').innerHTML = CHAPTERS.map((n) => {
-    const c = game.chapters[n];
-    const open = unlocked(n);
-    const endings = Object.entries(c.endings)
-      .map(([key, [title]]) =>
-        save.done[n]?.includes(key) ? `<li class="got">${title}</li>` : '<li>Ending not found</li>',
-      )
-      .join('');
-    const label = !open ? 'Locked' : running?.ch === n ? 'Continue' : lit(n) ? 'Replay' : 'Play';
-    return `<div class="ch ${open ? '' : 'shut'}"><div>
+  byId('list').innerHTML = chapters
+    .map((n) => {
+      const c = game.chapters[n];
+      const open = unlocked(n);
+      const endings = Object.entries(c.endings)
+        .map(([key, [title]]) =>
+          save.done[n]?.includes(key)
+            ? `<li class="got">${title}</li>`
+            : '<li>Ending not found</li>',
+        )
+        .join('');
+      const label = !open ? 'Locked' : running?.ch === n ? 'Continue' : lit(n) ? 'Replay' : 'Play';
+      return `<div class="ch ${open ? '' : 'shut'}"><div>
         <h3>${n}. ${c.name}</h3>
         <p>${c.line}</p>
         ${open ? `<ul aria-label="Endings">${endings}</ul>` : `<small>Opens after chapter ${n - 1}</small>`}
       </div><button data-c="${n}" ${open ? '' : 'disabled'}>${label}</button></div>`;
-  }).join('');
+    })
+    .join('');
 
   byId('sheet').innerHTML = Object.entries(game.glossary)
     .map(([name, meaning]) => {

@@ -134,6 +134,8 @@ export interface Game {
   topic: string;
   /** For a part 2: the id of part 1. It is then left off the front page. */
   partOf?: string;
+  /** Still being written: nothing links to it, but ?try=its-id opens it. */
+  draft?: boolean;
   /** Which song to play, if it is not the one with the same id. */
   song?: string;
   pitch: string;

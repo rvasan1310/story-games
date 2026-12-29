@@ -25,6 +25,12 @@ setUpTransfer(() => (byId('hub').hidden ? showDashboard() : showHub()));
 
 /** Opens the page where the player was. `from` is only used inside Claude's preview. */
 function start(from: any) {
+  // ?try=cyber3 opens a game that is still a draft.
+  const draft = games[new URLSearchParams(location.search).get('try') || ''];
+  if (draft && !from?.game) {
+    setGame(draft);
+    return showDashboard();
+  }
   if (from?.game && games[from.game]) setGame(games[from.game]);
   if (from?.playing) play(from.ch || 1, from.log || [], from.carry || {});
   else if (from?.game && !from.hub) showDashboard();

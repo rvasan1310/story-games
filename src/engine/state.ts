@@ -21,6 +21,7 @@ export const GAME_IDS = [
   'cloud',
   'docker',
   'regex',
+  'cyber3',
 ];
 
 export const emptySave = (): GameSave => ({

@@ -11,7 +11,7 @@ const PICKS = [
 ];
 
 const GAMES = (
-  process.env.GAMES || 'linux,python,net,git,sql,cyber,cyber2,net2,linux2,cloud,docker,regex'
+  process.env.GAMES || 'linux,python,net,git,sql,cyber,cyber2,net2,linux2,cloud,docker,regex,cyber3'
 ).split(',');
 
 /** Endings the player reaches by typing: [chapter, goal phrase, answers]. */
@@ -58,7 +58,9 @@ for (const id of GAMES) {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
     await openGame(page, id);
-    for (let n = 1; n <= 5; n++) for (const picks of PICKS) await playChapter(page, n, picks);
+    const chapters = await page.locator('[data-c]').count();
+    for (let n = 1; n <= chapters; n++)
+      for (const picks of PICKS) await playChapter(page, n, picks);
     for (const [n, script] of TYPED[id] || []) await playChapter(page, n, [0], script);
     await page.click('#back');
     const missing = await page.locator('#list li:not(.got)').count();

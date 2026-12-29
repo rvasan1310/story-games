@@ -146,3 +146,20 @@
   --sun: #ffd76a;
   --stamp: #cf4a35;
 }
+
+/* A light one, for the inspector's week. Extra colours: sun, leaf, panda and skin. */
+.ledger {
+  color-scheme: light;
+  --alarm: #b3261e;
+  --bg: #faf8f6;
+  --deep: #e4dfe9;
+  --mid: #cbc2d6;
+  --lit: #9a8cae;
+  --glow: #7d1f4d;
+  --ink: #231a2b;
+  --soft: #574b63;
+  --sun: #ffd15c;
+  --leaf: #3d8a57;
+  --panda: #c9592b;
+  --skin: #e9c1a4;
+}

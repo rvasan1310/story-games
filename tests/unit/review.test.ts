@@ -13,7 +13,7 @@ describe.each(Object.values(games).map((game) => [game.id, game] as const))('%s'
   it('has sensible questions that cover the whole cheat sheet', () => {
     expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
     for (const q of questions) if (q.options) expect(q.options, q.id).toContain(q.answer);
-    for (const n of [1, 2, 3, 4, 5])
+    for (const n of Object.keys(game.chapters).map(Number))
       expect(questions.filter((q) => q.chapter === n).length).toBeGreaterThanOrEqual(3);
     expect(new Set(questions.map((q) => q.idea))).toEqual(new Set(Object.keys(game.glossary)));
   });

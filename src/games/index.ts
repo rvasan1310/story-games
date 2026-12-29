@@ -3,6 +3,7 @@ import type { Game } from '../types';
 import cloud from './cloud';
 import cyber from './cyber';
 import cyber2 from './cyber2';
+import cyber3 from './cyber3';
 import docker from './docker';
 import git from './git';
 import linux from './linux';
@@ -26,4 +27,5 @@ export const games: Record<string, Game> = {
   cyber2,
   net2,
   linux2,
+  cyber3,
 };

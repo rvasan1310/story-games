@@ -10,7 +10,7 @@ export interface Why {
   what: string;
   who: string;
   after: string;
-  chapters: [string, string, string, string, string];
+  chapters: string[];
 }
 
 export const why: Record<string, Why> = {
@@ -132,6 +132,15 @@ export const why: Record<string, Why> = {
       'One log is a hint. Three logs that agree on the time are a story that you can prove.',
       'Stolen data has to leave through the network. That is why analysts also watch what goes out.',
       'After every incident, somebody writes down what happened, so that it does not happen twice. Clear writing is a security skill.',
+    ],
+  },
+  cyber3: {
+    title: 'What does a security audit look for?',
+    what: 'Somebody from outside checks if you really do what you say: who can read what, what is weak, and how you prove it.',
+    who: 'Auditors, insurers, and the security teams that have to answer them. The Security+ exam covers the same five areas.',
+    after: 'lock a file, send a secret, and tell a real message from a forged one.',
+    chapters: [
+      'Every website with a padlock, every chat app and every software update uses keys, signatures and certificates like these.',
     ],
   },
   cloud: {

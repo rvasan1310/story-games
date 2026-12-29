@@ -814,6 +814,73 @@ export const examples: Record<string, Record<string, Example>> = {
       'You are bringing files back after an attack.',
     ],
   },
+  cyber3: {
+    'CIA triad': [
+      '',
+      'A bank: only you see your balance, nobody can change it, and it is there on Sunday. That is C, I and A.',
+      'You want to know what a problem really broke, or what a tool protects. It is also a favorite exam question.',
+    ],
+    encryption: [
+      '',
+      'Your phone is encrypted. A thief who takes it out of your bag gets a brick, and not your photos.',
+      'Something could be lost, stolen or read on the way: laptops, backups, messages.',
+    ],
+    'gpg -c': [
+      'gpg -c diary.txt',
+      'Asks for a passphrase, and makes a locked copy called diary.txt.gpg. The first file stays.',
+      'You want to put a private file on a USB drive, or in the cloud.',
+    ],
+    'shred -u': [
+      'shred -u old-passwords.txt',
+      'Writes nonsense over the file, and then removes it. On newer SSD drives, traces can still be left.',
+      'You delete something private. A normal delete only takes the name off the door.',
+    ],
+    'symmetric, asymmetric': [
+      '',
+      'A house key locks and opens: symmetric. A mailbox lets anybody put a letter in, and only you take it out: asymmetric.',
+      'You choose how to protect something. For yourself, one key is enough. For other people, use a pair.',
+    ],
+    'public key': [
+      '',
+      'You can print it on your website. All that anybody can do with it is send you secrets, and check your signature.',
+      'Somebody wants to send you something private, or you connect to GitHub or a server without a password.',
+    ],
+    'private key': [
+      '',
+      'It stays on your computer. If it leaks, make a new pair, and tell everybody.',
+      'You open what was locked for you, or sign something. Nobody honest will ever ask you for it.',
+    ],
+    'gpg --list-keys': [
+      'gpg --list-keys',
+      'Lists the people whose public keys you have.',
+      'You want to send somebody a secret, and need to know if you have their key.',
+    ],
+    'gpg -e -r': [
+      'gpg -e -r ada report.txt',
+      'Makes report.txt.gpg, and only Ada can open it. Even you cannot.',
+      'You send something private by email, which other people could read on the way.',
+    ],
+    'digital signature': [
+      '',
+      'Your phone only installs an update if the signature of its maker fits. A changed one is refused.',
+      'You need to be sure who something came from, like an update, a contract or a payment.',
+    ],
+    'gpg --verify': [
+      'gpg --verify linux.iso.sig linux.iso',
+      'Says "Good signature", or "BAD signature" if even one letter was changed.',
+      'You download a program or a system, and want to know that nobody has touched it.',
+    ],
+    certificate: [
+      '',
+      "Your bank's website shows one that a known company has checked. Your browser reads it before you see the page.",
+      'Your browser warns you about a site. Now you know what it did not like.',
+    ],
+    'openssl x509': [
+      'openssl x509 -in site.crt -noout -subject -issuer -dates',
+      'Shows who a certificate is for, who vouches for them, and when it ends.',
+      'A website suddenly stops working for everybody. Very often, its certificate has just run out.',
+    ],
+  },
   cloud: {
     'the cloud': [
       '',

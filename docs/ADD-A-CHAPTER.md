@@ -39,7 +39,7 @@ A chapter is one entry in a game's `chapters.ts`. This is a complete, very small
 },
 ```
 
-The dashboard shows chapters 1 to 5. To add a sixth, change `CHAPTERS` in `src/ui/dashboard.ts`.
+The dashboard shows every chapter in the file, so a sixth one appears by itself.
 
 ## Rules that keep it working
 
@@ -67,6 +67,9 @@ A part 2 is a game of its own with five chapters, so nothing about part 1 has to
 partOf: 'cyber',   // opens from part 1's dashboard, and stays off the front page
 song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
 ```
+
+If it is not finished yet, add `draft: true`. Then nothing links to it, but you can open it by adding `?try=` and its id to
+the address: `typethestory.com/?try=cyber3`.
 
 ## A whole new game
 
