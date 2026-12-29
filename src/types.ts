@@ -161,6 +161,8 @@ export interface Game {
   showMiddle?: boolean;
   /** Draws what each command does, over the picture. See engine/show.ts. */
   showsCommands?: boolean;
+  /** Drawings for the game's own commands, next to the ones in engine/show.ts. */
+  drawings?: Record<string, Draw>;
   crop: string;
   wideCrop: string;
   /** The picture beside the terminal, redrawn after every action. */
@@ -193,3 +195,13 @@ export interface GameSave {
   /** The review quiz: how often each question was asked, what was missed, and the last score. */
   review: { asked: Record<string, number>; missed: string[]; last: [number, number] | null };
 }
+
+/** What happened: the command, where the player was, and the events that it sent to the story. */
+export interface Shown {
+  name: string;
+  args: string[];
+  from: string[];
+  events: [string, any][];
+}
+/** Gives back [what it says, what it looks like], or nothing. `data` came with the event. */
+export type Draw = (shown: Shown, data: any) => [says: string, picture: string] | undefined;

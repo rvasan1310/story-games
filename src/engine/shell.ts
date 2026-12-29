@@ -15,7 +15,7 @@ export const file = (t: string, own = 'orin', extra = {}) => ({ t, own, ...extra
 export const folder = (d: Record<string, any>) => ({ d });
 
 /** Remembers that something happened, so the story can react after the output is printed. */
-const emit = (name: string, data?: any) => state.events.push([name, data]);
+export const emit = (name: string, data?: any) => state.events.push([name, data]);
 const cwdName = () =>
   '~' +
   state.cwd
@@ -156,6 +156,7 @@ export const builtins = {
         fl,
         names: Object.keys(r.n.d).sort(),
         parts: { path: r.parts, folders: Object.keys(r.n.d).filter((x) => r.n.d[x].d) },
+        about: (x) => `${mode(node(x))} ${owner(node(x))}`,
       };
     state.html =
       names.map((x) => line(x, show)).join(fl.includes('l') ? '\n' : '   ') || '<i>(empty)</i>';
@@ -166,11 +167,15 @@ export const builtins = {
   },
   head(a, i) {
     const [n, f] = count(a);
-    return input('head', f, i).split('\n').slice(0, n).join('\n');
+    const all = input('head', f, i).split('\n');
+    emit('part', { all, n });
+    return all.slice(0, n).join('\n');
   },
   tail(a, i) {
     const [n, f] = count(a);
-    return input('tail', f, i).split('\n').slice(-n).join('\n');
+    const all = input('tail', f, i).split('\n');
+    emit('part', { all, n, end: true });
+    return all.slice(-n).join('\n');
   },
   wc(a, i) {
     const t = input(
@@ -253,7 +258,7 @@ export const builtins = {
         for (const x of Object.keys(n.d).sort()) walk(n.d[x], path.replace(/\/$/, '') + '/' + x, x);
     };
     walk(r.n, at, at);
-    emit('find', { got });
+    emit('find', { got, at, pat });
     if (!got.length)
       state.tips.push(
         'Nothing found. Stars mean "anything", so <code>"*215*"</code> finds any name with 215 in it. Try it from <code>~</code>, the top of the ship.',
@@ -344,8 +349,9 @@ export const builtins = {
     return a.join(' ');
   },
   who() {
-    emit('who');
-    return (state.who || [state.user + '    pts/0']).join('\n');
+    const people: string[] = state.who || [state.user + '    pts/0'];
+    emit('who', { people });
+    return people.join('\n');
   },
   whoami() {
     return state.user;
@@ -353,7 +359,7 @@ export const builtins = {
   ps(a) {
     const all = /a/.test(a.join('')),
       ps = state.procs.filter((x) => all || x[0] === state.user);
-    emit('ps', { all });
+    emit('ps', { all, programs: ps });
     return [
       'USER  PID  COMMAND',
       ...ps.map(([u, i, c]) => `${u.padEnd(5)} ${String(i).padEnd(4)} ${c}`),
@@ -371,7 +377,7 @@ export const builtins = {
       );
     if (q[2] === 'bash') fail('kill: that is the terminal you are typing in', 'Let us not.');
     state.procs = state.procs.filter((x) => x !== q);
-    emit('kill', { pid: +id });
+    emit('kill', { pid: +id, program: q[2], left: state.procs });
     return '';
   },
   history() {
@@ -483,12 +489,15 @@ function writeTo([arrow, path]: [string, string], text: string) {
   const where = parent(path);
   if (where.err || !where.n.d || where.n.lock) fail(`${path}: ${where.err || 'Permission denied'}`);
   const old = where.n.d[where.name];
+  /** How many lines were in the file already, and stay there. */
+  const kept = arrow === '>>' && old?.t ? old.t.split('\n').length : 0;
+  const gone = arrow === '>' && !!old?.t;
   if (old && (old.d || owner(old) !== state.user || old.w === false))
     fail(`${path}: ${old.d ? 'Is a directory' : 'Permission denied'}`);
   if (old) old.t = arrow === '>>' && old.t ? old.t + '\n' + text : text;
   else where.n.d[where.name] = { t: text };
   state.seen.push(where.name);
-  emit('write', { file: where.name, n: where.n.d[where.name], op: arrow });
+  emit('write', { file: where.name, n: where.n.d[where.name], op: arrow, kept, gone });
 }
 
 const FREE = ['help', 'history', 'clear', 'echo'];
@@ -509,6 +518,8 @@ export function runShell(raw: string, filledIn = raw) {
   let costs = false;
   let last: string[] = [];
   let target: [string, string] | null = null;
+  /** Every command on the line, and what came out of it. */
+  const stages: { words: string[]; text: string }[] = [];
   try {
     const line = readLine(filledIn);
     target = line.target;
@@ -524,6 +535,7 @@ export function runShell(raw: string, filledIn = raw) {
       else if (Object.hasOwn(builtins, name)) pipe = (builtins as any)[name](args, pipe);
       else if (name.includes('/')) pipe = runFile(name, args);
       else fail(`${name}: command not found`, explainUnknown(name));
+      stages.push({ words, text: pipe || '' });
     }
     text = pipe || '';
     if (target) {
@@ -540,7 +552,10 @@ export function runShell(raw: string, filledIn = raw) {
   if (worked && text && !target) output(state.html || escapeHtml(text));
   if (worked && text && !target) emit('shown', { text });
   state.tips.forEach(tip);
-  if (game.showsCommands && !replaying && !raw.includes('|')) drawCommand(last, from);
+  if (game.showsCommands && !replaying) {
+    if (worked && stages.length > 1) state.events.push(['pipe', { stages }]);
+    drawCommand(last, from);
+  }
   for (const [name, data] of state.events) {
     if (state.over || state.choice) break;
     if (name === 'forbidden') game.onForbidden?.(data);

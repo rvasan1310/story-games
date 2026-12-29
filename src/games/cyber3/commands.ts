@@ -5,7 +5,7 @@
  * messages are copied from GnuPG 2.4 and OpenSSL 3. tests/unit/inspector.test.ts checks the rest.
  */
 import { sha256 } from '../../engine/sha256';
-import { fail, find } from '../../engine/shell';
+import { emit, fail, find } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Certificate } from './evidence';
 
@@ -125,6 +125,7 @@ function verify([sigPath, textPath]: string[]) {
   const text = open('gpg', textPath || guess);
   const good = sha256(text.node.t) === sig.signs;
   state.checked = { ...state.checked, [text.name]: good ? 'good' : 'bad' };
+  emit('verify', { file: text.name, now: sha256(text.node.t), signed: sig.signs });
   return `${textPath ? '' : `gpg: assuming signed data in '${guess}'\n`}gpg: Signature made Mon Jan 11 10:12:44 2027 GMT
 gpg:                using EDDSA key ${FINGERPRINTS.fenwick}
 gpg: ${good ? 'Good' : 'BAD'} signature from "${KEYS.fenwick}" [full]`;
@@ -133,7 +134,10 @@ gpg: ${good ? 'Good' : 'BAD'} signature from "${KEYS.fenwick}" [full]`;
 export const secretTools: Record<string, (args: string[]) => string> = {
   gpg(args) {
     const { does, files, recipient, wantsRecipient } = gpgOptions(args);
-    if (does === 'k') return LIST;
+    if (does === 'k') {
+      emit('keys', { names: Object.values(KEYS) });
+      return LIST;
+    }
     if (does === 'v') return verify(files);
     if (!does)
       fail(
@@ -156,10 +160,12 @@ export const secretTools: Record<string, (args: string[]) => string> = {
       const { text, opens } = node.secret;
       if (opens === 'fenwick') {
         state.flags.locked_out = true;
+        emit('nokey', { file: name });
         fail(
           `gpg: encrypted with cv25519 key, ID 2C6BAEF4C5D68E42, created 2026-11-02\n      "${KEYS.fenwick}"\ngpg: public key decryption failed: No secret key\ngpg: decryption failed: No secret key`,
         );
       }
+      emit('unlock', { file: name, text });
       return text;
     }
 
@@ -168,6 +174,7 @@ export const secretTools: Record<string, (args: string[]) => string> = {
       fail('You stop yourself.', 'That one is not a secret. Everybody may see it.');
     if (does === 'c') {
       put(`${name}.gpg`, lock(node.t, 'passphrase'));
+      emit('locks', { file: name });
       return '';
     }
     if (!recipient)
@@ -184,6 +191,7 @@ export const secretTools: Record<string, (args: string[]) => string> = {
         'You can only lock something for people whose public key you have. <code>gpg --list-keys</code> shows them.',
       );
     put(`${name}.gpg`, lock(node.t, key!));
+    emit('locks', { file: name, owner: KEYS[key!].replace(/ <.*/, '') });
     return '';
   },
 
@@ -204,6 +212,7 @@ export const secretTools: Record<string, (args: string[]) => string> = {
         'Without <code>-u</code>, it fills the file with nonsense and leaves it there. <code>shred -u</code> also removes it.',
       );
     delete find('.').n.d[name];
+    emit('shred', { file: name });
     return '';
   },
 
@@ -238,6 +247,7 @@ export const secretTools: Record<string, (args: string[]) => string> = {
       state.tips.push(
         'Say what you want to know: <code>-subject</code> (who is it for?), <code>-issuer</code> (who vouches for it?) or <code>-dates</code>.',
       );
+    emit('certificate', { file: name, lines: [...lines] });
     if (!args.includes('-noout')) lines.push(node.t);
     return lines.join('\n');
   },

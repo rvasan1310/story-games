@@ -6,6 +6,7 @@ import type { Game, Task } from '../../types';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { secretTools } from './commands';
+import { drawings } from './drawings';
 import { review } from './review';
 
 const game: Game = {
@@ -61,6 +62,8 @@ const game: Game = {
     };
   },
   commands: secretTools,
+  showsCommands: true,
+  drawings,
   onForbidden: () => say('Ms Crane looks up. You take your hands off the keyboard.'),
   prompt,
   complete: completePath,

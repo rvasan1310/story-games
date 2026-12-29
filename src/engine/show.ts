@@ -5,40 +5,37 @@
  * Each command has one drawing below. A command without a drawing shows nothing.
  */
 import { byId, calmMotion, escapeHtml } from './dom';
-import { state } from './state';
+import type { Draw, Shown } from '../types';
+import { game, state } from './state';
 
-/** What happened: the command, where the player was, and the events that it sent to the story. */
-export interface Shown {
-  name: string;
-  args: string[];
-  from: string[];
-  events: [string, any][];
-}
-
-const fileIcon = (inside = '') =>
+export const fileIcon = (inside = '') =>
   `<svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v34H4z" fill="var(--ink)"/><path d="M26 2l10 10H26z" fill="var(--soft)"/>${inside}</svg>`;
 const folderIcon =
   '<svg class="folder" viewBox="0 0 64 52"><path d="M2 6h22l6 7h32v37H2z" fill="var(--lit)"/><path class="lid" d="M2 50l7-28h54l-5 28z" fill="var(--glow)"/></svg>';
-const lines = '<path d="M10 18h20M10 25h20M10 32h14" stroke="var(--mid)" stroke-width="3"/>';
+export const lines = '<path d="M10 18h20M10 25h20M10 32h14" stroke="var(--mid)" stroke-width="3"/>';
+export const arrow =
+  '<svg class="arrow" viewBox="0 0 34 24"><path d="M3 12h26M20 4l9 8-9 8" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const glass =
+  '<svg class="glass" viewBox="0 0 48 48"><circle cx="20" cy="20" r="14" fill="none" stroke="var(--glow)" stroke-width="5"/><path d="M31 31l12 12" stroke="var(--glow)" stroke-width="7" stroke-linecap="round"/></svg>';
+const person =
+  '<svg viewBox="0 0 24 28"><circle cx="12" cy="8" r="7" fill="var(--glow)"/><path d="M0 28q2-12 12-12t12 12z" fill="var(--glow)"/></svg>';
 const last = (path: string[]) => (path.length > 1 ? path[path.length - 1] : '~');
-const b = (text: string) => `<b>${escapeHtml(text)}</b>`;
+export const b = (text: string) => `<b>${escapeHtml(text)}</b>`;
 
-/** Every drawing gives back [what it says, what it looks like], or nothing. */
-type Drawing = [says: string, picture: string] | undefined;
-
-const drawings: Record<string, (shown: Shown, data: any) => Drawing> = {
-  ls(_, { names, parts, fl }) {
+/** One drawing for each kind of event. A game can add its own, see `drawings` in types.ts. */
+const drawings: Record<string, Draw> = {
+  ls(_, { names, parts, fl, about }) {
     if (!parts) return;
     const visible: string[] = names.filter((name: string) => fl.includes('a') || name[0] !== '.');
     const cards = visible.slice(0, 6).map((name, i) => {
       const hidden = name[0] === '.';
-      return `<span class="card ${hidden ? 'secret' : ''}" style="--i:${i}">${parts.folders.includes(name) ? folderIcon : fileIcon(lines)}${escapeHtml(name)}</span>`;
+      return `<span class="card ${hidden ? 'secret' : ''}" style="--i:${i}">${parts.folders.includes(name) ? folderIcon : fileIcon(lines)}${escapeHtml(name)}${fl.includes('l') ? `<small>${escapeHtml(about(name))}</small>` : ''}</span>`;
     });
     if (visible.length > 6)
       cards.push(`<span class="card" style="--i:6">+${visible.length - 6}</span>`);
     const secret = visible.some((name) => name[0] === '.');
     return [
-      `Opens ${b(last(parts.path))} and shows what is inside${secret ? ', <b>even the hidden files</b>' : ''}.`,
+      `Opens ${b(last(parts.path))} and shows what is inside${secret ? ', <b>even the hidden files</b>' : ''}${fl.includes('l') ? ', with <b>what you may do</b> and <b>who owns it</b>' : ''}.`,
       `<div class="row">${folderIcon}<div class="cards">${cards.join('') || 'nothing'}</div></div>`,
     ];
   },
@@ -106,9 +103,11 @@ const drawings: Record<string, (shown: Shown, data: any) => Drawing> = {
     const open = now[3] === 'x';
     return [
       was[3] !== now[3]
-        ? `${b(file)} ${open ? 'is allowed to run now' : 'is not allowed to run any more'}: ${was.slice(1, 4)} is now ${b(now.slice(1, 4))}.`
-        : `Changes what you may do with ${b(file)}.`,
-      `<div class="row">${fileIcon(lock(open))}<div class="letters">${letters.join('')}</div><small>read, write, run</small></div>`,
+        ? `${b(file)} ${open ? 'is allowed to run now' : 'is not allowed to run any more'}: <nobr>${was.slice(1, 4)}</nobr> is now <nobr>${b(now.slice(1, 4))}</nobr>.`
+        : was[1] !== now[1]
+          ? `You are ${now[1] === 'r' ? '' : 'not '}allowed to read ${b(file)} now: <nobr>${was.slice(1, 4)}</nobr> is now <nobr>${b(now.slice(1, 4))}</nobr>.`
+          : `Changes what you may do with ${b(file)}.`,
+      `<div class="row">${fileIcon(was[3] === now[3] ? lines : lock(open))}<div class="letters">${letters.join('')}</div><small>read, write, run</small></div>`,
     ];
   },
 
@@ -129,29 +128,139 @@ const drawings: Record<string, (shown: Shown, data: any) => Drawing> = {
       `<div class="row shake">${fileIcon(lock(false))}<div class="letters"><span>${n.r === false ? '-' : 'r'}</span><span>${n.w === false ? '-' : 'w'}</span><span class="bad">-</span></div><small>read, write, run</small></div>`,
     ];
   },
+
+  part({ name, args }, { all, n, end }) {
+    const shown = end ? all.slice(-n) : all.slice(0, n);
+    const rest = all.length - shown.length;
+    const page = shown
+      .slice(end ? -4 : 0, end ? undefined : 4)
+      .map((line: string) => `<i class="hit">${escapeHtml(line) || ' '}</i>`);
+    const others = rest
+      ? `<i class="miss">${escapeHtml(end ? all[rest - 1] : all[shown.length]) || ' '}</i>`
+      : '';
+    const file = args.find((arg) => !/^-?\d*n?\d*$/.test(arg));
+    return [
+      rest
+        ? `Skips ${rest} line${rest === 1 ? '' : 's'}${file ? ` of ${b(file)}` : ''}, and shows only the ${b(`${end ? 'last' : 'first'} ${shown.length}`)}.`
+        : `${b(name)} shows ${end ? 'the last' : 'the first'} ${n} lines. This file is shorter, so you see all of it.`,
+      `<div class="page wide">${end ? others + page.join('') : page.join('') + others}</div>`,
+    ];
+  },
+
+  find(_, { got, at, pat }) {
+    const cards = got
+      .slice(0, 5)
+      .map(
+        (path: string, i: number) =>
+          `<span class="card" style="--i:${i}">${fileIcon(lines)}${escapeHtml(path)}</span>`,
+      );
+    if (got.length > 5) cards.push(`<span class="card" style="--i:5">+${got.length - 5}</span>`);
+    return [
+      `Walks through ${b(at === '.' ? 'this folder' : at)} and every folder inside it${pat === '*' ? '' : `, looking for ${b(pat)}`}. It found ${b(String(got.length))}.`,
+      `<div class="row">${glass}<div class="cards">${cards.join('') || 'nothing'}</div></div>`,
+    ];
+  },
+
+  who(_, { people }) {
+    return [
+      `Shows everybody who is using this computer right now: ${b(String(people.length))}.`,
+      `<div class="cards">${people
+        .map((line: string, i: number) => {
+          const [user, ...where] = line.split(/\s+/);
+          return `<span class="card" style="--i:${i}">${person}${escapeHtml(user)}<small>${escapeHtml(where.join(' '))}</small></span>`;
+        })
+        .join('')}</div>`,
+    ];
+  },
+
+  ps(_, { all, programs }) {
+    return [
+      all
+        ? `Shows <b>every</b> program that is running, with its number and who started it.`
+        : `Shows only <b>your own</b> programs. Add ${b('aux')} to see everybody's.`,
+      `<div class="cards">${programs
+        .slice(0, 7)
+        .map(
+          ([user, pid, command]: [string, number, string], i: number) =>
+            `<span class="card" style="--i:${i}"><b>${pid}</b> ${escapeHtml(command)}<small>${escapeHtml(user)}</small></span>`,
+        )
+        .join('')}</div>`,
+    ];
+  },
+
+  kill(_, { pid, program, left }) {
+    const others = left
+      .filter(([user]: [string]) => user === state.user)
+      .slice(0, 3)
+      .map(
+        ([, id, command]: [string, number, string]) =>
+          `<span class="node"><b>${id}</b> ${escapeHtml(command)}</span>`,
+      );
+    return [
+      `Stops program ${b(String(pid))}. The others keep running.`,
+      `<div class="cards"><span class="node stopped"><b>${pid}</b> ${escapeHtml(program)}</span>${others.join('')}</div>`,
+    ];
+  },
+
+  write(_, { file, n, op, kept, gone }) {
+    const text = String(n.t).split('\n');
+    const page = text
+      .map((line, i) => `<i class="${i < kept ? '' : 'hit'}">${escapeHtml(line) || ' '}</i>`)
+      .slice(-5);
+    return [
+      op === '>>'
+        ? `${b('>>')} adds the text to the end of ${b(file)}. What was there stays.`
+        : `${b('>')} puts the text into ${b(file)}${gone ? ', and <b>throws away</b> what was there before' : ' instead of on your screen'}.`,
+      `<div class="row">${fileIcon(lines)}<div class="page">${page.join('')}</div></div>`,
+    ];
+  },
+
+  put(_, { old, name, moved, where, s }) {
+    const from = last(s.parts.slice(0, -1));
+    const to = last(where[where.length - 1] === name ? where.slice(0, -1) : where);
+    const sameRoom = from === to;
+    const box = (room: string, file: string, how: string) =>
+      `<div class="room"><small>${escapeHtml(room)}</small><span class="node ${how}">${escapeHtml(file)}</span></div>`;
+    return [
+      sameRoom && moved
+        ? `Gives ${b(old)} a new name: ${b(name)}.`
+        : moved
+          ? `Moves ${b(old)} to ${b(to)}${old === name ? '' : `, and calls it ${b(name)}`}. It is not in ${b(from)} any more.`
+          : `Copies ${b(old)} to ${b(to)}. The first one stays where it was.`,
+      `<div class="row">${box(from, old, moved ? 'stopped' : '')}${arrow}${box(to, name, 'arrives')}</div>`,
+    ];
+  },
+
+  pipe(_, { stages }) {
+    const count = (text: string) => (text ? text.split('\n').length : 0);
+    const result = stages[stages.length - 1].text.split('\n').slice(0, 3);
+    return [
+      `The ${b('|')} hands what comes out of one command to the next one.`,
+      `<div class="pipe">${stages
+        .map(
+          ({ words, text }: { words: string[]; text: string }, i: number) =>
+            `<span class="node arrives" style="--i:${i}">${escapeHtml(words.join(' '))}</span><small>${count(text)} line${count(text) === 1 ? '' : 's'}</small>`,
+        )
+        .join(
+          arrow,
+        )}</div><div class="page wide">${result.map((line: string) => `<i class="hit">${escapeHtml(line) || ' '}</i>`).join('')}</div>`,
+    ];
+  },
 };
 
-const lock = (open: boolean) =>
+export const lock = (open: boolean) =>
   `<g class="lock ${open ? 'open' : ''}"><path d="M14 28v-5a6 6 0 0 1 12 0v5" fill="none" stroke="var(--mid)" stroke-width="3"/><rect x="11" y="27" width="18" height="13" rx="2" fill="var(--mid)"/></g>`;
 
-/** Which event belongs to which drawing. The first one that happened is drawn. */
-const drawingFor: Record<string, string> = {
-  ls: 'ls',
-  grep: 'grep',
-  cd: 'cd',
-  chmod: 'chmod',
-  run: 'run',
-  norun: 'norun',
-};
-
 export function showCommand(shown: Shown) {
-  const { name, events } = shown;
-  const [event, data] =
-    events.find(([key]) => drawingFor[key]) ||
-    (name === 'cat' && events.find(([key]) => key === 'read')) ||
+  const all = { ...drawings, ...game.drawings };
+  // Usually the first event. But a line with > or | is about that, not about the command in front of it.
+  const whole = shown.events.find(([key]) => key === 'pipe' || key === 'write');
+  const [key, data] =
+    whole ||
+    shown.events.find(([event]) => all[event]) ||
+    (shown.name === 'cat' && shown.events.find(([event]) => event === 'read')) ||
     [];
-  if (!event) return;
-  const drawing = drawings[event === 'read' ? 'cat' : drawingFor[event]](shown, data);
+  const drawing = key && all[key === 'read' ? 'cat' : key]?.(shown, data);
   if (!drawing) return;
   leaving?.cancel();
   byId('show').innerHTML = `<p>${drawing[0]}</p>${drawing[1]}`;

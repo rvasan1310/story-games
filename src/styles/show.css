@@ -252,6 +252,86 @@
     transform: translateX(6px);
   }
 }
+/* find, who, mv, | and the tools of The Inspector */
+#show .glass {
+  width: 40px;
+}
+#show .card small {
+  font-size: 12px;
+}
+#show .arrow {
+  width: 30px;
+  height: 22px;
+}
+#show .stopped {
+  border-style: dashed;
+  text-decoration: line-through;
+  opacity: 0.45;
+  animation: stopped 0.7s 0.4s both;
+}
+@keyframes stopped {
+  from {
+    opacity: 1;
+    text-decoration-color: transparent;
+  }
+}
+#show .arrives {
+  animation: arrives 0.5s calc(0.5s + var(--i, 0) * 0.3s) both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes arrives {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+#show .room,
+#show .named {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#show .pipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 9px;
+}
+#show .key-icon {
+  width: 44px;
+  height: 24px;
+}
+#show .named .key-icon {
+  margin: 8px 0;
+}
+#show strong {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--glow);
+}
+#show .strips {
+  display: flex;
+  gap: 2px;
+  padding-bottom: 16px;
+}
+#show .strips svg {
+  width: 6px;
+  animation: strip 1.2s calc(0.5s + var(--i) * 0.07s) both ease-in;
+}
+@keyframes strip {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(16px);
+    opacity: 0.3;
+  }
+}
+
 @media (max-height: 480px) and (max-width: 899px) {
   #show {
     display: none;
