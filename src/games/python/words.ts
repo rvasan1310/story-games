@@ -242,7 +242,83 @@ export const programs: Words = {
   ],
 };
 
-/** Part 3: Thirty Lighthouses. */
+/** Part 3: The Long Week. */
+export const steps: Words = {
+  remainder: [
+    'What is left after dividing: 7 sweets for 3 people is 2 for each, and 1 is left. % gives you that 1. Another name for it is modulo.',
+    'It tells you if a number is even, what time a clock shows, and whose turn it is.',
+    'print(7 % 3)\nprint(10 % 2 == 0)',
+    '1\nTrue',
+  ],
+  'break and continue': [
+    'break leaves the loop at once. continue skips the rest of this round, and starts the next one.',
+    'You stop to search when you have found it, and you skip what you do not need.',
+    'for n in [1, 2, 3, 4]:\n    if n == 2:\n        continue\n    if n == 4:\n        break\n    print(n)',
+    '1\n3',
+  ],
+  'nested loop': [
+    'A loop inside another loop. For every round of the outer one, the inner one runs from start to end.',
+    'It is how a program goes through a table, a picture or a chess board.',
+    'for row in [1, 2]:\n    for seat in ["A", "B"]:\n        print(row, seat)',
+    '1 A\n1 B\n2 A\n2 B',
+  ],
+  grid: [
+    'A list of rows, and every row is a list, too. First the row, and then the column: sky[1][2].',
+    'Every picture on your screen is a grid of coloured dots.',
+    'board = [["X", "O"],\n         ["O", "X"]]\nprint(board[0][1])',
+    'O',
+  ],
+  'random number': [
+    'A number that nobody can guess before it comes. The module random makes them.',
+    'Games, passwords and fair choices need chance.',
+    'import random\nroll = random.randint(1, 6)\nprint(1 <= roll <= 6)',
+    'True',
+  ],
+  'game loop': [
+    'A loop that asks, answers, and checks if it is over, again and again.',
+    'Every game works like that, from guessing a number to the biggest one that you know.',
+    'energy = 3\nwhile energy > 0:\n    print("jump")\n    energy = energy - 1\nprint("game over")',
+    'jump\njump\njump\ngame over',
+  ],
+  'linear search': [
+    'Looking at every single one, from the first to the last, until you find it.',
+    'It works for every list. For a very long one, it is slow.',
+    'names = ["Bo", "Ada", "Cy"]\nfor i in range(len(names)):\n    if names[i] == "Ada":\n        print("found at", i)\n        break',
+    'found at 1',
+  ],
+  sorting: [
+    'Putting things in order. There are many ways, and all of them compare two things and move them.',
+    'In a sorted list, you find things much faster. That is why the names in your phone are in order.',
+    'a = [3, 1]\nif a[1] < a[0]:\n    a[0], a[1] = a[1], a[0]\nprint(a)',
+    '[1, 3]',
+  ],
+  'binary search': [
+    'Look in the middle of a sorted list. Is it too big or too small? Then throw one half away, and do it again.',
+    'It is how you find a word in a paper dictionary without reading all of it.',
+    'low, high = 1, 100\nlooks = 0\nwhile low < high:\n    high = (low + high) // 2\n    looks = looks + 1\nprint(looks)',
+    '7',
+  ],
+  efficiency: [
+    'How much more work a program has when the list gets longer. People write it as O(n), for example: twice as long, twice the work.',
+    'Two programs can both be right, and one takes a second and the other takes a year.',
+    'n = 1000000\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps = steps + 1\nprint(steps)',
+    '19',
+  ],
+  recursion: [
+    'A function that calls itself, with a smaller piece of the same problem.',
+    'Folders in folders, comments under comments: some things look the same at every size.',
+    'def down(n):\n    if n == 0:\n        return\n    print(n)\n    down(n - 1)\n\ndown(3)',
+    '3\n2\n1',
+  ],
+  'base case': [
+    'The way out of a recursion: the case that is so small that you know the answer.',
+    'Without it, the function calls itself for ever, and Python stops with a RecursionError.',
+    'def add_up(n):\n    if n == 0:   # the base case\n        return 0\n    return n + add_up(n - 1)\n\nprint(add_up(4))',
+    '10',
+  ],
+};
+
+/** Part 4: Thirty Lighthouses. */
 export const objects: Words = {
   'object-oriented programming': [
     'Writing a program as a set of things that each know something and can do something.',

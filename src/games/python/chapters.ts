@@ -40,7 +40,10 @@ export const errorTips: Record<string, string> = {
   EOFError: 'There are more questions than answers. This task only has as many answers as it said.',
   FileNotFoundError:
     'There is no file with that name. Check the spelling, and the part after the dot.',
-  ModuleNotFoundError: 'In this story, the only module on the shelf is <code>math</code>.',
+  RecursionError:
+    'The function called itself again and again, and nothing told it to stop. It needs a way out, before it calls itself.',
+  ModuleNotFoundError:
+    'In this story, the shelf only has <code>math</code> and <code>random</code>.',
   ZeroDivisionError: 'Nothing can be divided by zero.',
 };
 /* try the code against several situations, so it has to work and not just look right */

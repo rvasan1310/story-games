@@ -2,8 +2,8 @@ import { expect, type Page } from '@playwright/test';
 
 /** Opens a game's dashboard from the front page. A part 2 opens from its part 1. */
 export async function chooseGame(page: Page, id: string) {
-  await page.click(`[data-k=${id.replace(/[23]$/, '')}]`);
-  if (/[23]$/.test(id)) await page.click(`[data-part=${id}]`);
+  await page.click(`[data-k=${id.replace(/[234]$/, '')}]`);
+  if (/[234]$/.test(id)) await page.click(`[data-part=${id}]`);
 }
 
 /** Opens a game's dashboard with every chapter unlocked. */

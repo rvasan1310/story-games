@@ -4,7 +4,7 @@ import { runPython } from '../../engine/python';
 import { output, print, tip } from '../../engine/print';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
-import { game, state } from '../../engine/state';
+import { game, log, state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, errorTips, glossary } from './chapters';
 import { review } from './review';
@@ -72,7 +72,12 @@ const python: Game = {
     const task: Task = state.task;
     /** Runs the same code again with other values, or another `world`: files and input. */
     const again = (vars?: Record<string, any>, world = {}) =>
-      runPython(code, vars || task.set, { files: task.files, input: task.input, ...world });
+      runPython(code, vars || task.set, {
+        files: task.files,
+        input: task.input,
+        seed: log.length,
+        ...world,
+      });
     const result = again();
     if (result.shown) {
       const lines = result.shown.replace(/\n$/, '').split('\n');

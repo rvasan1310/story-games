@@ -70,7 +70,7 @@ export const chapters: Record<number, Chapter> = {
     teach: ['class', 'object', 'thing.name', '__init__', 'self', 'list of objects', 'method'],
     intro() {
       say(
-        'A week after the storm. In the cellar of the lighthouse, Pip finds thirty boxes and a letter.',
+        'The storm has been gone for a week. In the cellar of the lighthouse stand thirty boxes, and this morning there was a letter.',
         '"Thirty lighthouses on this coast have no keeper. Please send a robot to each. The boats leave at sunset."',
       );
       pip('I HAVE STARTED. MOSS IS DONE. FERN IS DONE. SOMETHING IS WRONG WITH FERN.');
@@ -1033,7 +1033,8 @@ export const chapters: Record<number, Chapter> = {
       pip('IT IS TRUE. IT SAID SOMETHING TO ME. IT WAS A GOOD LINE.');
       say(
         '<b>The end of the course.</b> You know variables, types, conditions, loops, lists, dictionaries, functions, errors, files, tests, classes and objects. That is what a first programming course teaches.',
-        'You get good by building something small that is <b>yours</b>. Install Python from python.org, and write the first line again. This time, nobody tells you what it should say.',
+        'To go on with your own computer: get Python from python.org, open the program called IDLE that comes with it, choose File and then New File, write your code, and press F5 to run it.',
+        'You get good by building something small that is <b>yours</b>. Write the first line again. This time, nobody tells you what it should say.',
       );
     },
   },

@@ -1,4 +1,4 @@
-/** Thirty Lighthouses: part 3 of the Python game, about classes and objects. */
+/** Thirty Lighthouses: part 4 of the Python course, about classes and objects. */
 import { state } from '../../engine/state';
 import type { Game } from '../../types';
 import python from '../python';
@@ -14,7 +14,7 @@ const game: Game = {
   partOf: 'python',
   song: 'python',
   title: 'Thirty Lighthouses',
-  topic: 'Python, part 3: objects',
+  topic: 'Python, part 4: objects',
   pitch:
     'Thirty dark lighthouses, thirty robots in boxes, and one evening to wake them all. Learn classes and objects.',
   blurb:

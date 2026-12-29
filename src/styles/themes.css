@@ -181,3 +181,12 @@
   --ink: #fbf6e6;
   --soft: #cbd8ce;
 }
+.dusk {
+  --bg: #221a30;
+  --deep: #322742;
+  --mid: #50406a;
+  --lit: #8d78ad;
+  --glow: #ffc56e;
+  --ink: #fbf4ff;
+  --soft: #d5c9e6;
+}

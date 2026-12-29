@@ -7,6 +7,7 @@ import { review as git } from '../../src/games/git/review';
 import { review as linux2 } from '../../src/games/linux2/review';
 import { review as linux } from '../../src/games/linux/review';
 import { review as python2 } from '../../src/games/python2/review';
+import { review as python4 } from '../../src/games/python4/review';
 import { review as python3 } from '../../src/games/python3/review';
 import { review as net2 } from '../../src/games/net2/review';
 import { review as net } from '../../src/games/networking/review';
@@ -30,6 +31,7 @@ const reviews = {
   regex,
   python2,
   python3,
+  python4,
 };
 
 /** Answers the question on the screen, rightly or wrongly. */

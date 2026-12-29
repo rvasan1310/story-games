@@ -9,7 +9,7 @@ const judge = (task: any, code: string) => {
   const result = again();
   return result.err ? `${result.err.t}: ${result.err.m}` : task.check(result, again);
 };
-const parts = ['python', 'python2', 'python3'];
+const parts = ['python', 'python2', 'python4', 'python3'];
 const tasks = parts.flatMap((id) =>
   Object.entries(games[id].chapters).flatMap(([n, chapter]) =>
     (chapter.steps as any[])
@@ -59,7 +59,16 @@ describe('the Python course', () => {
       }
   });
 
-  it('answers the usual mistakes of part 2 and 3', () => {
+  it('rolls the same numbers again for a saved game, and other ones for the next run', () => {
+    const roll = (seed: number) =>
+      runPython('import random\nx = [random.randint(1, 100) for i in range(5)]', {}, { seed }).v(
+        'x',
+      );
+    expect(roll(3)).toEqual(roll(3));
+    expect(roll(3)).not.toEqual(roll(4));
+  });
+
+  it('answers the usual mistakes of parts 2, 3 and 4', () => {
     const says = (goal: string, code: string) =>
       String(judge(tasks.find(([name]) => name.includes(goal))![1], code));
     const mistakes: [string, string, string][] = [
@@ -79,6 +88,24 @@ describe('the Python course', () => {
         'class Lighthouse:\n    def __init__(self, name):\n        self.name = name\nclass Coast:\n    houses = []\n    def add(self, house):\n        self.houses.append(house)\ncoast = Coast()',
         'share one list',
       ],
+      ['even if number', 'print("odd")', '<b>even</b>'],
+      [
+        'stop the loop at the first 0',
+        'for level in levels:\n    if level:\n        print(level)',
+        'use <code>break</code>',
+      ],
+      ['Roll a die', 'import random\nroll = random.randint(0, 6)\nprint(roll)', 'not on a die'],
+      ['Roll a die', 'import random\nroll = random.randint(1, 5)\nprint(roll)', 'never came up'],
+      ['Make smallest', 'def smallest(numbers):\n    return min(numbers)', 'without'],
+      ['Swap the first', 'keys[0] = keys[-1]\nkeys[-1] = keys[0]', 'the 217 is lost'],
+      [
+        'for a sorted list',
+        'def find(keys, wanted):\n    for i in range(len(keys)):\n        if keys[i] == wanted:\n            return i\n    return -1',
+        'throw half away',
+      ],
+      ['Make add_up', 'def add_up(n):\n    return sum(range(n + 1))', 'call itself'],
+      ['Make add_up', 'def add_up(n):\n    return n + add_up(n - 1)', 'maximum recursion depth'],
+      ['Make count(box)', 'def count(box):\n    return 1 + len(box["inside"])', 'a tin inside'],
     ];
     for (const [goal, code, part] of mistakes) expect(says(goal, code), goal).toContain(part);
   });

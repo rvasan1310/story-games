@@ -7,7 +7,7 @@
  *   3. run()   walks the tree and does it.
  *
  * It covers what a first programming course needs: variables, if, loops, lists, dictionaries, sets,
- * functions, f-strings, input, errors (try and except), files, the math module and classes.
+ * functions, f-strings, input, errors (try and except), files, the math and random modules, and classes.
  * tests/python.test.ts checks it against answers from real Python.
  */
 
@@ -1549,7 +1549,62 @@ const makeFn = (n: string, s: any, E: any) => {
   f.O = E.L && !E.K ? { L: E.L, O: E.O } : E.O;
   return f;
 };
+/**
+ * Chance, from a starting number. The same `world.seed` always gives the same numbers, so that a
+ * saved game can be replayed.
+ */
+let seed = 0;
+const chance = (): number => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 const MODULES: Record<string, () => Mod> = {
+  random: () => {
+    const below = (n: number) => Math.floor(chance() * n);
+    const shuffled = (list: any[]) => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = below(i + 1);
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    };
+    const make: Record<string, (...g: any[]) => any> = {
+      random: () => new Flt(chance()),
+      randint: (a, b) => {
+        if (int(b) < int(a)) err('ValueError', `empty range in randrange(${a}, ${b + 1})`);
+        return a + below(b - a + 1);
+      },
+      randrange: (a, b) => (b === undefined ? below(int(a)) : int(a) + below(int(b) - a)),
+      choice: (list) => {
+        const all = typeof list === 'string' ? [...list] : iter(list);
+        return all.length
+          ? all[below(all.length)]
+          : err('IndexError', 'Cannot choose from an empty sequence');
+      },
+      shuffle: (list) => (shuffled(list), null),
+      sample: (list, n) => {
+        if (n > iter(list).length)
+          err('ValueError', 'Sample larger than population or is negative');
+        return shuffled([...iter(list)]).slice(0, int(n));
+      },
+    };
+    const needs: Record<string, [number, number]> = { random: [0, 0], randrange: [1, 2] };
+    return new Mod(
+      'random',
+      Object.fromEntries(
+        Object.entries(make).map(([n, f]) => [
+          n,
+          new Bi(n, (g) => {
+            const [least, most] = needs[n] || [f.length, f.length];
+            need(n, g, least, most);
+            return f(...g);
+          }),
+        ]),
+      ),
+    );
+  },
   math: () => {
     const one = (n: string, f: (x: number) => any) =>
       new Bi(n, (g) => {
@@ -1758,11 +1813,13 @@ const to = (x: any, deep = 0): any => {
 export const runPython = (
   src,
   vars = {},
-  world: { files?: Record<string, string>; input?: string[] } = {},
+  world: { files?: Record<string, string>; input?: string[]; seed?: number } = {},
 ) => {
   out = '';
   shown = '';
   caught = [];
+  // Neighbouring seeds should not give neighbouring numbers.
+  seed = Math.imul((world.seed || 0) + 1, 0x9e3779b1);
   files = { ...world.files };
   typed = [...(world.input || [])];
   steps = 0;

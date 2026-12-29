@@ -92,10 +92,12 @@ and when you would use it. Players see it when they tap that line in the cheat s
 
 ## The Python course
 
-It has three parts: `python` (the basics), `python2` (real programs) and `python3` (objects).
+It has four parts, in this order: `python` (the basics), `python2` (real programs), `python4` (thinking in steps) and `python3`
+(objects). `python4` came last, and saved games already used the name `python3`.
 
 - **Words.** `src/games/python/words.ts` explains every programming word once: what it means, and why it matters. Show one with
   `() => word('variable')`, as a step right after the player has done it. The dashboard lists all of them.
+- **Chance.** `random` depends on how many moves the player has made, so a saved game replays with the same numbers.
 - **Tasks** can have `set` (variables that exist already), `input` (what somebody types) and `files`.
 - **Checks** are in `src/games/python/checks.ts`. Try the player's code with other values too, so that nobody passes by typing the
   answer.

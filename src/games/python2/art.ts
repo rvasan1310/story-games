@@ -4,10 +4,10 @@ import { state } from '../../engine/state';
 import { chapter } from '../../engine/story';
 import { robot as pip } from '../python/art';
 
-const abel = `<g transform="translate(92 118)"><path d="M10 250q-14-128 70-140 86 12 72 140z" fill="var(--lit)"/><path d="M44 130q36 34 74 0l8 30q-46 34-90 0z" fill="var(--mid)"/><circle cx="80" cy="64" r="44" fill="#e3b999"/><path d="M38 66q2 60 42 62 40-2 42-62-14 26-42 24-28 2-42-24z" fill="var(--ink)"/><path d="M34 46q4-46 46-46t46 46q-46-14-92 0z" fill="var(--mid)"/><path d="M28 48h104v9H28z" fill="var(--bg)"/><g class="blink"><circle cx="64" cy="66" r="4.5" fill="var(--bg)"/><circle cx="96" cy="66" r="4.5" fill="var(--bg)"/></g><path d="M76 72q4 12 10 2" stroke="#b98a68" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+export const abel = `<g transform="translate(92 118)"><path d="M10 250q-14-128 70-140 86 12 72 140z" fill="var(--lit)"/><path d="M44 130q36 34 74 0l8 30q-46 34-90 0z" fill="var(--mid)"/><circle cx="80" cy="64" r="44" fill="#e3b999"/><path d="M38 66q2 60 42 62 40-2 42-62-14 26-42 24-28 2-42-24z" fill="var(--ink)"/><path d="M34 46q4-46 46-46t46 46q-46-14-92 0z" fill="var(--mid)"/><path d="M28 48h104v9H28z" fill="var(--bg)"/><g class="blink"><circle cx="64" cy="66" r="4.5" fill="var(--bg)"/><circle cx="96" cy="66" r="4.5" fill="var(--bg)"/></g><path d="M76 72q4 12 10 2" stroke="#b98a68" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
 
 /** The window looks to the east. In the last chapter, there is a light in it. */
-const windowEast = (light: boolean) =>
+export const windowEast = (light: boolean) =>
   `<rect x="300" y="40" width="200" height="170" rx="8" fill="var(--mid)"/><rect x="312" y="52" width="176" height="146" fill="var(--bg)"/><path d="M312 156q22-10 44 0t44 0 44 0 44 0v42H312z" fill="var(--mid)"/><circle cx="342" cy="84" r="2.5" fill="var(--ink)"/><circle cx="446" cy="74" r="2" fill="var(--ink)"/><circle cx="386" cy="98" r="2" fill="var(--ink)"/>${light ? '<path class="pulse" d="M452 148l-110-34v52z" fill="var(--glow)" opacity=".5"/><circle class="pulse" cx="452" cy="146" r="7" fill="var(--glow)"/>' : ''}<path d="M400 52v146M312 124h176" stroke="var(--mid)" stroke-width="8"/>`;
 
 const lamp =

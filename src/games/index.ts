@@ -13,6 +13,7 @@ import networking from './networking';
 import python from './python';
 import python2 from './python2';
 import python3 from './python3';
+import python4 from './python4';
 import regex from './regex';
 import sql from './sql';
 
@@ -30,6 +31,8 @@ export const games: Record<string, Game> = {
   net2,
   linux2,
   cyber3,
+  // Parts go in this order. python4 came later, and saved games already used the name python3.
   python2,
+  python4,
   python3,
 };

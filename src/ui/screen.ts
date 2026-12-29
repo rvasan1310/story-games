@@ -68,6 +68,7 @@ export const currentGoal = (): [string, string] =>
 export const CODE_CHIPS: Record<string, string[]> = {
   python: ['print()', '" "', ':', '=', '==', '( )', '[ ]', 'indent'],
   python2: ['print()', '" "', ':', '=', '( )', '[ ]', '.', 'f""', 'indent'],
+  python4: ['print()', '" "', ':', '=', '==', '( )', '[ ]', '%', 'indent'],
   python3: ['self', '.', '( )', ':', '=', '" "', 'f""', 'indent'],
   sql: ['SELECT', '*', 'FROM', 'WHERE', "' '", '=', 'AND', ','],
 };
