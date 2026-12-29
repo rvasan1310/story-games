@@ -47,14 +47,14 @@
 }
 @keyframes window {
   0%,
-  62% {
+  54% {
     opacity: 1;
   }
   64%,
-  92% {
+  86% {
     opacity: 0.12;
   }
-  94% {
+  96% {
     opacity: 1;
   }
 }

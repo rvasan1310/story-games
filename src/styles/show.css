@@ -25,6 +25,15 @@
     transform: translateY(12px);
   }
 }
+/* When one command follows another, the panel stays and only its inside changes. */
+#show > * {
+  animation: inside 0.3s both;
+}
+@keyframes inside {
+  from {
+    opacity: 0;
+  }
+}
 #show p {
   margin: 0 0 9px;
   overflow-wrap: anywhere;
@@ -73,7 +82,7 @@
   background: var(--deep);
   border: 2px solid transparent;
   border-radius: 6px;
-  animation: card 0.45s calc(0.35s + var(--i) * 0.13s) both cubic-bezier(0.2, 1.4, 0.5, 1);
+  animation: card 0.5s calc(0.25s + var(--i) * 0.09s) both cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 #show .card svg {
   width: 15px;
@@ -86,7 +95,7 @@
 @keyframes card {
   from {
     opacity: 0;
-    transform: translateX(-70px) scale(0.3);
+    transform: translateX(-28px) scale(0.85);
   }
 }
 

@@ -1,5 +1,5 @@
 /** Draws the playing screen: picture, meter, goal, buttons and input. */
-import { byId, escapeHtml, wideScreen } from '../engine/dom';
+import { byId, calmMotion, escapeHtml, wideScreen } from '../engine/dom';
 import { game, log, state } from '../engine/state';
 import { meterLeft } from '../engine/print';
 import { fillEditor } from './input';
@@ -12,11 +12,40 @@ export function showScreen(name: 'hub' | 'home' | 'app' | 'quiz') {
 let lastPicture = '';
 export function drawScene() {
   const picture = game.scene();
-  // Only touch the page when something changed, so animations keep running.
-  if (picture !== lastPicture) byId('scene').innerHTML = lastPicture = picture;
+  // Only touch the page when something changed.
+  if (picture !== lastPicture) fadeTo((lastPicture = picture));
+  keepTime();
   const c = game.chapters[state.chapter];
   document.documentElement.className = (state.lit && c.lit) || c.look;
 }
+/** Puts the new picture under the old one, and lets the old one fade away. */
+function fadeTo(picture: string) {
+  const scene = byId('scene') as HTMLElement;
+  const old = [...scene.children];
+  const layer = document.createElement('div');
+  layer.innerHTML = picture;
+  scene.prepend(layer);
+  // The picture from before the last one may still be fading. Any older than that can go.
+  old.slice(2).forEach((each) => each.remove());
+  if (!old.length) return;
+  // Nothing to fade when the picture was not in sight, or for people who ask for less motion.
+  if (calmMotion.matches || !scene.offsetWidth) return old.forEach((each) => each.remove());
+  old[0].animate(
+    { opacity: [1, 0] },
+    { duration: 450, easing: 'ease-in-out', fill: 'forwards' },
+  ).onfinish = () => old[0].remove();
+}
+
+/**
+ * A new picture starts all its loops again from zero, and you would see them jump.
+ * Giving every loop the same start time keeps the old and the new picture in step.
+ */
+function keepTime() {
+  for (const loop of (byId('scene') as HTMLElement).getAnimations({ subtree: true }))
+    if (loop.effect?.getTiming().iterations === Infinity && loop.startTime !== 0)
+      loop.startTime = 0;
+}
+
 wideScreen.onchange = () => {
   if (!byId('app').hidden) drawScene();
 };

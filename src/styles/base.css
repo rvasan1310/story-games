@@ -1,3 +1,62 @@
+/* Telling the browser that these are colours lets it fade from one colour set to the next. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1f0a10;
+}
+@property --deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #32101a;
+}
+@property --mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5a1a26;
+}
+@property --lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a2373a;
+}
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff7a59;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffe9df;
+}
+@property --soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e0aba0;
+}
+html {
+  transition:
+    --bg 0.45s,
+    --deep 0.45s,
+    --mid 0.45s,
+    --lit 0.45s,
+    --glow 0.45s,
+    --ink 0.45s,
+    --soft 0.45s;
+}
+/* Every screen fades in. */
+#hub,
+#home,
+#app,
+#quiz {
+  animation: screen 0.3s ease-out;
+}
+@keyframes screen {
+  from {
+    opacity: 0;
+  }
+}
+
 * {
   box-sizing: border-box;
   min-width: 0;

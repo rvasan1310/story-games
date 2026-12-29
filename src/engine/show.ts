@@ -153,15 +153,29 @@ export function showCommand(shown: Shown) {
   if (!event) return;
   const drawing = drawings[event === 'read' ? 'cat' : drawingFor[event]](shown, data);
   if (!drawing) return;
+  leaving?.cancel();
   byId('show').innerHTML = `<p>${drawing[0]}</p>${drawing[1]}`;
   byId('show').hidden = false;
   walk();
 }
 
-export const hideCommand = () => {
-  byId('show').hidden = true;
-  byId('show').innerHTML = '';
-};
+/** The fade-out that is running now, if there is one. */
+let leaving: Animation | undefined;
+
+export function hideCommand() {
+  const panel = byId('show') as HTMLElement;
+  const clear = () => {
+    panel.hidden = true;
+    panel.innerHTML = '';
+  };
+  leaving?.cancel();
+  if (calmMotion.matches || !panel.offsetWidth) return clear();
+  leaving = panel.animate(
+    { opacity: [1, 0], transform: ['none', 'translateY(12px)'] },
+    { duration: 200, easing: 'ease-in' },
+  );
+  leaving.onfinish = clear;
+}
 
 /** Moves the dot on the map: from one room, up to the hallway, and into the next one. */
 function walk() {

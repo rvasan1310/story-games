@@ -43,6 +43,10 @@ header h1 {
   overflow: hidden;
   background: var(--deep);
 }
+#scene > div {
+  position: absolute;
+  inset: 0;
+}
 #scene svg {
   position: absolute;
   inset: 0;
@@ -63,7 +67,8 @@ header h1 {
 }
 @keyframes look {
   0%,
-  20% {
+  20%,
+  100% {
     transform: translate(-9px, 5px);
   }
   35%,
@@ -71,7 +76,7 @@ header h1 {
     transform: translate(8px, 7px);
   }
   75%,
-  100% {
+  88% {
     transform: translate(-2px, 9px);
   }
 }
@@ -411,10 +416,17 @@ input:focus-visible {
   animation: flake 9s linear infinite;
 }
 @keyframes flake {
+  /* It fades at both ends, so no flake appears or disappears in the middle of the sky. */
   from {
+    opacity: 0;
     transform: translate(40px, -480px);
   }
+  12%,
+  85% {
+    opacity: 1;
+  }
   to {
+    opacity: 0;
     transform: translate(-60px, 480px);
   }
 }
