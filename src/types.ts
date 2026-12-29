@@ -136,6 +136,8 @@ export interface Game {
   partOf?: string;
   /** Still being written: nothing links to it, but ?try=its-id opens it. */
   draft?: boolean;
+  /** Players can see it, but more chapters are coming. */
+  growing?: boolean;
   /** Which song to play, if it is not the one with the same id. */
   song?: string;
   pitch: string;

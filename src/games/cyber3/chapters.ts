@@ -4,7 +4,7 @@
  * Its five chapters follow the five areas of the Security+ exam (SY0-701):
  *   1. General security concepts   2. Threats and weak spots   3. Security architecture
  *   4. Security operations         5. Running a security program
- * Only the first one is written so far, so the game is still a `draft`. See index.ts.
+ * Only the first one is written so far, so the game is still `growing`. See index.ts.
  */
 import { changeMeter, say, speaker, tip } from '../../engine/print';
 import { file, folder } from '../../engine/shell';

@@ -163,7 +163,7 @@ export function finish(key: string) {
   panel.innerHTML = `
     <h2>${title}</h2><p>${summary}</p>
     ${won ? `<dl>${lessons}</dl><p class="real"><b>In real life:</b> ${why[game.id].chapters[n - 1]}</p><p>${game.realNote}</p>` : ''}
-    ${won ? `<p class="next">${next ? `<b>Next: ${next.name}.</b> ${next.line}` : game.draft ? 'The next chapter is still being written.' : 'That was the last chapter.'}</p>` : ''}
+    ${won ? `<p class="next">${next ? `<b>Next: ${next.name}.</b> ${next.line}` : game.draft || game.growing ? 'The next chapter is still being written.' : 'That was the last chapter.'}</p>` : ''}
     <div>
       ${won && next ? `<button class="big" data-a="next">Play chapter ${n + 1}</button>` : ''}
       <button ${won ? '' : 'class="big"'} data-a="again">${won ? c.redo || 'Change my last choice' : 'Try again from here'}</button>

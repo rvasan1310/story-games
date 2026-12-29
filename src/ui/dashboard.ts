@@ -12,7 +12,11 @@ import { focusInput, showAbout, showScreen } from './screen';
 
 const chaptersOf = (g: Game) => Object.keys(g.chapters).map(Number);
 
-const sequelOf = (id: string) => Object.values(games).find((g) => g.partOf === id && !g.draft);
+/** All parts of the same subject, in order: part 1, part 2 and so on. Drafts are left out. */
+function partsOf(g: Game): Game[] {
+  const first = g.partOf ? games[g.partOf] : g;
+  return [first, ...Object.values(games).filter((x) => x.partOf === first.id && !x.draft)];
+}
 
 /** Pictures that are out of sight stand still, to save battery. */
 let covers: IntersectionObserver | undefined;
@@ -36,9 +40,8 @@ export function showHub() {
       const saved = allSaves.games[g.id];
       const lit = (n: number) => !!saved.done[n]?.length;
       const finished = chaptersOf(g).filter(lit).length;
-      // Part 2 counts too, so that players see how much there is.
-      const sequel = sequelOf(g.id);
-      const parts = sequel ? [g, sequel] : [g];
+      // The other parts count too, so that players see how much there is.
+      const parts = partsOf(g);
       const saves = parts.map((part) => allSaves.games[part.id]);
       const all = parts.flatMap(chaptersOf).length;
       const done = parts.flatMap((part, i) =>
@@ -54,7 +57,7 @@ export function showHub() {
               : 'Start';
       return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
         <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', g.showMiddle ? 'xMidYMid' : 'xMidYMin')}</span>
-        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${sequel ? '2 parts, ' : ''}${all} chapters</span><span class="cta">${button}</span></span>
+        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${parts.length > 1 ? `${parts.length} parts, ` : ''}${all} chapters</span><span class="cta">${button}</span></span>
       </button>`;
     })
     .join('');
@@ -112,7 +115,7 @@ export function showDashboard() {
     .map(([number, label]) => `<span><b>${number}</b>${label}</span>`)
     .join('');
 
-  showOtherPart();
+  showOtherParts();
   showReviewCard();
   byId('list').innerHTML = chapters
     .map((n) => {
@@ -133,6 +136,8 @@ export function showDashboard() {
       </div><button data-c="${n}" ${open ? '' : 'disabled'}>${label}</button></div>`;
     })
     .join('');
+  if (game.growing)
+    byId('list').innerHTML += '<p class="coming">More chapters are being written right now.</p>';
 
   byId('sheet').innerHTML = Object.entries(game.glossary)
     .map(([name, meaning]) => {
@@ -156,20 +161,17 @@ function showExample(name: string) {
   return `<div>${top}<p>${escapeHtml(does)}</p><h4>When you'd use it</h4><p>${escapeHtml(when)}</p></div>`;
 }
 
-/** The link between part 1 and part 2. Nobody has to finish part 1 first. */
-function showOtherPart() {
-  const other = game.partOf ? games[game.partOf] : sequelOf(game.id);
-  byId('part').hidden = !other;
-  if (!other) return;
-  byId('pt').textContent = `Part ${game.partOf ? 1 : 2}: ${other.title}`;
-  byId('pp').textContent = game.partOf
-    ? 'New to this? Part 1 starts from the very beginning.'
-    : `${other.pitch} You can start here if you already know the basics.`;
-  byId('pgo').textContent = `Open part ${game.partOf ? 1 : 2}`;
-  byId('pgo').onclick = () => {
-    setGame(other);
-    showDashboard();
-  };
+/** Links to the other parts of the same subject. Nobody has to finish part 1 first. */
+function showOtherParts() {
+  byId('parts').innerHTML = partsOf(game)
+    .map((part, i) => {
+      if (part === game) return '';
+      const about = i
+        ? `${part.pitch} You can start here if you already know the basics.`
+        : 'New to this? Part 1 starts from the very beginning.';
+      return `<section class="band part"><div><h2>Part ${i + 1}: ${part.title}</h2><p>${about}</p></div><button class="big" data-part="${part.id}">Open part ${i + 1}</button></section>`;
+    })
+    .join('');
 }
 
 /** Connects the buttons once, when the page opens. */
@@ -178,6 +180,12 @@ export function setUpDashboard() {
     const card = (event.target as HTMLElement).closest<HTMLElement>('.game');
     if (!card) return;
     setGame(games[card.dataset.k!]);
+    showDashboard();
+  };
+  byId('parts').onclick = (event: Event) => {
+    const id = (event.target as HTMLElement).dataset.part;
+    if (!id) return;
+    setGame(games[id]);
     showDashboard();
   };
   byId('tohub').onclick = showHub;

@@ -1,6 +1,6 @@
 /* The Review and Part 2 boxes on the dashboard */
 #review,
-#part {
+.part {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -9,15 +9,15 @@
   background: var(--deep);
 }
 #review h2,
-#part h2 {
+.part h2 {
   margin-bottom: 6px;
 }
 #review p,
-#part p {
+.part p {
   margin: 0;
   max-width: 62ch;
 }
-#part {
+.part {
   background: var(--mid);
 }
 #rgo:disabled {

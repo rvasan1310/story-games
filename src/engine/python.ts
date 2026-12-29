@@ -6,7 +6,7 @@
  *   2. parse() turns tokens into a tree:    call(print, ["hi"])
  *   3. run()   walks the tree and does it.
  *
- * It covers variables, if, loops, lists, dictionaries, functions and f-strings.
+ * It covers variables, if, loops, lists, dictionaries, functions, f-strings and classes.
  * tests/python.test.ts checks it against answers from real Python.
  */
 
@@ -57,6 +57,42 @@ class Bi {
     this.f = f;
   }
 }
+/** A class: its name, the class it is based on, and everything that was written inside it. */
+class Cls {
+  constructor(
+    public n: string,
+    public base: Cls | null,
+    public m: Map<string, any>,
+  ) {}
+  /** Looks for a name here, then in the class that this one is based on, and so on. */
+  find(name: string): any {
+    return this.m.has(name) ? this.m.get(name) : this.base?.find(name);
+  }
+  is(other: Cls): boolean {
+    return this === other || !!this.base?.is(other);
+  }
+}
+/** An object: which class it was made from, and its own values. */
+class Obj {
+  a = new Map<string, any>();
+  id = ++objects;
+  constructor(public c: Cls) {}
+}
+/** A method that already knows which object it belongs to: moss.report */
+class Bound {
+  constructor(
+    public f: Fn,
+    public self: any,
+  ) {}
+}
+/** super(): the same object, but it starts looking one class higher. */
+class Super {
+  constructor(
+    public c: Cls | null,
+    public self: Obj,
+  ) {}
+}
+let objects = 0;
 const KW = new Set(
   'and or not in is if elif else for while def return break continue pass True False None import from lambda class try except with global del'.split(
     ' ',
@@ -420,14 +456,14 @@ const parse = (src) => {
       err('SyntaxError', 'this little Python has no modules to import', l);
     else if (
       pk().k === 'kw' &&
-      ['class', 'try', 'with', 'lambda', 'global', 'del', 'except'].includes(pk().v)
+      ['try', 'with', 'lambda', 'global', 'del', 'except'].includes(pk().v)
     )
       err('SyntaxError', `'${pk().v}' is real Python, but this story does not use it`, l);
     else {
       const e = tl();
       if (is('=')) {
         i++;
-        if (!['n', 'idx', 'tup'].includes(e.t))
+        if (!['n', 'idx', 'tup', 'attr'].includes(e.t))
           err(
             'SyntaxError',
             e.t === 'c'
@@ -499,6 +535,17 @@ const parse = (src) => {
       want(')');
       return { t: 'def', l, n, p, b: block('function definition', l) };
     }
+    if (eat('class')) {
+      if (pk().k !== 'id') bad();
+      const n = T[i++].v;
+      let base = null;
+      if (eat('(') && !eat(')')) {
+        base = expr();
+        if (is(',')) bad('in this story, a class can only be based on one other class');
+        want(')');
+      }
+      return { t: 'class', l, n, base, b: block('class definition', l) };
+    }
     return simple();
   };
   const P = [];
@@ -529,7 +576,31 @@ const ty = (x) =>
                     ? 'range'
                     : x instanceof Bi
                       ? 'builtin_function_or_method'
-                      : 'function';
+                      : x instanceof Obj
+                        ? x.c.n
+                        : x instanceof Cls || x.cls
+                          ? 'type'
+                          : x instanceof Bound
+                            ? 'method'
+                            : x instanceof Super
+                              ? 'super'
+                              : 'function';
+/** Calls one of the special methods, like __str__, if the class has it. */
+const special = (x: any, name: string, ...g: any[]) => {
+  const f = x instanceof Obj ? x.c.find(name) : undefined;
+  return f instanceof Fn ? { v: call(f, [x, ...g]) } : null;
+};
+const text = (x: Obj, ...names: string[]): string => {
+  for (const name of names) {
+    const r = special(x, name);
+    if (r)
+      return typeof r.v === 'string'
+        ? r.v
+        : err('TypeError', `${name} returned non-string (type ${ty(r.v)})`);
+  }
+  // Real Python shows where the object is in memory. This looks the same, but never changes.
+  return `<__main__.${x.c.n} object at 0x7f3a1c2e${(0x4000 + x.id * 0x90).toString(16)}>`;
+};
 const fl = (n) => (Number.isInteger(n) && Math.abs(n) < 1e16 ? n + '.0' : String(n));
 const repr = (x) =>
   typeof x === 'string'
@@ -537,7 +608,9 @@ const repr = (x) =>
         ? `"${x}"`
         : "'" + x.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
       ).replace(/\n/g, '\\n')
-    : str(x);
+    : x instanceof Obj
+      ? text(x, '__repr__')
+      : str(x);
 const str = (x) =>
   x === null
     ? 'None'
@@ -561,23 +634,31 @@ const str = (x) =>
                       ? `range(${x.p[0]}, ${x.p[1]}${x.p[2] !== 1 ? ', ' + x.p[2] : ''})`
                       : x.cls
                         ? `<class '${x.cls}'>`
-                        : x instanceof Bi
-                          ? `<built-in function ${x.n}>`
-                          : `<function ${x.n}>`;
+                        : x instanceof Obj
+                          ? text(x, '__str__', '__repr__')
+                          : x instanceof Cls
+                            ? `<class '__main__.${x.n}'>`
+                            : x instanceof Bound
+                              ? `<bound method ${x.f.n} of ${repr(x.self)}>`
+                              : x instanceof Bi
+                                ? `<built-in function ${x.n}>`
+                                : `<function ${x.n}>`;
 const truth = (x) =>
   x === null
     ? false
-    : num(x)
-      ? val(x) !== 0
-      : typeof x === 'string' || Array.isArray(x)
-        ? x.length > 0
-        : x instanceof Tup
-          ? x.a.length > 0
-          : x instanceof Dict
-            ? x.m.size > 0
-            : x instanceof Rng
-              ? iter(x).length > 0
-              : true;
+    : x instanceof Obj
+      ? truth((special(x, '__bool__') || special(x, '__len__') || { v: true }).v)
+      : num(x)
+        ? val(x) !== 0
+        : typeof x === 'string' || Array.isArray(x)
+          ? x.length > 0
+          : x instanceof Tup
+            ? x.a.length > 0
+            : x instanceof Dict
+              ? x.m.size > 0
+              : x instanceof Rng
+                ? iter(x).length > 0
+                : true;
 const key = (x) =>
   num(x)
     ? 'n' + val(x)
@@ -587,19 +668,25 @@ const key = (x) =>
         ? '0'
         : x instanceof Tup
           ? 't' + x.a.map(key).join('|')
-          : err('TypeError', `unhashable type: '${ty(x)}'`);
+          : x instanceof Obj && !x.c.find('__eq__')
+            ? 'o' + x.id
+            : err('TypeError', `unhashable type: '${ty(x)}'`);
 const eq = (a, b) =>
-  num(a) && num(b)
-    ? val(a) === val(b)
-    : Array.isArray(a) && Array.isArray(b)
-      ? a.length === b.length && a.every((x, i) => eq(x, b[i]))
-      : a instanceof Tup && b instanceof Tup
-        ? eq(a.a, b.a)
-        : a instanceof Dict && b instanceof Dict
-          ? a.m.size === b.m.size &&
-            [...a.m].every(([k, [, v]]) => b.m.has(k) && eq(v, b.m.get(k)[1]))
-          : a === b;
+  a instanceof Obj || b instanceof Obj
+    ? truth((special(a, '__eq__', b) || special(b, '__eq__', a) || { v: a === b }).v)
+    : num(a) && num(b)
+      ? val(a) === val(b)
+      : Array.isArray(a) && Array.isArray(b)
+        ? a.length === b.length && a.every((x, i) => eq(x, b[i]))
+        : a instanceof Tup && b instanceof Tup
+          ? eq(a.a, b.a)
+          : a instanceof Dict && b instanceof Dict
+            ? a.m.size === b.m.size &&
+              [...a.m].every(([k, [, v]]) => b.m.has(k) && eq(v, b.m.get(k)[1]))
+            : a === b;
 const lt = (a: any, b: any, o = '<') => {
+  const own = special(a, '__lt__', b);
+  if (own) return truth(own.v);
   if (num(a) && num(b)) return val(a) < val(b);
   if (typeof a === 'string' && typeof b === 'string') return a < b;
   if ((Array.isArray(a) && Array.isArray(b)) || (a instanceof Tup && b instanceof Tup)) {
@@ -627,7 +714,10 @@ const iter = (x) => {
   }
   err('TypeError', `'${ty(x)}' object is not iterable`);
 };
+const OWN_MATH = { '+': '__add__', '-': '__sub__', '*': '__mul__', '/': '__truediv__' };
 const math = (o, a, b, q = o) => {
+  const own = OWN_MATH[o] && special(a, OWN_MATH[o], b);
+  if (own) return own.v;
   if (o === '+') {
     if (typeof a === 'string') {
       if (typeof b !== 'string')
@@ -711,6 +801,8 @@ const B = {
   len: (g) => {
     need('len', g, 1);
     const x = g[0];
+    const own = special(x, '__len__');
+    if (own) return own.v;
     return typeof x === 'string' || Array.isArray(x)
       ? x.length
       : x instanceof Tup
@@ -763,7 +855,31 @@ const B = {
     return g.length > 1 && g[0] instanceof Flt ? new Flt(h / k) : h;
   },
   enumerate: (g) => iter(g[0]).map((x, i) => new Tup([i + (g[1] || 0), x])),
-  type: (g) => ({ cls: ty(g[0]) }),
+  type: (g) => (g[0] instanceof Obj ? g[0].c : { cls: ty(g[0]) }),
+  isinstance: (g) => {
+    need('isinstance', g, 2);
+    const [x, wanted] = g;
+    const one = (c: any): boolean =>
+      c instanceof Cls
+        ? x instanceof Obj && x.c.is(c)
+        : c instanceof Tup
+          ? c.a.some(one)
+          : c instanceof Bi && ['str', 'int', 'float', 'bool', 'list'].includes(c.n)
+            ? ty(x) === c.n || (c.n === 'int' && typeof x === 'boolean')
+            : err('TypeError', 'isinstance() arg 2 must be a type, a tuple of types, or a union');
+    return one(wanted);
+  },
+  issubclass: (g) => {
+    need('issubclass', g, 2);
+    if (!(g[0] instanceof Cls)) err('TypeError', 'issubclass() arg 1 must be a class');
+    if (!(g[1] instanceof Cls))
+      err('TypeError', 'issubclass() arg 2 must be a class, a tuple of classes, or a union');
+    return g[0].is(g[1]);
+  },
+  hasattr: (g) => {
+    need('hasattr', g, 2);
+    return look(g[0], g[1]) !== undefined;
+  },
   input: () =>
     err('RuntimeError', 'Pip cannot wait for typing. The values you need are already set for you'),
 };
@@ -871,20 +987,55 @@ const at = (a, b) => {
     ? err('IndexError', `${typeof s === 'string' ? 'string' : ty(a)} index out of range`)
     : s[i];
 };
-const call = (f, g, kw = {}) => {
+/** Finds what comes after a dot: moss.name. Gives back undefined if there is no such thing. */
+const look = (a: any, n: string): any => {
+  if (a instanceof Obj || a instanceof Super) {
+    if (a instanceof Obj && a.a.has(n)) return a.a.get(n);
+    const found = a.c?.find(n);
+    if (found instanceof Fn) return new Bound(found, a instanceof Super ? a.self : a);
+    // Every class can be started with super().__init__(), even if there is nothing above it.
+    if (found === undefined && a instanceof Super && n === '__init__')
+      return new Bi('__init__', () => null);
+    return found === undefined && a instanceof Obj && n === '__class__' ? a.c : found;
+  }
+  if (a instanceof Cls) return n === '__name__' ? a.n : a.find(n);
+  if (a?.cls && n === '__name__') return a.cls;
+  const m = M[ty(a)];
+  return m && Object.hasOwn(m, n) ? new Bi(n, (g) => m[n](a, ...g)) : undefined;
+};
+/** Makes a new object from a class, and hands it to __init__. */
+const build = (c: Cls, g: any[], kw: any) => {
+  const made = new Obj(c);
+  const init = c.find('__init__');
+  if (init instanceof Fn) {
+    const r = call(init, [made, ...g], kw);
+    if (r !== null) err('TypeError', `__init__() should return None, not '${ty(r)}'`);
+  } else if (g.length || Object.keys(kw).length) err('TypeError', `${c.n}() takes no arguments`);
+  return made;
+};
+const call = (f, g, kw: any = {}) => {
   if (f instanceof Bi) return f.f(g, kw);
+  if (f instanceof Cls) return build(f, g, kw);
+  if (f instanceof Bound) return call(f.f, [f.self, ...g], kw);
+  if (f instanceof Obj && f.c.find('__call__')) return call(f.c.find('__call__'), [f, ...g], kw);
   if (!(f instanceof Fn)) err('TypeError', `'${ty(f)}' object is not callable`);
   const L = new Map(),
     miss = [];
+  const least = f.p.filter(([, d]) => !d).length;
   if (g.length > f.p.length)
     err(
       'TypeError',
-      `${f.n}() takes ${f.p.length} positional argument${f.p.length === 1 ? '' : 's'} but ${g.length} ${g.length === 1 ? 'was' : 'were'} given`,
+      `${f.n}() takes ${least < f.p.length ? `from ${least} to ` : ''}${f.p.length} positional argument${f.p.length === 1 ? '' : 's'} but ${g.length} ${g.length === 1 ? 'was' : 'were'} given`,
     );
+  for (const n of Object.keys(kw)) {
+    const at = f.p.findIndex(([name]) => name === n);
+    if (at < 0) err('TypeError', `${f.n}() got an unexpected keyword argument '${n}'`);
+    if (at < g.length) err('TypeError', `${f.n}() got multiple values for argument '${n}'`);
+  }
   f.p.forEach(([n, d], i) => {
     if (i < g.length) L.set(n, g[i]);
     else if (Object.hasOwn(kw, n)) L.set(n, kw[n]);
-    else if (d) L.set(n, ev(d, { L: null, G: f.G }));
+    else if (d) L.set(n, d.v);
     else miss.push(`'${n}'`);
   });
   if (miss.length)
@@ -896,7 +1047,7 @@ const call = (f, g, kw = {}) => {
     depth = 0;
     err('RecursionError', 'maximum recursion depth exceeded');
   }
-  const r = run(f.b, { L, G: f.G, W: f.W });
+  const r = run(f.b, { L, G: f.G, W: f.W, C: f.C, S: g[0] });
   depth--;
   return r instanceof Ret ? r.v : null;
 };
@@ -1032,7 +1183,7 @@ const ev = (e, E) => {
     case 'comp': {
       const r = [],
         L = new Map(E.L || []),
-        E2 = { L, G: E.G };
+        E2 = { L, G: E.G, C: E.C, S: E.S };
       for (const x of iter(ev(e.it, E))) {
         put(e.v, x, E2);
         if (!e.c || truth(ev(e.c, E2))) r.push(ev(e.e, E2));
@@ -1041,12 +1192,21 @@ const ev = (e, E) => {
     }
     case 'attr': {
       const a = ev(e.a, E),
-        t = ty(a),
-        m = M[t] && Object.hasOwn(M[t], e.n) ? M[t][e.n] : null;
-      if (!m) err('AttributeError', `'${t}' object has no attribute '${e.n}'`);
-      return new Bi(e.n, (g) => m(a, ...g));
+        found = look(a, e.n);
+      if (found === undefined)
+        err(
+          'AttributeError',
+          a instanceof Cls
+            ? `type object '${a.n}' has no attribute '${e.n}'`
+            : `'${ty(a)}' object has no attribute '${e.n}'`,
+        );
+      return found;
     }
     case 'call': {
+      if (e.f.t === 'n' && e.f.n === 'super' && !e.g.length) {
+        if (!(E.S instanceof Obj) || !E.C) err('RuntimeError', 'super(): no arguments');
+        return new Super(E.C.base, E.S);
+      }
       const f = ev(e.f, E),
         g = e.g.map((x) => ev(x, E)),
         kw = {};
@@ -1077,6 +1237,17 @@ const put = (t, v, E) => {
       if (k < 0 || k >= a.length) err('IndexError', 'list assignment index out of range');
       a[k] = v;
     } else err('TypeError', `'${ty(a)}' object does not support item assignment`);
+  } else if (t.t === 'attr') {
+    const a = ev(t.a, E);
+    if (a instanceof Obj) a.a.set(t.n, v);
+    else if (a instanceof Cls) a.m.set(t.n, v);
+    else
+      err(
+        'AttributeError',
+        look(a, t.n) === undefined
+          ? `'${ty(a)}' object has no attribute '${t.n}' and no __dict__ for setting new attributes`
+          : `'${ty(a)}' object attribute '${t.n}' is read-only`,
+      );
   } else err('SyntaxError', 'cannot assign to that');
 };
 const wr = (b) => {
@@ -1089,8 +1260,9 @@ const wr = (b) => {
     q.forEach((x) => {
       if (x.t === 'set' || x.t === 'aug') w(x.a);
       if (x.t === 'for') w(x.v);
-      if (x.t === 'def') s.add(x.n);
-      if (x.b && x.t !== 'def') go(x.b);
+      const own = x.t === 'def' || x.t === 'class';
+      if (own) s.add(x.n);
+      if (x.b && !own) go(x.b);
       if (x.t === 'if') {
         x.c.forEach((c) => go(c[1]));
         if (x.e) go(x.e);
@@ -1128,10 +1300,28 @@ const run = (b, E) => {
       case 'ret':
         return new Ret(s.e ? ev(s.e, E) : null);
       case 'def': {
-        const f = new Fn(s.n, s.p, s.b);
+        // A default value is worked out once, when Python reads the def.
+        const p = s.p.map(([n, d]) => [n, d ? { v: ev(d, E) } : null]);
+        const f = new Fn(s.n, p, s.b);
         f.G = E.G;
         f.W = wr(s.b);
         (E.L || E.G).set(s.n, f);
+        break;
+      }
+      case 'class': {
+        const isObject = s.base?.t === 'n' && s.base.n === 'object';
+        const base = s.base && !isObject ? ev(s.base, E) : null;
+        if (base && !(base instanceof Cls))
+          err('TypeError', 'in this story, a class can only be based on a class that you wrote');
+        const inside = new Map();
+        run(s.b, { L: inside, G: E.G });
+        const made = new Cls(s.n, base, inside);
+        for (const f of inside.values())
+          if (f instanceof Fn && !f.C) {
+            f.C = made;
+            f.n = `${s.n}.${f.n}`;
+          }
+        (E.L || E.G).set(s.n, made);
         break;
       }
       case 'if': {
@@ -1176,12 +1366,20 @@ const to = (x) =>
           ? Object.fromEntries([...x.m.values()].map(([k, v]) => [str(k), to(v)]))
           : x instanceof Fn
             ? 'function'
-            : x;
+            : x instanceof Obj
+              ? { is: x.c.n, ...Object.fromEntries([...x.a].map(([k, v]) => [k, inner(v)])) }
+              : x instanceof Cls
+                ? `class ${x.n}`
+                : x;
+/** Objects can point at each other in a circle, so an object inside an object is only named. */
+const inner = (x: any): any =>
+  x instanceof Obj ? { is: x.c.n } : Array.isArray(x) ? x.map(inner) : to(x);
 /** Runs a program. `vars` are variables that already exist when it starts. */
 export const runPython = (src, vars = {}) => {
   out = '';
   steps = 0;
   depth = 0;
+  objects = 0;
   line = 1;
   const G = new Map(Object.entries(vars).map(([k, v]) => [k, from(v)])),
     R: any = { out: '', src, err: null };
@@ -1201,6 +1399,33 @@ export const runPython = (src, vars = {}) => {
   R.out = out;
   R.v = (n) => (G.has(n) ? to(G.get(n)) : undefined);
   R.t = (n) => (G.has(n) ? ty(G.get(n)) : undefined);
+  /** Runs a little more code after the program, and gives back the value of `answer`. */
+  R.ask = (code: string) => {
+    out = '';
+    steps = 0;
+    depth = 0;
+    try {
+      const extra = new Map(G);
+      run(parse(`answer = ${code}`), { L: null, G: extra });
+      return { v: to(extra.get('answer')), out };
+    } catch (x) {
+      return { err: x.message, out };
+    }
+  };
+  /** Every class in the program with its methods, and every object that has a name or is in a list. */
+  R.classes = () =>
+    [...G.values()]
+      .filter((x) => x instanceof Cls)
+      .map((c) => ({
+        name: c.n,
+        methods: [...c.m].filter(([, f]) => f instanceof Fn).map(([n]) => n),
+      }));
+  R.objects = () => {
+    const found = new Set<Obj>();
+    for (const x of G.values())
+      for (const y of Array.isArray(x) ? x : [x]) if (y instanceof Obj) found.add(y);
+    return [...found].map(to);
+  };
   R.call = (n, ...a) => {
     out = '';
     steps = 0;

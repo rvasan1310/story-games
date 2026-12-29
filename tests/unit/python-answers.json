@@ -258,5 +258,250 @@
     "code": "t=\"x\"\nt*=3\nprint(t, t[1:], \"%\", not True or True)",
     "out": "xxx xx % True\n",
     "error": ""
+  },
+  {
+    "code": "class Robot:\n    pass\n\nmoss = Robot()\nmoss.name = \"Moss\"\nmoss.battery = 80\nprint(moss.name, moss.battery, type(moss), Robot, type(moss) == Robot, type(moss).__name__)",
+    "out": "Moss 80 <class '__main__.Robot'> <class '__main__.Robot'> True Robot\n",
+    "error": ""
+  },
+  {
+    "code": "class Robot:\n    def __init__(self, name, battery):\n        self.name = name\n        self.battery = battery\n\na = Robot(\"Moss\", 80)\nb = Robot(\"Fern\", 35)\na.battery = a.battery - 10\nb.battery += 5\nprint(a.battery, b.battery, a == b, a is a, a != b)",
+    "out": "70 40 False True True\n",
+    "error": ""
+  },
+  {
+    "code": "class R:\n    def __init__(self, name):\n        self.name = name\nmoss = R(\"Moss\")\nprint(moss.battery)",
+    "out": "",
+    "error": "AttributeError: 'R' object has no attribute 'battery'"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name):\n        self.name = name\nR()",
+    "out": "",
+    "error": "TypeError: R.__init__() missing 1 required positional argument: 'name'"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name, battery):\n        self.name = name\nR()",
+    "out": "",
+    "error": "TypeError: R.__init__() missing 2 required positional arguments: 'name' and 'battery'"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name):\n        self.name = name\nR(\"a\", \"b\")",
+    "out": "",
+    "error": "TypeError: R.__init__() takes 2 positional arguments but 3 were given"
+  },
+  {
+    "code": "class R:\n    pass\nR(3)",
+    "out": "",
+    "error": "TypeError: R() takes no arguments"
+  },
+  {
+    "code": "class R:\n    def hi():\n        print(\"hi\")\nR().hi()",
+    "out": "",
+    "error": "TypeError: R.hi() takes 0 positional arguments but 1 was given"
+  },
+  {
+    "code": "class R:\n    def hi(self):\n        print(\"hi\")\nr = R()\nr.hi()\nR.hi(r)\nr.hi(3)",
+    "out": "hi\nhi\n",
+    "error": "TypeError: R.hi() takes 1 positional argument but 2 were given"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name, battery=100):\n        self.name = name\n        self.battery = battery\nr = R(\"a\", battery=3)\nprint(r.battery, R(\"b\").battery, R(battery=1, name=\"z\").name)\nR(\"a\", 1, 2)",
+    "out": "3 100 z\n",
+    "error": "TypeError: R.__init__() takes from 2 to 3 positional arguments but 4 were given"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name):\n        self.name = name\nR(\"a\", colour=\"red\")",
+    "out": "",
+    "error": "TypeError: R.__init__() got an unexpected keyword argument 'colour'"
+  },
+  {
+    "code": "class R:\n    def __init__(self, name):\n        self.name = name\nR(\"a\", name=\"b\")",
+    "out": "",
+    "error": "TypeError: R.__init__() got multiple values for argument 'name'"
+  },
+  {
+    "code": "class R:\n    def __init__(self, n):\n        self.n = n\n    def use(self, k):\n        self.n -= k\n        if self.n < 0:\n            self.n = 0\n        return self.n\n    def twice(self):\n        self.use(1)\n        return self.use(1)\nr = R(5)\nprint(r.use(2), r.twice(), r.use(9))",
+    "out": "3 1 0\n",
+    "error": ""
+  },
+  {
+    "code": "class R:\n    def __str__(self):\n        return \"I am R\"\nprint(R(), f\"{R()}!\", [1], str(R()))",
+    "out": "I am R I am R! [1] I am R\n",
+    "error": ""
+  },
+  {
+    "code": "class R:\n    def __repr__(self):\n        return \"R()\"\nprint(R(), [R(), R()], {\"a\": R()})",
+    "out": "R() [R(), R()] {'a': R()}\n",
+    "error": ""
+  },
+  {
+    "code": "class R:\n    def __str__(self):\n        return 5\nprint(R())",
+    "out": "",
+    "error": "TypeError: __str__ returned non-string (type int)"
+  },
+  {
+    "code": "class A:\n    kind = \"robot\"\n    def __init__(self, name):\n        self.name = name\n    def hi(self):\n        return f\"I am {self.name}\"\n    def who(self):\n        return self.hi() + \".\"\nclass B(A):\n    def __init__(self, name, arm):\n        super().__init__(name)\n        self.arm = arm\n    def hi(self):\n        return super().hi() + f\" with {self.arm}\"\nb = B(\"Fern\", \"a hook\")\nprint(b.who(), b.kind, B.kind, isinstance(b, A), isinstance(b, B), isinstance(A(\"x\"), B), issubclass(B, A))\nb.kind = \"x\"\nprint(b.kind, A.kind)\nA.kind = \"y\"\nprint(B.kind, b.kind)",
+    "out": "I am Fern with a hook. robot robot True True False True\nx robot\ny x\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    pass\nprint(A.name)",
+    "out": "",
+    "error": "AttributeError: type object 'A' has no attribute 'name'"
+  },
+  {
+    "code": "class A:\n    def f(self):\n        return self.g()\nA().f()",
+    "out": "",
+    "error": "AttributeError: 'A' object has no attribute 'g'"
+  },
+  {
+    "code": "class A:\n    def f(self):\n        return name\nA().f()",
+    "out": "",
+    "error": "NameError: name 'name' is not defined"
+  },
+  {
+    "code": "x = 5\nx.name = \"a\"",
+    "out": "",
+    "error": "AttributeError: 'int' object has no attribute 'name' and no __dict__ for setting new attributes"
+  },
+  {
+    "code": "x = \"abc\"\nx.upper = 3",
+    "out": "",
+    "error": "AttributeError: 'str' object attribute 'upper' is read-only"
+  },
+  {
+    "code": "class A\n    pass",
+    "out": "",
+    "error": "SyntaxError: expected ':'"
+  },
+  {
+    "code": "class A:\nx = 1",
+    "out": "",
+    "error": "IndentationError: expected an indented block after class definition on line 1"
+  },
+  {
+    "code": "class A:\n    def __init__(self):\n        return 5\nA()",
+    "out": "",
+    "error": "TypeError: __init__() should return None, not 'int'"
+  },
+  {
+    "code": "class P:\n    def __init__(self, x):\n        self.x = x\n    def __eq__(self, o):\n        return self.x == o.x\n    def __add__(self, o):\n        return P(self.x + o.x)\n    def __lt__(self, o):\n        return self.x < o.x\n    def __len__(self):\n        return self.x\nprint(P(1) == P(1), P(1) != P(2), (P(1) + P(2)).x, P(1) < P(2), P(2) > P(1), len(P(4)), bool(P(0)), P(3) in [P(3)])\nprint([p.x for p in sorted([P(3), P(1), P(2)])], max(P(1), P(5)).x)",
+    "out": "True True 3 True True 4 False True\n[1, 2, 3] 5\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    pass\nprint(A() + 1)",
+    "out": "",
+    "error": "TypeError: unsupported operand type(s) for +: 'A' and 'int'"
+  },
+  {
+    "code": "class A:\n    pass\nprint(A() < A())",
+    "out": "",
+    "error": "TypeError: '<' not supported between instances of 'A' and 'A'"
+  },
+  {
+    "code": "class A:\n    pass\nprint(len(A()))",
+    "out": "",
+    "error": "TypeError: object of type 'A' has no len()"
+  },
+  {
+    "code": "class A:\n    pass\nfor x in A():\n    pass",
+    "out": "",
+    "error": "TypeError: 'A' object is not iterable"
+  },
+  {
+    "code": "class A:\n    pass\nA()()",
+    "out": "",
+    "error": "TypeError: 'A' object is not callable"
+  },
+  {
+    "code": "class A:\n    pass\nA()[0]",
+    "out": "",
+    "error": "TypeError: 'A' object is not subscriptable"
+  },
+  {
+    "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\ncrew = []\nfor name in [\"Ash\", \"Bay\"]:\n    crew.append(Robot(name))\nfor robot in crew:\n    print(robot.name)\nprint(len(crew), crew[1].name, [r.name for r in crew])\ncrew[0].name = \"Oak\"\nprint(crew[0].name)",
+    "out": "Ash\nBay\n2 Bay ['Ash', 'Bay']\nOak\n",
+    "error": ""
+  },
+  {
+    "code": "def f(x, seen=[]):\n    seen.append(x)\n    return seen\nf(1)\nprint(f(2))",
+    "out": "[1, 2]\n",
+    "error": ""
+  },
+  {
+    "code": "def f(a):\n    return a\nf(b=3)",
+    "out": "",
+    "error": "TypeError: f() got an unexpected keyword argument 'b'"
+  },
+  {
+    "code": "def f(a, b=2):\n    return a + b\nprint(f(1), f(1, b=5))\nf(1, 2, 3)",
+    "out": "3 6\n",
+    "error": "TypeError: f() takes from 1 to 2 positional arguments but 3 were given"
+  },
+  {
+    "code": "class A:\n    def __init__(self):\n        self.tags = []\na = A()\nb = A()\na.tags.append(\"x\")\nprint(a.tags, b.tags)\nprint(isinstance(3, int), isinstance(\"a\", str), isinstance(True, int), isinstance(3, str), hasattr(a, \"tags\"), hasattr(a, \"no\"))",
+    "out": "['x'] []\nTrue True True False True False\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    tags = []\na = A()\nb = A()\na.tags.append(\"x\")\nprint(b.tags)",
+    "out": "['x']\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    def hi(self):\n        print(\"hi\")\na = A()\na.hi\nb = a.hi\nb()\nprint(a.hi())",
+    "out": "hi\nhi\nNone\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    def f(self):\n        super().__init__()\n        return super().nope()\nA().f()",
+    "out": "",
+    "error": "AttributeError: 'super' object has no attribute 'nope'"
+  },
+  {
+    "code": "class A:\n    total = 0\n    def add(self):\n        A.total += 1\nA().add()\nA().add()\nprint(A.total)",
+    "out": "2\n",
+    "error": ""
+  },
+  {
+    "code": "class A(object):\n    \"\"\"A robot.\"\"\"\n    x = 1\n    y = x + 1\nprint(A.y)",
+    "out": "2\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    def __init__(self, other):\n        self.other = other\na = A(None)\nb = A(a)\na.other = b\nprint(a.other.other is a, a.other.other.other is b)",
+    "out": "True True\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    def __call__(self, x):\n        return x * 2\nprint(A()(4))",
+    "out": "8\n",
+    "error": ""
+  },
+  {
+    "code": "class A:\n    pass\nprint({A: 1} if False else type(3), type(\"a\"))",
+    "out": "<class 'int'> <class 'str'>\n",
+    "error": ""
+  },
+  {
+    "code": "def make():\n    class A:\n        x = 3\n    return A()\nprint(make().x)",
+    "out": "3\n",
+    "error": ""
+  },
+  {
+    "code": "print = 3\nclass A:\n    pass\nA.print = 4",
+    "out": "",
+    "error": ""
+  },
+  {
+    "code": "class A(B):\n    pass",
+    "out": "",
+    "error": "NameError: name 'B' is not defined"
+  },
+  {
+    "code": "class a:\n    def __bool__(self):\n        return False\nprint(1 if a() else 2)",
+    "out": "2\n",
+    "error": ""
   }
 ]

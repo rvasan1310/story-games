@@ -71,6 +71,9 @@ song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
 If it is not finished yet, add `draft: true`. Then nothing links to it, but you can open it by adding `?try=` and its id to
 the address: `typethestory.com/?try=cyber3`.
 
+Once the first chapter is good enough for players, change that to `growing: true`. Now the site links to it, and says that more
+chapters are coming. Take the line out when the last chapter is done.
+
 ## A whole new game
 
 1. Copy a folder in `src/games/` that works like yours: `git` for a terminal, `sql` for a code editor.

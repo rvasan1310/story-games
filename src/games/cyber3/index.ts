@@ -12,8 +12,7 @@ import { review } from './review';
 const game: Game = {
   id: 'cyber3',
   partOf: 'cyber',
-  // Not finished: nothing links to it. Open it with ?try=cyber3 at the end of the address.
-  draft: true,
+  growing: true,
   song: 'cyber',
   mode: 'line',
   title: 'The Inspector',
