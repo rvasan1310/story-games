@@ -6,6 +6,8 @@ import { review as docker } from '../../src/games/docker/review';
 import { review as git } from '../../src/games/git/review';
 import { review as linux2 } from '../../src/games/linux2/review';
 import { review as linux } from '../../src/games/linux/review';
+import { review as python2 } from '../../src/games/python2/review';
+import { review as python3 } from '../../src/games/python3/review';
 import { review as net2 } from '../../src/games/net2/review';
 import { review as net } from '../../src/games/networking/review';
 import { review as python } from '../../src/games/python/review';
@@ -13,7 +15,22 @@ import { review as regex } from '../../src/games/regex/review';
 import { review as sql } from '../../src/games/sql/review';
 import { openGame } from './helpers';
 
-const reviews = { linux, python, net, git, sql, cyber, cyber2, net2, linux2, cloud, docker, regex };
+const reviews = {
+  linux,
+  python,
+  net,
+  git,
+  sql,
+  cyber,
+  cyber2,
+  net2,
+  linux2,
+  cloud,
+  docker,
+  regex,
+  python2,
+  python3,
+};
 
 /** Answers the question on the screen, rightly or wrongly. */
 async function reply(page: Page, right = true, review = sql) {
