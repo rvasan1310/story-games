@@ -171,7 +171,7 @@ export const programs: Words = {
   'nested data': [
     'A list inside a dictionary, or dictionaries inside a list. You open them one step at a time, from the outside in.',
     'Everything that a website sends to an app looks like this.',
-    'users = [{"name": "Ada", "pets": ["cat"]}]\nprint(users[0]["pets"][0])',
+    'users = [{"id": 1, "pets": ["cat"]}]\nprint(users[0]["pets"][0])',
     'cat',
   ],
   'syntax error': [
