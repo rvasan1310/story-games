@@ -8,7 +8,9 @@ import { game, state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, errorTips, glossary } from './chapters';
 import { review } from './review';
+import { showMemory } from './memory';
 import { showValue } from './values';
+import { basics } from './words';
 
 const MAX_LINES = 14;
 const python: Game = {
@@ -29,6 +31,8 @@ const python: Game = {
   ],
   shareQuestion: 'Which two would you save: the light, the horn or the robot?',
   glossary,
+  words: basics,
+  onRun: (result) => showMemory(result),
   review,
   chapters,
   poster,
@@ -41,6 +45,10 @@ const python: Game = {
   currentGoal: () => [state.task?.goal || '', ''],
   /** Python tasks start with some variables already made. Tell the player which ones. */
   onTask(task: Task) {
+    if (task.input)
+      tip(
+        `When your code asks with <code>input()</code>, the answer will be: ${task.input.map((x) => `<code>${escapeHtml(x)}</code>`).join(', then ')}`,
+      );
     if (!task.set) return;
     const list = Object.entries(task.set).map(
       ([name, value]) => `<code>${name} = ${escapeHtml(showValue(value))}</code>`,
@@ -62,11 +70,12 @@ const python: Game = {
   run(code) {
     print(escapeHtml(code), 'cmd src');
     const task: Task = state.task;
-    /** Runs the same code again with other values. */
-    const again = (vars: Record<string, any>) => runPython(code, vars);
-    const result = again(task.set || {});
-    if (result.out) {
-      const lines = result.out.replace(/\n$/, '').split('\n');
+    /** Runs the same code again with other values, or another `world`: files and input. */
+    const again = (vars?: Record<string, any>, world = {}) =>
+      runPython(code, vars || task.set, { files: task.files, input: task.input, ...world });
+    const result = again();
+    if (result.shown) {
+      const lines = result.shown.replace(/\n$/, '').split('\n');
       const more = lines.length - MAX_LINES;
       output(
         escapeHtml(lines.slice(0, MAX_LINES).join('\n')) +

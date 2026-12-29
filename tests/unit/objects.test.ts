@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { runPython } from '../../src/engine/python';
-import { chapters } from '../../src/games/python2/chapters';
+import { chapters } from '../../src/games/python3/chapters';
 
 const tasks = (chapters[1].steps as any[]).filter((step) => step.goal);
 /** What the story says about some code, for the task whose goal contains `goal`. */

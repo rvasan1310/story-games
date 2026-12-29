@@ -23,6 +23,7 @@ export const GAME_IDS = [
   'regex',
   'cyber3',
   'python2',
+  'python3',
 ];
 
 export const emptySave = (): GameSave => ({
@@ -54,6 +55,12 @@ function load(): { games: Record<string, GameSave>; music?: boolean } {
           run: stored.log?.length ? { ch: 1, log: stored.log, carry: {} } : null,
         };
     stored = { games: { linux: { ...emptySave(), ...old } } };
+  }
+  // Objects were part 2 for a day, before the course had three parts.
+  const objects = stored.games.python2;
+  if (objects?.done?.[1]?.some((ending) => ['pip', 'own', 'blank'].includes(ending))) {
+    stored.games.python3 = objects;
+    delete stored.games.python2;
   }
   for (const id of GAME_IDS) stored.games[id] = { ...emptySave(), ...stored.games[id] };
   return stored;

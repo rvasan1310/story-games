@@ -89,3 +89,15 @@ If your chapter teaches something new, change that line, so that players know wh
 
 Then open `src/games/examples.ts`. Everything in your game's `glossary` needs a line there: something to type, what it does,
 and when you would use it. Players see it when they tap that line in the cheat sheet. `npm test` tells you if one is missing.
+
+## The Python course
+
+It has three parts: `python` (the basics), `python2` (real programs) and `python3` (objects).
+
+- **Words.** `src/games/python/words.ts` explains every programming word once: what it means, and why it matters. Show one with
+  `() => word('variable')`, as a step right after the player has done it. The dashboard lists all of them.
+- **Tasks** can have `set` (variables that exist already), `input` (what somebody types) and `files`.
+- **Checks** are in `src/games/python/checks.ts`. Try the player's code with other values too, so that nobody passes by typing the
+  answer.
+- **Our Python** is `src/engine/python.ts`. If you need something new in it, add a small program to
+  `tests/unit/python-answers.json` with `real-python.py`. It writes down what real Python does, and `npm test` compares.

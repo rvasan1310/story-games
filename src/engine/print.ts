@@ -1,5 +1,5 @@
 /** Everything that writes into the story window. */
-import { byId } from './dom';
+import { byId, escapeHtml } from './dom';
 import { beep } from './music';
 import { game, log, replaying, save, state } from './state';
 
@@ -15,6 +15,15 @@ export function print(html: string, className = '') {
 export const say = (...lines: string[]) => lines.forEach((line) => print(line));
 /** Quieter text that teaches or helps. */
 export const tip = (html: string) => print(html, 'tip');
+/** Gives something that the player just did its real name. The words are in the game's `words`. */
+export const word = (...names: string[]) =>
+  names.forEach((name) => {
+    const [means, why] = game.words![name];
+    print(
+      `<b>New word: ${name}</b><span>${escapeHtml(means)}</span><span><i>Why it matters:</i> ${escapeHtml(why)}</span>`,
+      'word',
+    );
+  });
 /** Output from a command or program. */
 export const output = (html: string) => print(html, 'o');
 

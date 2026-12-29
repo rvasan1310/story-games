@@ -1,122 +1,43 @@
-/**
- * Pictures for Thirty Lighthouses.
- *
- * On the left is the drawing (the class), and next to it the robots that were built from it (the
- * objects). Both come from the player's own code: see onRun() in index.ts.
- */
-import { escapeHtml, wideScreen } from '../../engine/dom';
+/** Pictures for The Keeper's Logbook: the kitchen of the lighthouse, at night. */
+import { wideScreen } from '../../engine/dom';
 import { state } from '../../engine/state';
+import { chapter } from '../../engine/story';
 import { robot as pip } from '../python/art';
 
-interface Built {
-  name?: any;
-  battery?: any;
-}
+const abel = `<g transform="translate(92 118)"><path d="M10 250q-14-128 70-140 86 12 72 140z" fill="var(--lit)"/><path d="M44 130q36 34 74 0l8 30q-46 34-90 0z" fill="var(--mid)"/><circle cx="80" cy="64" r="44" fill="#e3b999"/><path d="M38 66q2 60 42 62 40-2 42-62-14 26-42 24-28 2-42-24z" fill="var(--ink)"/><path d="M34 46q4-46 46-46t46 46q-46-14-92 0z" fill="var(--mid)"/><path d="M28 48h104v9H28z" fill="var(--bg)"/><g class="blink"><circle cx="64" cy="66" r="4.5" fill="var(--bg)"/><circle cx="96" cy="66" r="4.5" fill="var(--bg)"/></g><path d="M76 72q4 12 10 2" stroke="#b98a68" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
 
-/** Every robot has a different thing on its head, so that you can see they are not the same one. */
-const HATS = [
-  '<circle cx="50" cy="-9" r="7" fill="var(--glow)"/>',
-  '<path d="M40-4h20v-12H40z" fill="var(--glow)"/>',
-  '<path d="M50-4l-10-6 10-10 10 10z" fill="var(--glow)"/>',
-  '<path d="M38-10h24" stroke="var(--glow)" stroke-width="7" stroke-linecap="round"/>',
-  '<path d="M50-4q-15-4-12-16 9 0 12 8 3-8 12-8 3 12-12 16z" fill="var(--glow)"/>',
-  '<circle cx="42" cy="-9" r="5" fill="var(--glow)"/><circle cx="58" cy="-9" r="5" fill="var(--glow)"/>',
-];
-const size = (px: number) => `style="font-size:${px}px"`;
+/** The window looks to the east. In the last chapter, there is a light in it. */
+const windowEast = (light: boolean) =>
+  `<rect x="300" y="40" width="200" height="170" rx="8" fill="var(--mid)"/><rect x="312" y="52" width="176" height="146" fill="var(--bg)"/><path d="M312 156q22-10 44 0t44 0 44 0 44 0v42H312z" fill="var(--mid)"/><circle cx="342" cy="84" r="2.5" fill="var(--ink)"/><circle cx="446" cy="74" r="2" fill="var(--ink)"/><circle cx="386" cy="98" r="2" fill="var(--ink)"/>${light ? '<path class="pulse" d="M452 148l-110-34v52z" fill="var(--glow)" opacity=".5"/><circle class="pulse" cx="452" cy="146" r="7" fill="var(--glow)"/>' : ''}<path d="M400 52v146M312 124h176" stroke="var(--mid)" stroke-width="8"/>`;
 
-/** One robot, 100 wide and 160 high, with its name and its battery. */
-function drawRobot({ name, battery }: Built, i: number): string {
-  const level = typeof battery === 'number' ? Math.max(0, Math.min(100, battery)) : null;
-  const label = name === undefined ? '?' : escapeHtml(String(name).slice(0, 9)) || '(empty)';
-  const eyes = level
-    ? '<g class="blink"><rect x="32" y="22" width="9" height="16" rx="4" fill="var(--glow)"/><rect x="59" y="22" width="9" height="16" rx="4" fill="var(--glow)"/></g>'
-    : '<path d="M29 31h15M56 31h15" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/>';
-  return `<path d="M50 6V-6" stroke="var(--lit)" stroke-width="5"/>${HATS[i % HATS.length]}
-    <rect x="10" y="4" width="80" height="56" rx="13" fill="var(--lit)"/><rect x="20" y="12" width="60" height="38" rx="7" fill="var(--bg)"/>${eyes}
-    <path d="M16 78q-14 8-9 26M84 78q14 8 9 26" stroke="var(--mid)" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <rect x="14" y="64" width="72" height="48" rx="10" fill="var(--lit)"/><rect x="23" y="78" width="54" height="20" rx="5" fill="var(--bg)"/>
-    ${level === null ? `<text x="50" y="94" text-anchor="middle" ${size(17)}>?</text>` : `<rect x="26" y="81" width="${(48 * level) / 100}" height="14" rx="3" fill="var(--glow)"/>`}
-    <path d="M26 112h14v9H26zM60 112h14v9H60z" fill="var(--mid)"/>
-    <text x="50" y="141" text-anchor="middle" ${size(21)}>${label}</text>
-    <text x="50" y="159" text-anchor="middle" ${size(16)} opacity=".8">${level === null ? 'battery: ?' : `battery: ${level}`}</text>`;
-}
+const lamp =
+  '<path d="M400 0v18" stroke="var(--lit)" stroke-width="5"/><g transform="translate(236 236)"><circle class="pulse" cx="0" cy="-18" r="46" fill="var(--glow)" opacity=".18"/><path d="M-14 26h28l5 14h-38z" fill="var(--lit)"/><path d="M-13 26q-8-42 13-62 21 20 13 62z" fill="var(--glow)" opacity=".85"/><path class="flame" d="M0-20q-9 16 0 30 9-14 0-30z" fill="#fff"/></g>';
 
-const crate = (label: string) =>
-  `<path d="M8 40h84v82H8z" fill="var(--mid)"/><path d="M8 40h84v14H8zM8 108h84v14H8z" fill="var(--lit)"/><path d="M16 56l68 50" stroke="var(--lit)" stroke-width="8"/><text x="50" y="146" text-anchor="middle" ${size(19)}>${label}</text>`;
-
-/** Puts up to six things in rows inside a box. */
-function inRows(things: string[], x: number, y: number, w: number, h: number): string {
-  const columns = Math.min(things.length, 3);
-  const rows = Math.ceil(things.length / 3);
-  const scale = Math.min(1.5, w / columns / 112, h / rows / 192);
-  return things
-    .map((thing, i) => {
-      const row = Math.floor(i / 3);
-      const inRow = Math.min(3, things.length - row * 3);
-      const left = x + w / 2 + ((i % 3) - inRow / 2) * 112 * scale + 6 * scale;
-      const top = y + h / 2 + (row - rows / 2) * 192 * scale + 24 * scale;
-      return `<g transform="translate(${left.toFixed(1)} ${top.toFixed(1)}) scale(${scale.toFixed(3)})">${thing}</g>`;
-    })
-    .join('');
-}
-
-/** The class, drawn on blue paper: 250 wide and 270 high. */
-function drawing(): string {
-  const { built, plan } = state;
-  const lines = [...Array(9)].map((_, i) => `M${25 + i * 25} 0v270M0 ${25 + i * 27}h250`).join('');
-  const paper = `<rect width="250" height="270" rx="4" fill="var(--mid)"/><path d="${lines}" stroke="var(--lit)" stroke-width="1" opacity=".35"/>`;
-  if (!plan)
-    return `${paper}<text x="125" y="150" text-anchor="middle" ${size(26)} opacity=".6">no drawing yet</text>`;
-  const values = [...new Set<string>(built.flatMap((robot: any) => Object.keys(robot)))].filter(
-    (key) => key !== 'is',
-  );
-  // Only what is in the drawing itself: values that were added to one robot by hand do not count.
-  const own = plan.methods.includes('__init__') ? values : [];
-  const rows = [
-    ...own,
-    ...plan.methods.filter((m: string) => m[0] !== '_').map((m: string) => `${m}()`),
-  ];
-  return `${paper}<text x="16" y="34" ${size(25)} fill="var(--glow)">class ${escapeHtml(plan.name.slice(0, 14))}</text>
-    <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 6"><rect x="22" y="70" width="76" height="54" rx="12"/><rect x="26" y="132" width="68" height="46" rx="9"/><path d="M60 70V54M36 178v14M84 178v14"/><path d="M42 90v14M78 90v14"/></g>
-    ${
-      rows.length
-        ? rows
-            .slice(0, 5)
-            .map(
-              (row, i) =>
-                `<path d="M104 ${88 + i * 34}h16" stroke="var(--glow)" stroke-width="3"/><text x="128" y="${95 + i * 34}" ${size(21)}>${escapeHtml(row.slice(0, 12))}</text>`,
-            )
-            .join('')
-        : `<text x="122" y="122" ${size(20)} opacity=".7">(empty)</text>`
-    }
-    <text x="16" y="248" ${size(17)} opacity=".8">the class: one drawing</text>`;
-}
+/** What lies on the table in each chapter. */
+const items: Record<string, () => string> = {
+  pages: () =>
+    `<path d="M300 262q50-20 100 0 50-20 100 0v70q-50-18-100 0-50-18-100 0z" fill="var(--ink)"/><path d="M400 262v70" stroke="var(--soft)" stroke-width="3"/><path d="M318 278q34-10 66 0M318 294q34-10 66 0M318 310q34-10 50-2M416 278q34-10 66 0M416 294q34-10 40-2" stroke="var(--lit)" stroke-width="4" fill="none"/><path d="M330 340q4 10 0 14-5-4 0-14zM468 338q4 10 0 14-5-4 0-14z" fill="#8fc4d6"/>`,
+  cards: () =>
+    `${[0, 1, 2, 3, 4, 5, 6].map((i) => `<g transform="translate(${300 + i * 30} ${286 + (i % 3) * 14}) rotate(${((i * 37) % 40) - 20})"><rect width="58" height="38" rx="3" fill="var(--ink)"/><path d="M8 12h30M8 22h22" stroke="var(--lit)" stroke-width="4"/>${i === 4 ? '<path d="M36 30h16l-4 6h-8z" fill="#c8453b"/>' : ''}</g>`).join('')}`,
+  radio: () =>
+    `<path d="M470 262l34-86" stroke="var(--soft)" stroke-width="5"/><rect x="318" y="258" width="176" height="82" rx="10" fill="var(--lit)"/><circle cx="362" cy="299" r="28" fill="var(--bg)"/><path d="M344 291h36M340 299h44M344 307h36" stroke="var(--mid)" stroke-width="4"/><rect x="404" y="272" width="76" height="22" rx="4" fill="var(--glow)"/><path d="M430 272v22" stroke="#c8453b" stroke-width="4"/><circle cx="420" cy="318" r="9" fill="var(--ink)"/><circle cx="460" cy="318" r="9" fill="var(--ink)"/><g fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round" class="pulse"><path d="M516 164q12 10 0 22M530 154q20 20 0 42"/></g>`,
+  map: () =>
+    `<path d="M290 268l220-8 14 74-244 8z" fill="var(--ink)"/><path d="M306 326q40-50 80-30t60-24 60 2" stroke="var(--soft)" stroke-width="5" fill="none"/><path d="M340 320L470 280" stroke="#c8453b" stroke-width="4" stroke-dasharray="9 7"/><path d="M334 326v-18h12v18zM464 286v-18h12v18z" fill="var(--bg)"/>`,
+  light: () =>
+    `<rect x="316" y="250" width="172" height="90" rx="6" fill="var(--mid)"/><rect x="326" y="260" width="152" height="70" fill="var(--bg)"/><path d="M336 274h70M336 288h98M336 302h54M336 316h84" stroke="var(--glow)" stroke-width="5" stroke-linecap="round"/><path d="M300 340h204v10H300z" fill="var(--lit)"/>`,
+};
 
 export function scene(): string {
   const wide = wideScreen.matches;
-  const built: Built[] = state.built;
-  const things = built.length
-    ? built.slice(0, 6).map(drawRobot)
-    : ['Moss', 'Fern', '28 more'].map(crate);
-  // Phones have little room, so Pip is only in the picture on wide screens.
-  const paper = wide ? [30, 26, 1.12] : [18, 18, 1.28];
-  const floor = wide ? 566 : 376;
-  const robots = wide ? inRows(things, 20, 344, 460, 214) : inRows(things, 348, 14, 300, 356);
-  const helper = wide
-    ? `<g transform="translate(330 92) scale(.86)">${pip.replace('translate(560 170)', 'translate(0 56)')}</g>`
-    : '';
-  return `<svg viewBox="${wide ? '0 0 500 580' : '0 0 660 384'}" preserveAspectRatio="xMidYMid meet">
-    <rect x="-900" y="-900" width="2600" height="2600" fill="var(--deep)"/><rect x="-900" y="${floor}" width="2600" height="900" fill="var(--bg)"/>
-    <g transform="translate(${paper[0]} ${paper[1]}) scale(${paper[2]})">${drawing()}</g>
-    ${helper}
-    ${robots}</svg>`;
+  const { item } = chapter();
+  const light = item === 'light' && (state.over || state.step > 13);
+  return `<svg viewBox="${wide ? '60 0 700 800' : '60 0 700 420'}" preserveAspectRatio="xMidYMin slice"><rect x="-600" y="-300" width="2000" height="1500" fill="var(--deep)"/>
+    ${windowEast(light)}${abel}<g transform="translate(560 128) scale(.86)">${pip.replace('translate(560 170)', 'translate(0 20)')}</g>
+    <rect x="-600" y="350" width="2000" height="24" fill="var(--lit)"/><rect x="-600" y="374" width="2000" height="900" fill="var(--bg)"/>${items[item]()}${lamp}</svg>`;
 }
 
-const parade = ['Moss', 'Fern', 'Ash'];
 export const poster = (lit: (n: number) => boolean, box?: string) =>
-  `<svg viewBox="${box || '0 0 1100 460'}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><rect y="404" width="1100" height="56" fill="var(--bg)"/>
-    <g transform="translate(560 26)"><rect width="380" height="212" rx="6" fill="var(--mid)"/><path d="${[...Array(14)].map((_, i) => `M${27 * (i + 1)} 0v212`).join('')}${[...Array(7)].map((_, i) => `M0 ${27 * (i + 1)}h380`).join('')}" stroke="var(--lit)" stroke-width="1" opacity=".35"/>
-    <g fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="9 7"><rect x="40" y="42" width="104" height="70" rx="15"/><rect x="48" y="122" width="88" height="60" rx="11"/><path d="M92 42V22M68 68v18M116 68v18"/></g>
-    <path d="M150 62h40M150 102h40M150 142h40" stroke="var(--glow)" stroke-width="4"/><path d="M202 62h124M202 102h92M202 142h110" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" opacity=".75"/></g>
-    ${parade.map((name, i) => `<g transform="translate(${572 + i * 122} 262) scale(1.04)">${drawRobot({ name, battery: lit(1) ? 100 : 0 }, i).replace(/<text[^]*?<\/text>/g, '')}</g>`).join('')}
-    <g transform="translate(944 226) scale(.82)"><g class="bob">${pip.replace('translate(560 170)', 'translate(0 0)')}</g></g></svg>`;
+  `<svg viewBox="${box || '0 0 1100 460'}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><rect y="396" width="1100" height="64" fill="var(--bg)"/>
+    <g transform="translate(330 26) scale(1.16)">${windowEast(lit(5))}</g><g transform="translate(470 60) scale(1.02)">${abel}</g>
+    <g transform="translate(860 172) scale(.94)"><g class="bob">${pip.replace('translate(560 170)', 'translate(0 0)')}</g></g>
+    <path d="M430 382h670v22H430z" fill="var(--lit)"/><g transform="translate(436 46)">${items.pages()}</g></svg>`;

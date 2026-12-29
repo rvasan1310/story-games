@@ -503,5 +503,368 @@
     "code": "class a:\n    def __bool__(self):\n        return False\nprint(1 if a() else 2)",
     "out": "2\n",
     "error": ""
+  },
+  {
+    "code": "name = input(\"Name? \")\nage = int(input(\"Age? \"))\nprint(name, age + 1)",
+    "input": ["Sam", "41"],
+    "out": "Name? Age? Sam 42\n",
+    "error": ""
+  },
+  {
+    "code": "x = input()\nprint(x + x, type(x).__name__)",
+    "input": ["5"],
+    "out": "55 str\n",
+    "error": ""
+  },
+  {
+    "code": "int(input())",
+    "input": ["five"],
+    "out": "",
+    "error": "ValueError: invalid literal for int() with base 10: 'five'"
+  },
+  {
+    "code": "input(\"a\")",
+    "out": "a",
+    "error": "EOFError: EOF when reading a line"
+  },
+  {
+    "code": "try:\n    print(int(\"x\"))\nexcept ValueError:\n    print(\"no\")\nprint(\"after\")",
+    "out": "no\nafter\n",
+    "error": ""
+  },
+  {
+    "code": "try:\n    int(\"x\")\nexcept ValueError as e:\n    print(e, type(e).__name__, [e])",
+    "out": "invalid literal for int() with base 10: 'x' ValueError [ValueError(\"invalid literal for int() with base 10: 'x'\")]\n",
+    "error": ""
+  },
+  {
+    "code": "try:\n    {}[\"a\"]\nexcept KeyError as e:\n    print(e)",
+    "out": "'a'\n",
+    "error": ""
+  },
+  {
+    "code": "try:\n    [1][5]\nexcept (KeyError, IndexError) as problem:\n    print(\"caught\", problem)",
+    "out": "caught list index out of range\n",
+    "error": ""
+  },
+  {
+    "code": "try:\n    1/0\nexcept ValueError:\n    print(\"no\")",
+    "out": "",
+    "error": "ZeroDivisionError: division by zero"
+  },
+  {
+    "code": "try:\n    x = 1\nexcept ValueError:\n    print(\"a\")\nelse:\n    print(\"b\")\nfinally:\n    print(\"c\")",
+    "out": "b\nc\n",
+    "error": ""
+  },
+  {
+    "code": "def f():\n    try:\n        return 1\n    finally:\n        print(\"bye\")\nprint(f())",
+    "out": "bye\n1\n",
+    "error": ""
+  },
+  {
+    "code": "def f():\n    try:\n        return int(\"z\")\n    except Exception:\n        return None\nprint(f())\nfor i in range(4):\n    try:\n        if i == 1:\n            continue\n        if i == 3:\n            break\n        print(i)\n    finally:\n        print(\"f\", i)",
+    "out": "None\n0\nf 0\nf 1\n2\nf 2\nf 3\n",
+    "error": ""
+  },
+  {
+    "code": "raise ValueError(\"too heavy\")",
+    "out": "",
+    "error": "ValueError: too heavy"
+  },
+  {
+    "code": "def check(n):\n    if n < 0:\n        raise ValueError(f\"no: {n}\")\n    return n\ntry:\n    check(-1)\nexcept ValueError as e:\n    print(\"got\", e)\nprint(check(3))\ncheck(-2)",
+    "out": "got no: -1\n3\n",
+    "error": "ValueError: no: -2"
+  },
+  {
+    "code": "raise ValueError",
+    "out": "",
+    "error": "ValueError"
+  },
+  {
+    "code": "try:\n    int(\"q\")\nexcept ValueError:\n    raise",
+    "out": "",
+    "error": "ValueError: invalid literal for int() with base 10: 'q'"
+  },
+  {
+    "code": "raise 5",
+    "out": "",
+    "error": "TypeError: exceptions must derive from BaseException"
+  },
+  {
+    "code": "try:\n    pass\nprint(1)",
+    "out": "",
+    "error": "SyntaxError: expected 'except' or 'finally' block"
+  },
+  {
+    "code": "assert 1 == 1\nassert 1 == 2, \"maths\"",
+    "out": "",
+    "error": "AssertionError: maths"
+  },
+  {
+    "code": "assert False",
+    "out": "",
+    "error": "AssertionError"
+  },
+  {
+    "code": "import math\nprint(math.sqrt(16), math.floor(2.7), math.ceil(2.1), math.pi, math.hypot(3, 4))",
+    "out": "4.0 2 3 3.141592653589793 5.0\n",
+    "error": ""
+  },
+  {
+    "code": "from math import sqrt, pi\nprint(sqrt(2), round(pi, 2))",
+    "out": "1.4142135623730951 3.14\n",
+    "error": ""
+  },
+  {
+    "code": "import math as m\nprint(m.sqrt(-1))",
+    "out": "",
+    "error": "ValueError: math domain error"
+  },
+  {
+    "code": "import math\nmath.nope",
+    "out": "",
+    "error": "AttributeError: module 'math' has no attribute 'nope'"
+  },
+  {
+    "code": "import maths",
+    "out": "",
+    "error": "ModuleNotFoundError: No module named 'maths'"
+  },
+  {
+    "code": "sqrt(3)",
+    "out": "",
+    "error": "NameError: name 'sqrt' is not defined"
+  },
+  {
+    "code": "with open(\"log.txt\") as f:\n    text = f.read()\nprint(len(text), text.split())",
+    "files": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    },
+    "out": "40 ['Marigold', '120', 'Tern', '45', 'Gull', 'oops', 'Tern', '60']\n",
+    "error": "",
+    "after": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    }
+  },
+  {
+    "code": "with open(\"log.txt\") as f:\n    for line in f:\n        print(line)\n        print([line.strip()])",
+    "files": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    },
+    "out": "Marigold 120\n\n['Marigold 120']\nTern 45\n\n['Tern 45']\n\n\n['']\nGull oops\n\n['Gull oops']\nTern 60\n\n['Tern 60']\n",
+    "error": "",
+    "after": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    }
+  },
+  {
+    "code": "total = 0\nwith open(\"log.txt\") as f:\n    for line in f:\n        parts = line.split()\n        if len(parts) != 2:\n            continue\n        try:\n            total += int(parts[1])\n        except ValueError:\n            print(\"skip\", parts[0])\nprint(total)\nwith open(\"out.txt\", \"w\") as f:\n    f.write(f\"total: {total}\\n\")\nwith open(\"out.txt\", \"a\") as f:\n    f.write(\"end\")\nprint(open(\"out.txt\").read())",
+    "files": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    },
+    "out": "skip Gull\n225\ntotal: 225\nend\n",
+    "error": "",
+    "after": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n",
+      "out.txt": "total: 225\nend"
+    }
+  },
+  {
+    "code": "open(\"no.txt\")",
+    "out": "",
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'no.txt'",
+    "after": {}
+  },
+  {
+    "code": "f = open(\"log.txt\")\nprint(f.readline(), f.readlines())\nf.close()\nf.read()",
+    "files": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    },
+    "out": "Marigold 120\n ['Tern 45\\n', '\\n', 'Gull oops\\n', 'Tern 60\\n']\n",
+    "error": "ValueError: I/O operation on closed file.",
+    "after": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    }
+  },
+  {
+    "code": "with open(\"log.txt\") as f:\n    f.write(\"x\")",
+    "files": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    },
+    "out": "",
+    "error": "io.UnsupportedOperation: not writable",
+    "after": {
+      "log.txt": "Marigold 120\nTern 45\n\nGull oops\nTern 60\n"
+    }
+  },
+  {
+    "code": "with open(\"a.txt\", \"w\") as f:\n    f.write(5)",
+    "out": "",
+    "error": "TypeError: write() argument must be str, not int",
+    "after": {
+      "a.txt": ""
+    }
+  },
+  {
+    "code": "with 5:\n    pass",
+    "out": "",
+    "error": "TypeError: 'int' object does not support the context manager protocol"
+  },
+  {
+    "code": "a = {3, 1, 3}\nprint(len(a), sorted(a), 3 in a, 9 in a, set(), {1} | {2}, {1, 2} & {2, 3}, {1, 2} - {2}, {1, 2} == {2, 1}, bool(set()))\na.add(7)\na.remove(1)\na.discard(99)\nprint(sorted(a), type(a))\na.remove(50)",
+    "out": "2 [1, 3] True False set() {1, 2} {2} {1} True False\n[3, 7] <class 'set'>\n",
+    "error": "KeyError: 50"
+  },
+  {
+    "code": "{[1]}",
+    "out": "",
+    "error": "TypeError: unhashable type: 'list'"
+  },
+  {
+    "code": "print(len(set([\"a\", \"b\", \"a\"])), {\"a\": 1}, {})",
+    "out": "2 {'a': 1} {}\n",
+    "error": ""
+  },
+  {
+    "code": "t = (3, \"a\")\nx, y = t\nprint(x, y, t[0], len(t), t + (1,), tuple([1, 2]))\nt[0] = 5",
+    "out": "3 a 3 2 (3, 'a', 1) (1, 2)\n",
+    "error": "TypeError: 'tuple' object does not support item assignment"
+  },
+  {
+    "code": "for i, name in enumerate([\"a\", \"b\"]):\n    print(i, name)\nfor a, b in zip([1, 2, 3], \"xy\"):\n    print(a, b)",
+    "out": "0 a\n1 b\n1 x\n2 y\n",
+    "error": ""
+  },
+  {
+    "code": "print(any([0, 1]), all([1, 0]), all([]), list(reversed([1, 2])))",
+    "out": "True False True [2, 1]\n",
+    "error": ""
+  },
+  {
+    "code": "names = [\"Tern\", \"gull\", \"Auk\", \"Ibis\"]\nprint(sorted(names), sorted(names, key=len), sorted(names, reverse=True), max(names, key=len))\nnames.sort(reverse=True)\nprint(names)\nprint(sorted(names, key=lambda n: n.lower()))\nprint(sorted([(\"a\", 3), (\"b\", 1), (\"c\", 3)], key=lambda p: p[1], reverse=True))",
+    "out": "['Auk', 'Ibis', 'Tern', 'gull'] ['Auk', 'Tern', 'gull', 'Ibis'] ['gull', 'Tern', 'Ibis', 'Auk'] Tern\n['gull', 'Tern', 'Ibis', 'Auk']\n['Auk', 'gull', 'Ibis', 'Tern']\n[('a', 3), ('c', 3), ('b', 1)]\n",
+    "error": ""
+  },
+  {
+    "code": "double = lambda x, y=2: x * y\nprint(double(4), double(4, 3))",
+    "out": "8 12\n",
+    "error": ""
+  },
+  {
+    "code": "def outer(n):\n    def inner(x):\n        return x + n\n    return inner\nadd = outer(5)\nprint(add(2), outer(1)(1))",
+    "out": "7 2\n",
+    "error": ""
+  },
+  {
+    "code": "count = 0\ndef up():\n    global count\n    count += 1\nup()\nup()\nprint(count)",
+    "out": "2\n",
+    "error": ""
+  },
+  {
+    "code": "count = 0\ndef up():\n    count += 1\nup()",
+    "out": "",
+    "error": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value"
+  },
+  {
+    "code": "x = 1\ndef f():\n    x = 2\n    return x\nprint(f(), x)",
+    "out": "2 1\n",
+    "error": ""
+  },
+  {
+    "code": "s = \"  Hello, World  \"\nprint([s.strip(), s.lstrip(), s.rstrip()], s.strip().lower(), s.strip()[0], s.strip()[-1], s.strip()[0:5], s.strip()[::-1])\nprint(\"a,b,,c\".split(\",\"), \"xxhixx\".strip(\"x\"), \"a\\nb\\n\".splitlines(), \"abc\".isalpha(), \"ab1\".isalpha(), \"ABC\".isupper())\nprint(\"Tern\"[10])",
+    "out": "['Hello, World', 'Hello, World  ', '  Hello, World'] hello, world H d Hello dlroW ,olleH\n['a', 'b', '', 'c'] hi ['a', 'b'] True False True\n",
+    "error": "IndexError: string index out of range"
+  },
+  {
+    "code": "print(f\"{5:>4}|{5:<4}|{5:04}|{3.14159:.2f}|{3.14159:8.1f}|{'ab':>5}|{'ab':5}|{'ab':^6}|{1234567:,}|{1234.5:,.2f}\")",
+    "out": "   5|5   |0005|3.14|     3.1|   ab|ab   |  ab  |1,234,567|1,234.50\n",
+    "error": ""
+  },
+  {
+    "code": "print(f\"{'a':.2f}\")",
+    "out": "",
+    "error": "ValueError: Unknown format code 'f' for object of type 'str'"
+  },
+  {
+    "code": "d = {\"a\": 1, \"b\": 2}\ndel d[\"a\"]\nprint(d, \"a\" in d, d.get(\"z\"), d.get(\"z\", 0))\nd.update({\"c\": 3})\nfor k, v in d.items():\n    print(k, v)\nl = [1, 2, 3]\ndel l[0]\nprint(l)\ndel d[\"q\"]",
+    "out": "{'b': 2} False None 0\nb 2\nc 3\n[2, 3]\n",
+    "error": "KeyError: 'q'"
+  },
+  {
+    "code": "counts = {}\nfor w in \"the cat the dog the\".split():\n    counts[w] = counts.get(w, 0) + 1\nprint(counts, max(counts, key=counts.get))",
+    "out": "{'the': 3, 'cat': 1, 'dog': 1} the\n",
+    "error": ""
+  },
+  {
+    "code": "if __name__ == \"__main__\":\n    print(\"main\")",
+    "out": "main\n",
+    "error": ""
+  },
+  {
+    "code": "name = \"Tern\"\nname[0] = \"F\"",
+    "out": "",
+    "error": "TypeError: 'str' object does not support item assignment"
+  },
+  {
+    "code": "print(\"5\" + \"5\", 5 + 5, int(\"5\") + 5, str(5) + \"5\", float(\"2.5\") * 2, bool(\"\"), bool(\"x\"), int(3.9), type(3.0), type(\"3\"), type(3), type(True))\nprint(\"5\" + 5)",
+    "out": "55 10 10 55 5.0 False True 3 <class 'float'> <class 'str'> <class 'int'> <class 'bool'>\n",
+    "error": "TypeError: can only concatenate str (not \"int\") to str"
+  },
+  {
+    "code": "x = 5\nx.append(3)",
+    "out": "",
+    "error": "AttributeError: 'int' object has no attribute 'append'"
+  },
+  {
+    "code": "print(10 / 4, 10 // 4, 10 % 4)",
+    "out": "2.5 2 2\n",
+    "error": ""
+  },
+  {
+    "code": "def f(a, b):\n    \"\"\"Adds.\"\"\"\n    return a + b\nprint(f(b=1, a=2))",
+    "out": "3\n",
+    "error": ""
+  },
+  {
+    "code": "print(None == None, None is None, print())",
+    "out": "\nTrue True None\n",
+    "error": ""
+  },
+  {
+    "code": "for x in 5:\n    pass",
+    "out": "",
+    "error": "TypeError: 'int' object is not iterable"
+  },
+  {
+    "code": "print([[1, 2], [3]][0][1], [x * 2 for x in range(5) if x % 2 == 0])",
+    "out": "2 [0, 4, 8]\n",
+    "error": ""
+  },
+  {
+    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nc = a[:]\nc.append(4)\nprint(a, c)",
+    "out": "[1, 2, 3]\n[1, 2, 3] [1, 2, 3, 4]\n",
+    "error": ""
+  },
+  {
+    "code": "lambda = 3",
+    "out": "",
+    "error": "SyntaxError: invalid syntax"
+  },
+  {
+    "code": "class Boat:\n    def __init__(self):\n        self.crew = []\n    def add(self, who):\n        if who in self.crew:\n            raise ValueError(f\"{who} is already on board\")\n        self.crew.append(who)\nb = Boat()\nb.add(\"Pip\")\ntry:\n    b.add(\"Pip\")\nexcept ValueError as e:\n    print(e)\nprint(b.crew)",
+    "out": "Pip is already on board\n['Pip']\n",
+    "error": ""
+  },
+  {
+    "code": "finally = 3",
+    "out": "",
+    "error": "SyntaxError: invalid syntax"
+  },
+  {
+    "code": "def g():\n    raise RuntimeError(\"deep\")\ndef h():\n    g()\ntry:\n    h()\nexcept RuntimeError as e:\n    print(e)\nh()",
+    "out": "deep\n",
+    "error": "RuntimeError: deep"
   }
 ]

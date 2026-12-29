@@ -262,8 +262,13 @@ export function showCommand(shown: Shown) {
     [];
   const drawing = key && all[key === 'read' ? 'cat' : key]?.(shown, data);
   if (!drawing) return;
+  openPanel(...drawing);
+}
+
+/** Shows the panel over the picture: a sentence, and a drawing under it. */
+export function openPanel(says: string, picture: string) {
   leaving?.cancel();
-  byId('show').innerHTML = `<p>${drawing[0]}</p>${drawing[1]}`;
+  byId('show').innerHTML = `<p>${says}</p>${picture}`;
   byId('show').hidden = false;
   walk();
 }

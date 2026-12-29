@@ -102,7 +102,7 @@ cyber|diff|diff tickets.sh tickets-original.sh|right
 python|fstring|print(name + " ordered " + str(cakes) + " cakes")|right
 python|fstring|print("Ana ordered 3 cakes")|wrong|not when
 python|fstring|print(name, "ordered", cakes, "cakes")|right
-python|print|print(open)|free
+python|print|print(welcome)|free
 python|print|print("Open")|wrong|should print
 python|and|if baked:\n    print("serve")|wrong|should print nothing
 python|return|def double(n):\n    print(n * 2)|wrong|return

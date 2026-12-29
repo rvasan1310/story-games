@@ -172,3 +172,12 @@
   --ink: #f3f9ff;
   --soft: #b9d5ee;
 }
+.lamplight {
+  --bg: #1b2320;
+  --deep: #27332e;
+  --mid: #41534a;
+  --lit: #7c9a89;
+  --glow: #ffcf70;
+  --ink: #fbf6e6;
+  --soft: #cbd8ce;
+}

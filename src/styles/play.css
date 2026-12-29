@@ -517,3 +517,19 @@ mark {
     font-size: 12px;
   }
 }
+
+/* Names something that the player just did. */
+#out .word {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--mid);
+  border-radius: 10px;
+}
+#out .word > b {
+  color: var(--glow);
+}
+#out .word i {
+  font-style: normal;
+  font-weight: 700;
+}

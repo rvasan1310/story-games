@@ -226,6 +226,118 @@ export const examples: Record<string, Record<string, Example>> = {
     ],
   },
   python2: {
+    'input()': [
+      'name = input("Name? ")\nprint("Hi " + name)',
+      'If you type Ada, it shows: Hi Ada',
+      'The program needs to know something that only a person can tell it.',
+    ],
+    '.strip() and .lower()': [
+      'text = "  YES "\nprint(text.strip().lower())',
+      'Shows: yes',
+      'People type spaces and capitals, and you want to compare what they typed.',
+    ],
+    'text[0]': [
+      'word = "Python"\nprint(word[0], word[-1])',
+      'Shows: P n',
+      'You need the first or the last one, like the newest message.',
+    ],
+    'text[0:4]': [
+      'date = "2026-12-29"\nprint(date[0:4])',
+      'Shows: 2026',
+      'You want one part of a text, or the first few items of a list.',
+    ],
+    '"a" in text': [
+      'email = "ada@home.org"\nprint("@" in email)',
+      'Shows: True',
+      'You want to check for something, like an @ in an email address.',
+    ],
+    'len()': [
+      'print(len("Python"), len([4, 8]))',
+      'Shows: 6 2',
+      'A password must have at least 8 letters, or you need an average.',
+    ],
+    'sorted()': [
+      'print(sorted([3, 1, 2], reverse=True))',
+      'Shows: [3, 2, 1]',
+      'You show a high score list, or names from A to Z.',
+    ],
+    'set()': [
+      'votes = ["Ada", "Bo", "Ada"]\nprint(len(set(votes)))',
+      'Shows: 2',
+      'You want to know how many different ones there are.',
+    ],
+    '.get()': [
+      'stock = {"tea": 4}\nprint(stock.get("cake", 0))',
+      'Shows 0, and does not stop with an error.',
+      'A key may not be there yet, like when you count something for the first time.',
+    ],
+    '.items()': [
+      'ages = {"Ada": 36}\nfor name, age in ages.items():\n    print(name, age)',
+      'Shows: Ada 36',
+      'You need the key and its value, one pair at a time.',
+    ],
+    'log[0]["boat"]': [
+      'users = [{"name": "Ada"}]\nprint(users[0]["name"])',
+      'Shows: Ada',
+      'A website sent you a list of things, and each one has details.',
+    ],
+    SyntaxError: [
+      'if 5 > 3\n    print("yes")',
+      'Stops at line 1, because the colon is missing.',
+      'You see this word, so you look for a missing sign and not for a wrong number.',
+    ],
+    'try / except': [
+      'try:\n    print(int("ten"))\nexcept ValueError:\n    print("not a number")',
+      'Shows: not a number',
+      'Something can go wrong that is not your fault, like a strange answer.',
+    ],
+    None: [
+      'def find(name):\n    return None\n\nprint(find("Ada") is None)',
+      'Shows: True',
+      'There is no answer, and 0 or an empty text would be a lie.',
+    ],
+    raise: [
+      'def pay(amount):\n    if amount < 0:\n        raise ValueError("less than nothing")\n\npay(-5)',
+      'Stops with: ValueError: less than nothing',
+      'A function gets a value that makes no sense.',
+    ],
+    'open()': [
+      'with open("list.txt") as file:\n    for line in file:\n        print(line.strip())',
+      'Shows every line of the file list.txt.',
+      'The data is in a file, and there is too much of it to type.',
+    ],
+    '.split()': [
+      'print("Ada;36;London".split(";"))',
+      "Shows: ['Ada', '36', 'London']",
+      'A line from a file or a spreadsheet has several things in it.',
+    ],
+    import: [
+      'import math\nprint(math.sqrt(49))',
+      'Shows: 7.0',
+      'Somebody has already written what you need.',
+    ],
+    'limit=10': [
+      'def greet(name, word="Hi"):\n    print(word, name)\n\ngreet("Ada")\ngreet("Bo", "Hello")',
+      'Shows Hi Ada, and then Hello Bo.',
+      'A setting is nearly always the same, but not every time.',
+    ],
+    'file.write()': [
+      'with open("note.txt", "w") as file:\n    file.write("milk")',
+      'Makes a file called note.txt with the word milk in it.',
+      'Something should still be there after the program ends.',
+    ],
+    '[x for x in list]': [
+      'print([n * 2 for n in [1, 2, 3] if n > 1])',
+      'Shows: [4, 6]',
+      'You want the same list, but changed or with some items left out.',
+    ],
+    assert: [
+      'def double(n):\n    return n * 2\n\nassert double(4) == 8\nprint("ok")',
+      'Shows ok. If double were wrong, it would stop with an error.',
+      'You want to know that it still works after you change something.',
+    ],
+  },
+  python3: {
     class: [
       'class Dog:\n    pass',
       'Describes a new kind of thing, called Dog. There is no dog yet.',
@@ -261,6 +373,61 @@ export const examples: Record<string, Record<string, Example>> = {
       'Shows: Woof',
       'A thing should be able to do something with its own values.',
     ],
+    'self.battery = ...': [
+      'class Cup:\n    def __init__(self):\n        self.tea = 3\n\n    def sip(self):\n        self.tea = self.tea - 1\n\ncup = Cup()\ncup.sip()\nprint(cup.tea)',
+      'Shows: 2',
+      'Something happens to a thing: money goes out, or a player gets hit.',
+    ],
+    'self.work()': [
+      'class Bell:\n    def ring(self):\n        print("ding")\n\n    def alarm(self):\n        self.ring()\n        self.ring()\n\nBell().alarm()',
+      'Shows ding twice.',
+      'One action is made of smaller ones that you have already.',
+    ],
+    __str__: [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return f"Dog {self.name}"\n\nprint(Dog("Rex"))',
+      'Shows: Dog Rex',
+      'You print an object, and want to see more than where it is in memory.',
+    ],
+    'class B(A)': [
+      'class Animal:\n    def eat(self):\n        return "yum"\n\nclass Cat(Animal):\n    pass\n\nprint(Cat().eat())',
+      'Shows yum. The cat got it from Animal.',
+      'Two kinds of things are nearly the same.',
+    ],
+    'super()': [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\nclass Guide(Dog):\n    def __init__(self, name, owner):\n        super().__init__(name)\n        self.owner = owner\n\nprint(Guide("Rex", "Ada").name)',
+      'Shows: Rex',
+      'The new class needs everything the old one does, and a little more.',
+    ],
+    'one call, many kinds': [
+      'class Cat:\n    def talk(self):\n        return "meow"\n\nclass Cow:\n    def talk(self):\n        return "moo"\n\nfor pet in [Cat(), Cow()]:\n    print(pet.talk())',
+      'Shows meow, and then moo.',
+      'A game draws a hundred different things with one loop.',
+    ],
+    'isinstance()': [
+      'print(isinstance(5, int), isinstance("5", int))',
+      'Shows: True False',
+      'You want to check or count what kind of thing you have.',
+    ],
+    'house.robot.name': [
+      'class Dog:\n    def __init__(self, name):\n        self.name = name\n\nclass Owner:\n    def __init__(self, dog):\n        self.dog = dog\n\nada = Owner(Dog("Rex"))\nprint(ada.dog.name)',
+      'Shows: Rex',
+      'An order has a customer, and the customer has an address.',
+    ],
+    'self.houses = []': [
+      'class Cart:\n    def __init__(self):\n        self.items = []\n\ncart = Cart()\ncart.items.append("tea")\nprint(len(cart.items))',
+      'Shows: 1',
+      'One thing collects many others, like a cart, a team or a playlist.',
+    ],
+    'a is b': [
+      'a = [1]\nb = a\nc = [1]\nprint(a is b, a is c, a == c)',
+      'Shows True False True. a and c look the same, but there are two of them.',
+      'You change one thing, and another one changes too, and you want to know why.',
+    ],
+    'max(list, key=...)': [
+      'words = ["hi", "hello", "hey"]\nprint(max(words, key=len))',
+      'Shows: hello',
+      'You want the longest, the cheapest or the closest one.',
+    ],
   },
   python: {
     'print()': [
@@ -282,6 +449,16 @@ export const examples: Record<string, Record<string, Example>> = {
       'name = "Ada"\nprint(f"Hi {name}")',
       'Shows: Hi Ada',
       'A message should have a name or a number in it that changes.',
+    ],
+    'type()': [
+      'print(type("8"))\nprint(type(8))',
+      "Shows <class 'str'>, which is text, and then <class 'int'>, which is a whole number.",
+      'Two things will not fit together, and you want to know why.',
+    ],
+    'int() and str()': [
+      'print(int("8") + 2)\nprint(str(8) + "2")',
+      'Shows 10, and then 82, because the second one glues text together.',
+      'A person typed a number, or a file has one in it. It arrives as text.',
     ],
     if: [
       'age = 15\nif age >= 13:\n    print("Welcome")',

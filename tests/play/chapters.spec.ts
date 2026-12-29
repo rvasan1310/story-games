@@ -5,6 +5,7 @@ test('players can see how many chapters there are @phone', async ({ page }) => {
   await expect(page.locator('[data-k="sql"] .parts')).toHaveText('5 chapters');
   await expect(page.locator('[data-k="linux"] .parts')).toHaveText('2 parts, 10 chapters');
   await expect(page.locator('[data-k="cyber"] .parts')).toHaveText('3 parts, 11 chapters');
+  await expect(page.locator('[data-k="python"] .parts')).toHaveText('3 parts, 15 chapters');
   await page.click('[data-k="linux"]');
   await expect(page.locator('#go')).toHaveText('Start chapter 1 of 5');
   await expect(page.locator('#dots i')).toHaveCount(5);
@@ -84,4 +85,30 @@ test('every part links to the others, and says when more chapters are coming @ph
   await page.click('#tohub');
   await page.click('[data-k="sql"]');
   await expect(page.locator('.part')).toHaveCount(0);
+});
+
+test('Python names what you just did, shows what it remembers, and lists the words @phone', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.click('[data-k="python"]');
+  await page.click('#wordlist summary:text("variable")');
+  await expect(page.locator('#wordlist')).toContainText('A name that remembers a value');
+  await page.click('#go');
+  const run = async (code: string) => {
+    await page.fill('#code', code);
+    await page.click('#cf button');
+  };
+  await run('print("hello")');
+  await expect(page.locator('#out .word')).toHaveCount(1);
+  await page.locator('#out .pick button').first().click();
+  await run('name = "Sam"\nprint(name)');
+  await expect(page.locator('#out .word').nth(1)).toContainText('New word: variable');
+  await expect(page.locator('#show')).toContainText('name string');
+  await expect(page.locator('#show')).toContainText('"Sam"');
+  // Other games have no word list.
+  await page.click('#back');
+  await page.click('#tohub');
+  await page.click('[data-k="sql"]');
+  await expect(page.locator('#words')).toBeHidden();
 });

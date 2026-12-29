@@ -147,6 +147,13 @@ export function showDashboard() {
       return `<details><summary>${title}<span>${meaning}</span></summary>${showExample(name)}</details>`;
     })
     .join('');
+  byId('words').hidden = !game.words;
+  byId('wordlist').innerHTML = Object.entries(game.words || {})
+    .map(
+      ([name, [means, reason]]) =>
+        `<details><summary>${escapeHtml(name)}</summary><p>${escapeHtml(means)}</p><p><b>Why it matters:</b> ${escapeHtml(reason)}</p></details>`,
+    )
+    .join('');
   byId('wipe').textContent = 'Erase my progress';
   byId('home').scrollTop = 0;
   sync();

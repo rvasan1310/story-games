@@ -1,7 +1,9 @@
-/** Thirty Lighthouses: part 2 of the Python game, about classes and objects. */
-import { state } from '../../engine/state';
+/** The Keeper's Logbook: part 2 of the Python course, about real programs. */
 import type { Game } from '../../types';
 import python from '../python';
+import { showMemory } from '../python/memory';
+import { programs } from '../python/words';
+import { state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
@@ -11,44 +13,31 @@ const game: Game = {
   ...python,
   id: 'python2',
   partOf: 'python',
-  draft: true,
   song: 'python',
-  title: 'Thirty Lighthouses',
-  topic: 'Python, part 2: objects',
+  title: "The Keeper's Logbook",
+  topic: 'Python, part 2: real programs',
   pitch:
-    'Thirty dark lighthouses, thirty robots in boxes, and one evening to wake them all. Learn classes and objects.',
+    'A wet logbook, a drawer of cards and a radio full of noise. Write programs that read, count and never fall over.',
   blurb:
-    'Pip has thirty robots to build before dark. Draw one, and Python builds the rest. This is object-oriented programming.',
-  meter: 'Daylight',
-  sheetTitle: 'Objects you know',
-  theme: () => 'blueprint',
+    'Somebody has sent a light from the east, every night at ten past two. Use text, lists, files and errors to find out who.',
+  meter: 'Oil',
+  sheetTitle: 'Tools you know',
+  theme: () => 'lamplight',
   outOfMeter: [
-    'Too dark to see',
-    'The sun goes down behind the rocks. The last boat leaves without its robots, and all along the coast it stays dark.',
+    'The lamp goes out',
+    'The oil is gone, and the kitchen is dark. In the east, something flashes. Nobody can write it down.',
   ],
-  lowMeter: 'The light outside is turning orange.',
-  shareQuestion: 'If you had thirty robots to name, what would you call the last one?',
+  lowMeter: 'The lamp starts to smoke. Not much oil left.',
+  shareQuestion: 'A light, every night at ten past two. Would you have answered it?',
   glossary,
+  words: programs,
+  onRun: (result) => showMemory(result, state.chapter === 1),
   review,
   chapters,
   poster,
   crop: '560 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
-  forget: { 1: ['told', 'thirty'] },
-  newState: () => ({ built: [], plan: null }),
-  /** The picture shows the robots that the player's own code made. */
-  onRun(result) {
-    const [plan] = result.classes();
-    if (plan) state.plan = plan;
-    const robots = result.objects();
-    const loose = ['moss', 'fern']
-      .map((name) => ({
-        name: name[0].toUpperCase() + name.slice(1),
-        battery: result.v(`${name}_battery`),
-      }))
-      .filter((robot) => robot.battery !== undefined);
-    if (robots.length || loose.length) state.built = robots.length ? robots : loose;
-  },
+  forget: { 2: ['wren'], 3: ['answered'], 4: ['sure'] },
 };
 export default game;

@@ -19,6 +19,7 @@ import {
   say,
   speaker,
   tip,
+  word,
 } from '../../engine/print';
 
 const pip = speaker('PIP'),
@@ -36,6 +37,10 @@ export const errorTips: Record<string, string> = {
   AttributeError:
     'There is nothing with that name after the dot. Check the spelling, or give it a value first.',
   KeyError: 'That name is not in the dictionary.',
+  EOFError: 'There are more questions than answers. This task only has as many answers as it said.',
+  FileNotFoundError:
+    'There is no file with that name. Check the spelling, and the part after the dot.',
+  ModuleNotFoundError: 'In this story, the only module on the shelf is <code>math</code>.',
   ZeroDivisionError: 'Nothing can be divided by zero.',
 };
 /* try the code against several situations, so it has to work and not just look right */
@@ -74,6 +79,8 @@ export const glossary: Record<string, string> = {
   'name = value': 'remembers something under a name',
   '+': 'adds numbers, or joins two pieces of text',
   'f"..."': 'puts values inside a sentence',
+  'type()': 'tells you what kind of value it is',
+  'int() and str()': 'turn text into a number, and a number into text',
   if: 'runs code only when something is true',
   else: 'what to do otherwise',
   elif: 'checks a second condition',
@@ -93,7 +100,7 @@ export const chapters: Record<number, Chapter> = {
     line: 'A storm, a dark lighthouse and a robot that only understands Python. Teach it to talk.',
     look: 'rust',
     room: 'shore',
-    teach: ['print()', 'name = value', '+', 'f"..."'],
+    teach: ['print()', 'name = value', '+', 'f"..."', 'type()', 'int() and str()'],
     intro() {
       say(
         'The storm throws you onto the rocks. Above you, a lighthouse. Its light is out.',
@@ -120,6 +127,7 @@ export const chapters: Record<number, Chapter> = {
           pip('I AM PIP. WHY ARE YOU HERE?');
         },
       },
+      () => word('program'),
       { choice: 'one' },
       () => pip('PEOPLE HAVE NAMES. NAMES ARE GOOD. A NAME IS HOW YOU KEEP SOMETHING.'),
       {
@@ -147,6 +155,7 @@ export const chapters: Record<number, Chapter> = {
           );
         },
       },
+      () => word('variable', 'string'),
       {
         goal: 'Add up the power',
         set: { battery: 12, solar: 30 },
@@ -169,6 +178,7 @@ export const chapters: Record<number, Chapter> = {
           say('Pip tries to show its charge on its own chest screen. The screen fills with red.');
         },
       },
+      () => word('integer'),
       {
         goal: "Fix Pip's broken screen",
         set: { charge: 42 },
@@ -186,6 +196,34 @@ export const chapters: Record<number, Chapter> = {
           );
         },
       },
+      () =>
+        pip(
+          'BEFORE WE GO. THERE IS ONE MORE PANEL, ON THE SHED. IT SAYS 8. I TRIED TO ADD IT. I BROKE.',
+        ),
+      {
+        goal: 'Add the power from the shed to the total',
+        set: { total: 42, shed: '8' },
+        code: '# the shed sends its number as text\nprint(type(shed))\n\ntotal = total + shed\nprint(total)',
+        learn: ['type()', 'int() and str()'],
+        hint: [
+          'Look at the quotes: <code>"8"</code> is text, and Python will not add text to a number. <code>int(shed)</code> turns it into a number.',
+          '# the shed sends its number as text\ntotal = total + int(shed)\nprint(total)',
+        ],
+        check: (r, again) =>
+          r.v('total') === 50
+            ? again({ total: 10, shed: '5' }).v('total') === 15
+              ? r.out.includes('50')
+                ? true
+                : 'Right. Now print <code>total</code>, so that Pip can see it.'
+              : 'Right answer, but only for this 8. Use <code>int(shed)</code>, so that it works for every number.'
+            : r.v('total') === '428'
+              ? 'That is 42 and 8 glued together, because both are text now. Turn <code>shed</code> into a number instead.'
+              : 'The total should be 42 and 8 added together.',
+        onPass() {
+          pip('IT LOOKED LIKE AN EIGHT. IT WAS ONLY A PICTURE OF AN EIGHT.');
+        },
+      },
+      () => word('data type', 'comment'),
       { choice: 'two' },
     ],
     choices: {
@@ -295,6 +333,7 @@ export const chapters: Record<number, Chapter> = {
           );
         },
       },
+      () => word('condition'),
       {
         goal: 'Print "open" if word is LAMP, otherwise "locked"',
         set: { word: 'LAMP' },
@@ -316,6 +355,7 @@ export const chapters: Record<number, Chapter> = {
           );
         },
       },
+      () => word('comparison operator'),
       {
         goal: 'Under 3 is "safe", under 7 is "careful", the rest is "danger"',
         set: { water: 5 },
@@ -367,6 +407,7 @@ export const chapters: Record<number, Chapter> = {
           pip('I DECIDED THAT. DID YOU SEE? THAT WAS ME DECIDING.');
         },
       },
+      () => word('boolean'),
       { choice: 'two' },
     ],
     choices: {
@@ -471,6 +512,7 @@ export const chapters: Record<number, Chapter> = {
           say('The ladder is next. Pip scans each rung and puts them in a list.');
         },
       },
+      () => word('loop'),
       {
         goal: 'Print every rung in the list',
         set: { rungs: ['ok', 'ok', 'broken', 'ok'] },
@@ -488,6 +530,7 @@ export const chapters: Record<number, Chapter> = {
           pip('OK. OK. BROKEN. OK. ONE IS BAD. BUT THERE ARE FOUR MORE LADDERS, AND I GET BORED.');
         },
       },
+      () => word('list'),
       {
         goal: 'Count the broken rungs and print the number',
         set: { rungs: ['ok', 'broken', 'ok', 'broken', 'broken'] },
@@ -507,6 +550,7 @@ export const chapters: Record<number, Chapter> = {
           say("At the top of the ladder, Pip's face goes grey.");
         },
       },
+      () => word('counter'),
       { choice: 'one' },
       () =>
         say(
@@ -527,6 +571,7 @@ export const chapters: Record<number, Chapter> = {
           pip('FIFTY-FIVE. I STOPPED BY MYSELF. MY LAST BOSS SAID I NEVER KNEW WHEN TO STOP.');
         },
       },
+      () => word('infinite loop'),
       { choice: 'two' },
     ],
     choices: {
@@ -631,6 +676,7 @@ export const chapters: Record<number, Chapter> = {
           pip('THAT ONE IS MINE NOW.');
         },
       },
+      () => word('function'),
       {
         goal: 'Make double(n) give back twice its number',
         code: 'def double(n):\n    print(n)\n\nprint(double(20))',
@@ -647,6 +693,7 @@ export const chapters: Record<number, Chapter> = {
           );
         },
       },
+      () => word('parameter and argument', 'return value'),
       {
         goal: 'Make is_safe(distance) return True when distance is over 100',
         code: 'def is_safe(distance):\n    return True\n\nprint(is_safe(250))\nprint(is_safe(40))',
@@ -798,6 +845,7 @@ export const chapters: Record<number, Chapter> = {
           pip('WARMING UP. WE NEED TO KNOW WHO IS OUT THERE.');
         },
       },
+      () => word('dictionary'),
       {
         goal: 'Print the name of every ship closer than 100',
         set: { ships: { Marigold: 90, Gull: 300, Tern: 45 } },
@@ -848,6 +896,7 @@ export const chapters: Record<number, Chapter> = {
           pip('PUT TWO IN A LIST CALLED plan. I WILL DO WHAT IT SAYS.');
         },
       },
+      () => word('algorithm'),
       {
         goal: 'Choose two for the plan: "lamp", "horn", "pip"',
         code: 'plan = ["", ""]\nprint(plan)',

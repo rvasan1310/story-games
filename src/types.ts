@@ -25,6 +25,10 @@ export interface Task {
   code?: string;
   /** Python: variables that already exist before the player's code runs. */
   set?: Record<string, any>;
+  /** Python: what the person at the keyboard answers to input(). */
+  input?: string[];
+  /** Python: the files that the code can open. */
+  files?: Record<string, string>;
   /** SQL: a query with the right answer. */
   want?: string;
   /** SQL: the rows must also be in the right order. */
@@ -177,6 +181,8 @@ export interface Game {
   /** Handles what the player typed. */
   run: (input: string) => void;
   /** Facts carried between chapters that must be forgotten when a chapter restarts. */
+  /** The words that the story explains: [what it means, why it matters]. See word() in print.ts. */
+  words?: Words;
   /** Called with what the player's code did, so that the picture can show it. */
   onRun?(result: any): void;
   forget?: Record<number, string[]>;
@@ -211,3 +217,6 @@ export interface Shown {
 }
 /** Gives back [what it says, what it looks like], or nothing. `data` came with the event. */
 export type Draw = (shown: Shown, data: any) => [says: string, picture: string] | undefined;
+
+/** The word, what it means, and why it matters. */
+export type Words = Record<string, [means: string, why: string]>;

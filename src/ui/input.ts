@@ -15,6 +15,7 @@ export function grow(box: HTMLTextAreaElement) {
 }
 export function fillEditor(code: string) {
   editor().value = code;
+  editor().scrollLeft = 0;
   grow(editor());
 }
 /** Types text at the cursor, then moves the cursor back by `back` letters. */

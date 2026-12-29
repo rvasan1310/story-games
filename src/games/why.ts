@@ -55,6 +55,19 @@ export const why: Record<string, Why> = {
     ],
   },
   python2: {
+    title: 'What is a real program?',
+    what: 'One that reads something, works with it, and gives something back, even when half of what it reads is broken. It is made of small pieces that you can test.',
+    who: 'Everybody who works with data: scientists, shops, newspapers, and the people behind every app.',
+    after: 'write a program that reads a messy file, does not fall over, and writes a report.',
+    chapters: [
+      'Search boxes clean what you type in exactly this way, so that " PIZZA " finds pizza.',
+      'Counting with a dictionary is how a shop knows its best product, and how a site finds the most used password.',
+      'Payment, maps and weather can all fail for a second. Good apps say "try again" and do not crash.',
+      'Most jobs with data start like this: open a file, take the lines apart, and add something up.',
+      'This is what a junior programmer does in the first week: take a messy file, and write a small tool that turns it into a report.',
+    ],
+  },
+  python3: {
     title: 'What is object-oriented programming?',
     what: 'A way to keep things that belong together in one place: what something is, and what it can do. You describe it once, and then build as many as you need.',
     who: 'Almost everybody who writes bigger programs. Games, apps and websites are full of objects.',
@@ -62,6 +75,10 @@ export const why: Record<string, Why> = {
       'write a class, build objects from it, and say why that beats a pile of loose variables.',
     chapters: [
       'In a game, every enemy is an object from one class. In a shop, every order is. The programmer writes it once, and there can be a million.',
+      'A bank account is an object with a balance. Only its own methods may change it, so nobody can take out more than there is.',
+      'On your screen, buttons, boxes and pictures are all based on one class. Each one draws itself in its own way.',
+      'A playlist has songs, and a song has an artist. Real programs are objects that hold other objects.',
+      'Taxi and delivery apps do this all day: they load a list, pick the best driver for each call, and say so when there is nobody.',
     ],
   },
   net: {
