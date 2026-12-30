@@ -4,11 +4,14 @@ import { output, print, tip } from '../../engine/print';
 import { fail, tokens } from '../../engine/shell';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
-import { state } from '../../engine/state';
+import { replaying, state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
 import { commands, hosts, isIP } from './commands';
+import { showCommand } from '../../engine/show';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const prompt = () => `<span class="h">${hosts[state.host].u}@${state.host}:</span>~$`;
 const FREE = ['help', 'clear', 'history', 'echo'];
@@ -61,12 +64,15 @@ function runCommand(raw: string) {
             : 'Typos cost nothing. Press Hint if you are stuck.',
     );
   }
-  let text = commands[name](words);
+  const printed = commands[name](words);
+  let text = printed;
   if (target) {
     writeFile(name, target, text);
     text = '';
   }
   state.text = text;
+  state.args = words;
+  state.printed = printed;
   if (text) output(escapeHtml(text));
 }
 
@@ -96,6 +102,9 @@ const networking: Game = {
   crop: '590 0 460 460',
   wideCrop: '380 30 700 430',
   scene,
+  words,
+  wordsAt,
+  drawings,
   forget: { 1: ['manual'], 4: ['reached'] },
   newState: (c) => ({ nodes: {}, host: 'desk', world: c.world() }),
   prompt,
@@ -119,6 +128,14 @@ const networking: Game = {
       if (problem.t) tip(problem.t);
       return;
     }
+    if (!replaying)
+      showCommand({
+        name: state.command,
+        args: state.args,
+        from: [],
+        events: [],
+        text: state.printed,
+      });
     if (!FREE.includes(state.command) && !spendTurn()) return;
     const task: Task = state.task;
     if (task.check()) passTask();

@@ -15,7 +15,7 @@ const shorten = (text: string, length: number) =>
 
 /** Draws one row of file cards: what changed, or what is ready to save. */
 function cards(title: string, files: string[], y: number, colour: string) {
-  const left = wideScreen.matches ? 190 : 160;
+  const left = wideScreen.matches ? 190 : 178;
   let x = left;
   const boxes = files.slice(0, wideScreen.matches ? 3 : 2).map((name) => {
     const width = 26 + name.length * 13;
@@ -41,10 +41,12 @@ export function scene() {
 
   const branches = [...new Set(repo.order.map((id) => repo.commits[id].branch))];
   const laneOf = (branch: string) => Math.max(0, branches.indexOf(branch));
-  const rows = Math.floor((height - 120) / rowHeight);
+  // On a wide screen, the bottom belongs to the drawings of the commands.
+  const bottom = wideScreen.matches ? 150 : 32;
+  const rows = Math.floor((height - 88 - bottom) / rowHeight);
   const shown = repo.order.slice(-rows);
   const x = (id: string) => 50 + laneOf(repo.commits[id].branch) * 42;
-  const y = (id: string) => height - 32 - shown.indexOf(id) * rowHeight;
+  const y = (id: string) => height - bottom - shown.indexOf(id) * rowHeight;
   const textX = 50 + branches.length * 42;
 
   const lines = shown.flatMap((id) =>

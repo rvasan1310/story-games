@@ -4,7 +4,7 @@
  * runShell() calls showCommand() after every command, in games that have `showsCommands: true`.
  * Each command has one drawing below. A command without a drawing shows nothing.
  */
-import { byId, calmMotion, escapeHtml } from './dom';
+import { byId, calmMotion, escapeHtml, wideScreen } from './dom';
 import type { Draw, Shown } from '../types';
 import { game, state } from './state';
 
@@ -233,23 +233,33 @@ const drawings: Record<string, Draw> = {
 
   pipe(_, { stages }) {
     const count = (text: string) => (text ? text.split('\n').length : 0);
-    const result = stages[stages.length - 1].text.split('\n').slice(0, 3);
+    const end = stages[stages.length - 1].text;
+    const result = end ? end.split('\n').slice(0, 3) : [];
     return [
       `The ${b('|')} hands what comes out of one command to the next one.`,
       `<div class="pipe">${stages
         .map(
           ({ words, text }: { words: string[]; text: string }, i: number) =>
-            `<span class="node arrives" style="--i:${i}">${escapeHtml(words.join(' '))}</span><small>${count(text)} line${count(text) === 1 ? '' : 's'}</small>`,
+            `<span class="node arrives" style="--i:${i}">${escapeHtml(words.join(' '))}</span>${text ? `<small>${count(text)} line${count(text) === 1 ? '' : 's'}</small>` : ''}`,
         )
         .join(
           arrow,
-        )}</div><div class="page wide">${result.map((line: string) => `<i class="hit">${escapeHtml(line) || ' '}</i>`).join('')}</div>`,
+        )}</div>${result.length ? `<div class="page wide">${result.map((line: string) => `<i class="hit">${escapeHtml(line) || ' '}</i>`).join('')}</div>` : ''}`,
     ];
   },
 };
 
 export const lock = (open: boolean) =>
   `<g class="lock ${open ? 'open' : ''}"><path d="M14 28v-5a6 6 0 0 1 12 0v5" fill="none" stroke="var(--mid)" stroke-width="3"/><rect x="11" y="27" width="18" height="13" rx="2" fill="var(--mid)"/></g>`;
+
+/** Three boxes for chmod with numbers: [who, number, what it means]. */
+export const openLetters = (parts: string[][]) =>
+  `<div class="row">${parts
+    .map(
+      ([who, number, means]) =>
+        `<span class="named"><small>${who}</small><span class="letters"><span class="new">${number}</span></span><small>${means}</small></span>`,
+    )
+    .join('')}</div>`;
 
 export function showCommand(shown: Shown) {
   const all = { ...drawings, ...game.drawings };
@@ -260,7 +270,14 @@ export function showCommand(shown: Shown) {
     shown.events.find(([event]) => all[event]) ||
     (shown.name === 'cat' && shown.events.find(([event]) => event === 'read')) ||
     [];
-  const drawing = key && all[key === 'read' ? 'cat' : key]?.(shown, data);
+  // A command that sends no event can still have a drawing. Its name then starts with a $ sign.
+  const own = shown.text !== undefined && all[`$${shown.name}`];
+  const event = key === 'read' ? 'cat' : key;
+  const drawing = event
+    ? all[event]?.(shown, data) || drawings[event]?.(shown, data)
+    : own
+      ? own(shown, {})
+      : undefined;
   if (!drawing) return;
   openPanel(...drawing);
 }
@@ -270,13 +287,18 @@ export function openPanel(says: string, picture: string) {
   leaving?.cancel();
   byId('show').innerHTML = `<p>${says}</p>${picture}`;
   byId('show').hidden = false;
+  byId('show').onclick = hideCommand;
+  clearTimeout(leavesSoon);
+  if (game.briefDrawings && !wideScreen.matches) leavesSoon = setTimeout(hideCommand, 7000);
   walk();
 }
 
+let leavesSoon: ReturnType<typeof setTimeout> | undefined;
 /** The fade-out that is running now, if there is one. */
 let leaving: Animation | undefined;
 
 export function hideCommand() {
+  clearTimeout(leavesSoon);
   const panel = byId('show') as HTMLElement;
   const clear = () => {
     panel.hidden = true;

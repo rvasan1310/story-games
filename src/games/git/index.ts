@@ -7,6 +7,8 @@ import type { Game, Task } from '../../types';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const asFiles = (texts: Snapshot) =>
   Object.fromEntries(Object.entries(texts).map(([name, text]) => [name, file(text, 'you')]));
@@ -49,6 +51,11 @@ const game: Game = {
   crop: '530 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  briefDrawings: true,
+  drawings,
   forget: { 1: ['told'], 2: ['ida'], 3: ['believe'], 4: ['midnight', 'stood'] },
   newState(c) {
     const repo = c.past?.() || null;

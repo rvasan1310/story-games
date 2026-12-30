@@ -554,7 +554,7 @@ export function runShell(raw: string, filledIn = raw) {
   state.tips.forEach(tip);
   if (game.showsCommands && !replaying) {
     if (worked && stages.length > 1) state.events.push(['pipe', { stages }]);
-    drawCommand(last, from);
+    drawCommand(last, from, worked ? text : null);
   }
   for (const [name, data] of state.events) {
     if (state.over || state.choice) break;
@@ -586,7 +586,7 @@ export function runShell(raw: string, filledIn = raw) {
 }
 
 /** Gives the panel over the picture what it needs, see show.ts. */
-function drawCommand([name, ...args]: string[], from: string[]) {
+function drawCommand([name, ...args]: string[], from: string[], text: string | null) {
   /** The rooms that the player knows about, so that the map does not spoil anything. */
   const rooms = (path: string[]) => {
     const here = find('/' + path.join('/')).n?.d || {};
@@ -600,7 +600,7 @@ function drawCommand([name, ...args]: string[], from: string[]) {
       key,
       key === 'ls' ? state.drawn : key === 'cd' ? { rooms } : data,
     ]);
-  showCommand({ name, args, from, events });
+  showCommand({ name, args, from, events, text: text ?? undefined });
 }
 
 /* ---------- used by every game that has a terminal ---------- */

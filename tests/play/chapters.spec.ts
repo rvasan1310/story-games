@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { answer, openGame } from './helpers';
 
 test('players can see how many chapters there are @phone', async ({ page }) => {
   await page.goto('/');
@@ -105,9 +106,25 @@ test('Python names what you just did, shows what it remembers, and lists the wor
   await expect(page.locator('#out .word').nth(1)).toContainText('New word: variable');
   await expect(page.locator('#show')).toContainText('name string');
   await expect(page.locator('#show')).toContainText('"Sam"');
-  // Other games have no word list.
+  // Every game has a word list. Ideas have an example, and code also says what it shows.
   await page.click('#back');
   await page.click('#tohub');
   await page.click('[data-k="sql"]');
-  await expect(page.locator('#words')).toBeHidden();
+  await page.click('#wordlist summary:text("primary key")');
+  await expect(page.locator('#wordlist details[open]')).toContainText('Example:');
+});
+
+test('in Git, the drawing gives way to the history on a phone, and a tap closes it @phone', async ({
+  page,
+}) => {
+  await openGame(page, 'git');
+  await page.click('[data-c="1"]');
+  await answer(page, 'git init');
+  await expect(page.locator('#show')).toBeVisible();
+  await page.click('#show');
+  await expect(page.locator('#show')).toBeHidden();
+  await answer(page, 'git status');
+  await expect(page.locator('#show')).toBeVisible();
+  await page.waitForTimeout(7600);
+  await expect(page.locator('#show')).toBeVisible({ visible: page.viewportSize()!.width > 899 });
 });

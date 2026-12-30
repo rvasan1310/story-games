@@ -16,6 +16,8 @@ import { chapters, glossary } from './chapters';
 import { commands } from './commands';
 import { review } from './review';
 import { fillIn, runScript, useRunFile } from './script';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 /** Runs ./name from inside a loop or a script. */
 function runFile(path: string, args: string[]): string {
@@ -61,6 +63,10 @@ const game: Game = {
   crop: '520 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 1: ['honest'], 2: ['lena'], 3: ['wall'], 4: ['june'] },
   newState: (c) => ({
     ...shellState({ d: { [c.cwd[0]]: { d: c.files() } } }, c.cwd, 'halcyon'),

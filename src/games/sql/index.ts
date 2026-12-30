@@ -2,7 +2,7 @@
 import { escapeHtml } from '../../engine/dom';
 import { output, print, tip } from '../../engine/print';
 import { compare, drawTable, loadSql, newDatabase, query } from '../../engine/sql';
-import { state } from '../../engine/state';
+import { replaying, state } from '../../engine/state';
 import { finish, passTask, spendTurn } from '../../engine/story';
 import type { Game } from '../../types';
 import { poster, scene } from './art';
@@ -10,6 +10,9 @@ import { chapters, glossary } from './chapters';
 import { explain, isForbidden } from './help';
 import { hotel } from './hotel';
 import { review } from './review';
+import { drawQuery } from './drawings';
+import { openPanel } from '../../engine/show';
+import { words, wordsAt } from './words';
 
 const TABLES = '<code>rooms</code>, <code>guests</code>, <code>stays</code> and <code>staff</code>';
 
@@ -88,6 +91,8 @@ const game: Game = {
   crop: '540 0 460 460',
   wideCrop: '440 0 660 460',
   scene,
+  words,
+  wordsAt,
   forget: { 1: ['key', 'rang'], 2: ['asked'], 3: ['met'] },
   prepare: loadSql,
   review,
@@ -122,6 +127,8 @@ const game: Game = {
       tip(explain(problem.message, TABLES) + ' Mistakes cost no time.');
       return;
     }
+    const drawing = !replaying && drawQuery(state.db, sql, table);
+    if (drawing) openPanel(...drawing);
     if (table.columns.length) output(escapeHtml(drawTable(table)));
     else if (/^\s*select/i.test(sql)) output('(no rows)');
     else output(`${state.db.getRowsModified()} row(s) changed`);

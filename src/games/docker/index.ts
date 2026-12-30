@@ -7,6 +7,8 @@ import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { docker } from './engine';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const game: Game = {
   id: 'docker',
@@ -37,6 +39,10 @@ const game: Game = {
   crop: '540 40 440 400',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 4: ['mailed'] },
   newState: (c) => ({
     ...shellState({ d: { [c.cwd[0]]: { d: c.files() } } }, c.cwd, 'circus'),

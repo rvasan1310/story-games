@@ -15,6 +15,7 @@ import { state } from '../../engine/state';
 import { poster, scene } from './art';
 import { chapters, orin } from './chapters';
 import { review } from './review';
+import { words, wordsAt } from './words';
 
 const linux: Game = {
   id: 'linux',
@@ -62,6 +63,8 @@ const linux: Game = {
   crop: '600 0 460 460',
   wideCrop: '270 40 800 330',
   scene,
+  words,
+  wordsAt,
   forget: { 1: ['radio'], 2: ['ghost'], 4: ['vale'] },
   newState: (c, n) => ({
     ...shellState(folder({ ship: folder(c.files()) }), ['ship', ...c.cwd], 'halcyon'),

@@ -169,6 +169,8 @@ export interface Game {
   showMiddle?: boolean;
   /** Draws what each command does, over the picture. See engine/show.ts. */
   showsCommands?: boolean;
+  /** On a phone, the drawing leaves after a while, because the picture behind it is needed. */
+  briefDrawings?: boolean;
   /** Drawings for the game's own commands, next to the ones in engine/show.ts. */
   drawings?: Record<string, Draw>;
   crop: string;
@@ -183,6 +185,8 @@ export interface Game {
   /** Facts carried between chapters that must be forgotten when a chapter restarts. */
   /** The words that the story explains: [what it means, why it matters]. See word() in print.ts. */
   words?: Words;
+  /** Shows words right after a goal or a command. A story can also call word() itself. */
+  wordsAt?: WordsAt;
   /** Called with what the player's code did, so that the picture can show it. */
   onRun?(result: any): void;
   forget?: Record<number, string[]>;
@@ -214,9 +218,13 @@ export interface Shown {
   args: string[];
   from: string[];
   events: [string, any][];
+  /** What the command printed. */
+  text?: string;
 }
 /** Gives back [what it says, what it looks like], or nothing. `data` came with the event. */
 export type Draw = (shown: Shown, data: any) => [says: string, picture: string] | undefined;
 
 /** The word, what it means, why it matters, a tiny example, and what the example shows. */
 export type Words = Record<string, [means: string, why: string, code: string, shows: string]>;
+/** When a word appears: { chapter: { 'the goal, or the name of the command': ['word'] } } */
+export type WordsAt = Record<number, Record<string, string[]>>;

@@ -8,6 +8,8 @@ import { aws } from './account';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const game: Game = {
   id: 'cloud',
@@ -38,6 +40,10 @@ const game: Game = {
   crop: '540 120 460 340',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 1: ['wall'], 2: ['told'], 3: ['when'], 4: ['wrote'] },
   newState: (c) => ({
     ...shellState({ d: { [c.cwd[0]]: { d: c.files() } } }, c.cwd, 'bakery'),

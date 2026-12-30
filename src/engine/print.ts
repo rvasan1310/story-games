@@ -40,11 +40,21 @@ export const speaker =
 export const chip = (...names: string[]) =>
   names.forEach((name) => state.chips.includes(name) || state.chips.push(name));
 
+/** Shows the words that belong to a goal or a command, the first time in each chapter. */
+export function wordsFor(key: string) {
+  if (state.explained?.includes(key)) return;
+  const names = game.wordsAt?.[state.chapter]?.[key];
+  if (!names) return;
+  state.explained = [...(state.explained || []), key];
+  word(...names);
+}
+
 /** Marks glossary entries as learned and adds buttons for the ones you can type. */
 export const learn = (...names: string[]) =>
   names.forEach((name) => {
     if (name !== './file' && !game.concepts?.includes(name)) chip(name);
     if (!replaying && !save.cmds.includes(name)) save.cmds.push(name);
+    wordsFor(name);
   });
 
 /** A full meter. One turn uses one point, so this is how many turns a chapter has at the start. */

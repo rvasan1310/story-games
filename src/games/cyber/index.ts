@@ -16,6 +16,8 @@ import type { Game, Task } from '../../types';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const ACCOUNTS = ['priya', 'marlo', 'vet', 'finch', 'you'];
 
@@ -77,6 +79,10 @@ const game: Game = {
   crop: '540 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 1: ['kind'], 2: ['octopus'], 3: ['twoStep'], 4: ['photo', 'checked'] },
   newState: (c) => ({
     ...shellState({ d: { desk: { d: c.files() } } }, c.cwd, 'larkspur'),

@@ -10,7 +10,17 @@ import { why } from '../games/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
 import { beep } from './music';
-import { changeMeter, checkpoint, FULL_METER, learn, meterLeft, output, say, tip } from './print';
+import {
+  changeMeter,
+  checkpoint,
+  FULL_METER,
+  learn,
+  meterLeft,
+  output,
+  say,
+  tip,
+  wordsFor,
+} from './print';
 import {
   carriedIn,
   game,
@@ -61,6 +71,7 @@ export function passTask(result?: any) {
   state.task = null;
   state.step++;
   if (task.learn) learn(...([] as string[]).concat(task.learn));
+  wordsFor(task.goal);
   task.onPass?.(result);
   if (!state.over) nextStep();
 }

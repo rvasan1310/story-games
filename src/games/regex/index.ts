@@ -1,13 +1,16 @@
 /** The Room of Lost Letters: the regex game. */
 import { escapeHtml } from '../../engine/text';
 import { output, print, tip } from '../../engine/print';
-import { state } from '../../engine/state';
+import { replaying, state } from '../../engine/state';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
 import { compare, compile, light, readTray, search } from './search';
+import { openPanel } from '../../engine/show';
+import { drawSearch, drawSwap } from './drawings';
+import { words, wordsAt } from './words';
 
 /** Something extra to say about this exact mistake, if the chapter has it. */
 const slip = (task: Task, typed: string) =>
@@ -19,6 +22,7 @@ function judgeSearch(task: Task, typed: string): true | string {
   const tray = readTray(task.tray!);
   const hits = search(pattern, tray.lines);
   output(light(tray.lines, hits));
+  if (!replaying) openPanel(...drawSearch(pattern.source, hits.length));
   const verdict = compare(hits, tray.wanted);
   if (verdict !== true) return `${verdict} ${slip(task, typed) || ''}`;
   if (task.groups && hits[0].groups.length !== task.groups)
@@ -44,6 +48,8 @@ function judgeSearch(task: Task, typed: string): true | string {
 function judgeSwap(task: Task, typed: string): true | string {
   const lines = task.tray!.map((line: string) => line.replace(new RegExp(task.swap!, 'g'), typed));
   output(escapeHtml(lines.join('\n')));
+  const groups = new RegExp(task.swap!).exec(task.tray![0]);
+  if (!replaying) openPanel(...drawSwap(typed, groups?.slice(1) || []));
   if (lines.join() === task.result!.join()) return true;
   return (
     slip(task, typed) ||
@@ -79,6 +85,8 @@ const game: Game = {
   crop: '564 30 440 400',
   wideCrop: '440 0 660 460',
   scene,
+  words,
+  wordsAt,
   forget: { 2: ['rode'], 3: ['other'], 4: ['pell'] },
   /** Quick buttons are signs, not words, so they are typed without spaces around them. */
   tightChips: true,

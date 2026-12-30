@@ -7,6 +7,8 @@ import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { alarmTools, textTools } from './commands';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const game: Game = {
   id: 'cyber2',
@@ -55,6 +57,10 @@ const game: Game = {
   crop: '560 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 1: ['locked', 'watched'], 2: ['hand'], 3: ['admiral'], 4: ['camera'] },
   newState: (c) => ({
     ...shellState({ d: { [c.cwd[0]]: c.files() } }, c.cwd, 'larkspur'),

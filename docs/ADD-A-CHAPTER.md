@@ -103,3 +103,15 @@ It has four parts, in this order: `python` (the basics), `python2` (real program
   answer.
 - **Our Python** is `src/engine/python.ts`. If you need something new in it, add a small program to
   `tests/unit/python-answers.json` with `real-python.py`. It writes down what real Python does, and `npm test` compares.
+
+## Words and drawings
+
+Every game explains its words, and shows what each command does.
+
+- **Words** are in `src/games/<game>/words.ts`. Each one says what it means, why it matters, and has a short example.
+  `wordsAt` says when it appears: right after that goal.
+- **Drawings** are in `src/games/<game>/drawings.ts`. `$ping` is the drawing for the command `ping`. It gives back a
+  sentence and a picture. The pieces to build the picture from are in `src/engine/draw.ts`.
+
+`npm test` checks that every word belongs to a real goal, and `tests/play/show.spec.ts` plays every chapter and checks
+that every command has a drawing.

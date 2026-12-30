@@ -7,6 +7,8 @@ import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { commands } from './commands';
 import { review } from './review';
+import { drawings } from './drawings';
+import { words, wordsAt } from './words';
 
 const game: Game = {
   id: 'net2',
@@ -57,6 +59,10 @@ const game: Game = {
   crop: '540 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
+  words,
+  wordsAt,
+  showsCommands: true,
+  drawings,
   forget: { 1: ['honest'], 2: ['wall'], 3: ['boy'], 4: ['dumplings'] },
   newState: (c) => ({
     ...shellState({ d: { [c.cwd[0]]: { d: c.files() } } }, c.cwd, 'island'),

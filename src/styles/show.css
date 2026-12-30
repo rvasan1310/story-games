@@ -211,8 +211,9 @@
   font-weight: 700;
 }
 #show .letters span {
-  width: 32px;
-  padding: 3px 0;
+  box-sizing: border-box;
+  min-width: 32px;
+  padding: 3px 5px;
   text-align: center;
   background: var(--deep);
   border-radius: 6px;
@@ -332,6 +333,45 @@
   }
 }
 
+#show .wraps {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+#show .row + .row {
+  margin-top: 8px;
+}
+
+/* A pattern or a query, piece by piece */
+#show .pieces {
+  display: grid;
+  grid-template-columns: fit-content(50%) 1fr;
+  gap: 4px 10px;
+  align-items: center;
+}
+#show .pieces.many {
+  grid-template-columns: auto 1fr auto 1fr;
+}
+@media (max-width: 899px) {
+  #show .pieces {
+    gap: 2px 8px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
+#show .pieces .node {
+  justify-self: start;
+  padding: 1px 7px;
+}
+
+/* Docker: something inside a box */
+#show .crate {
+  display: block;
+  padding: 7px 10px;
+  background: var(--deep);
+  border: 3px double var(--glow);
+  border-radius: 4px;
+}
+
 /* The network and the logs in The Inspector */
 #show .doors {
   display: grid;
@@ -340,6 +380,7 @@
   gap: 5px;
 }
 #show .door {
+  width: 16px;
   height: 24px;
   background: var(--mid);
   border-radius: 3px 3px 0 0;
