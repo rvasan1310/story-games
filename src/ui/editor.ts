@@ -25,6 +25,7 @@ export function drawEditor() {
   const vim = editor.program === 'vim';
   byId('edit').className = editor.program;
   byId('ename').textContent = `${vim ? 'vim' : 'GNU nano'}   ${editor.name}`;
+  byId('egoal').textContent = state.task?.goal || '';
   box().value = editor.text;
   byId('ehelp').hidden = true;
   setMode(vim ? 'normal' : 'insert');

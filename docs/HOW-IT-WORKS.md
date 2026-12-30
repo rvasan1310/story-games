@@ -85,15 +85,16 @@ steps. Moving it to `steps` would be a very good advanced project.
 
 ## What is real and what is not
 
-|                                                |                                                                                                           |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| SQL                                            | Real SQLite                                                                                               |
-| Python                                         | Our own small version. The tests compare it with real Python 3                                            |
-| Git                                            | Our own small version. The tests run the same commands in real Git                                        |
-| Hashes                                         | Real SHA-256                                                                                              |
-| `cut`, `sort` and `uniq` in The Night Shift    | Our own. The tests compare them with real Linux                                                           |
-| Permissions, loops and scripts in First Winter | Our own. The tests compare them with real `chmod` and `bash`                                              |
-| Regex                                          | Real. The browser's own regex engine, on one line of text at a time                                       |
-| Docker                                         | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile |
-| Cloud                                          | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected            |
-| Linux, networking, security tools              | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                       |
+|                                                |                                                                                                                                                 |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| SQL                                            | Real SQLite                                                                                                                                     |
+| Python                                         | Our own small version. The tests compare it with real Python 3                                                                                  |
+| Git                                            | Our own small version. The tests run the same commands in real Git                                                                              |
+| Hashes                                         | Real SHA-256                                                                                                                                    |
+| `cut`, `sort` and `uniq` in The Night Shift    | Our own. The tests compare them with real Linux                                                                                                 |
+| Permissions, loops and scripts in First Winter | Our own. The tests compare them with real `chmod` and `bash`                                                                                    |
+| The whole terminal in Linux part 3 and 4       | Our own small bash, in `src/engine/bash`. `tests/unit/real-bash.py` runs hundreds of lines in the real bash, and the tests compare every answer |
+| Regex                                          | Real. The browser's own regex engine, on one line of text at a time                                                                             |
+| Docker                                         | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile                                       |
+| Cloud                                          | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected                                                  |
+| Linux, networking, security tools              | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                                                             |

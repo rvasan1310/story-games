@@ -190,3 +190,28 @@
   --ink: #fbf4ff;
   --soft: #d5c9e6;
 }
+
+/* Under a frozen lake, with one lamp on. */
+.thaw {
+  --alarm: #ff8f7d;
+  --bg: #0b2a33;
+  --deep: #061c23;
+  --mid: #17434f;
+  --lit: #3b7f8f;
+  --glow: #ffc861;
+  --ink: #e6f4f5;
+  --soft: #a5c8cf;
+}
+
+/* The first green after a long winter. */
+.meadow {
+  color-scheme: light;
+  --alarm: #b3261e;
+  --bg: #f3f5e3;
+  --deep: #e0e8c6;
+  --mid: #bccf97;
+  --lit: #7f9f5a;
+  --glow: #8a3f06;
+  --ink: #1f2a16;
+  --soft: #4c5c3a;
+}

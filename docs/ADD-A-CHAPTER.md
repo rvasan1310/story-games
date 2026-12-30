@@ -41,6 +41,13 @@ A chapter is one entry in a game's `chapters.ts`. This is a complete, very small
 
 The dashboard shows every chapter in the file, so a sixth one appears by itself.
 
+## Linux part 3 and 4 are a little different
+
+They have a real small bash under them, so a chapter has `computer()` and not `files`: it gives back every file
+on the computer, and its programs, services and disks. Look at `src/games/linux3/computer.ts`.
+A task is written with `task(goal, hint, learn, check, onPass)`. Let `check` look at **what happened** on the
+computer, and not at what was typed. Then every way that works in real life works here too.
+
 ## Rules that keep it working
 
 - **Every path must end in `finish('...')`.**

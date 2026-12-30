@@ -20,6 +20,8 @@ export async function openGame(page: Page, id: string) {
 
 /** Types an answer into whichever input the game uses. */
 export async function answer(page: Page, text: string) {
+  // Something is running, for example top. The buttons stop it.
+  if (/^(\^[CZ]|q)$/.test(text)) return page.click(`#chips button:text-is("${text}")`);
   await expect(page.locator('#foot')).toBeVisible();
   if (await page.isVisible('#cf')) {
     await page.fill('#code', text);
@@ -28,11 +30,33 @@ export async function answer(page: Page, text: string) {
     await page.fill('#in', text);
     await page.press('#in', 'Enter');
   }
+  if (await page.isVisible('#edit')) await useEditor(page);
+}
+
+/** Copies the file from the hint into nano or vim, saves it and closes the editor. */
+async function useEditor(page: Page) {
+  const press = (name: string) => page.click(`#ekeys button:text-is("${name}")`);
+  const vim = (await page.locator('#edit.vim').count()) > 0;
+  await press('Hint');
+  const text = await page.locator('#ehelp pre').innerText();
+  if (vim) await page.keyboard.press('i');
+  await page.fill('#etext', text);
+  if (vim) {
+    await page.keyboard.press('Escape');
+    await press(':wq');
+  } else {
+    await press('^X Exit');
+    await press('Y  Yes');
+  }
+  await expect(page.locator('#edit')).toBeHidden();
 }
 
 /** Reads the answers out of the hint, the way a stuck player would. */
 async function answersFromHint(page: Page): Promise<string[]> {
   await page.click('#hint');
+  // In the bash games, everything in the hint is a line to type.
+  if (await page.locator('#app.bash').count())
+    return page.locator('#out .tip').last().locator('code').allInnerTexts();
   if (await page.isVisible('#cf')) {
     await page.click('#hint');
     return [await page.locator('#out .answer').last().innerText()];

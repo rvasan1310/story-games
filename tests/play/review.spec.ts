@@ -6,6 +6,8 @@ import { review as cyber3 } from '../../src/games/cyber3/review';
 import { review as docker } from '../../src/games/docker/review';
 import { review as git } from '../../src/games/git/review';
 import { review as linux2 } from '../../src/games/linux2/review';
+import { review as linux3 } from '../../src/games/linux3/review';
+import { review as linux4 } from '../../src/games/linux4/review';
 import { review as linux } from '../../src/games/linux/review';
 import { review as python2 } from '../../src/games/python2/review';
 import { review as python4 } from '../../src/games/python4/review';
@@ -28,6 +30,8 @@ const reviews = {
   cyber3,
   net2,
   linux2,
+  linux3,
+  linux4,
   cloud,
   docker,
   regex,

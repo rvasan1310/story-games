@@ -4,20 +4,22 @@ Story games that teach real tech skills. Play them at [typethestory.com](https:/
 
 Nine browser games, and a part 2 for three of them. Each one has five chapters, choices that matter, several endings and its own music.
 
-| Learn | Story |
-| --- | --- |
-| Linux | **Wake up, Pod 7**: escape a dying spaceship from its last working terminal |
-| Python | **Pip and the Storm**: relight a lighthouse with a robot that only understands Python |
-| Networking | **The City Goes Dark**: get a hospital back online at 2 a.m. |
-| Git | **One Night, Twice**: save, split and rewind a night that keeps changing |
-| SQL | **The Guest in 313**: find out who is staying in a room that does not exist |
-| Cybersecurity | **Something Is Loose**: stop an attack on a zoo before the gates open |
-| Cybersecurity, part 2 | **The Night Shift**: sort real alarms from false ones and follow a thief through the logs |
-| Networking, part 2 | **Ten Thousand Phones**: keep a festival online with DHCP, subnets and NAT |
-| Linux, part 2 | **First Winter**: permissions, `sudo`, services, scripts and schedules on a frozen planet |
-| Cloud | **The Lemon Cake Incident**: move a famous bakery to AWS before the laptop burns down |
-| Docker | **The Elephant in the Box**: pack a small circus into boxes that run on any computer |
-| Regex | **The Room of Lost Letters**: search four million letters for one person, with patterns that really run |
+| Learn                 | Story                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Linux                 | **Wake up, Pod 7**: escape a dying spaceship from its last working terminal                                  |
+| Python                | **Pip and the Storm**: relight a lighthouse with a robot that only understands Python                        |
+| Networking            | **The City Goes Dark**: get a hospital back online at 2 a.m.                                                 |
+| Git                   | **One Night, Twice**: save, split and rewind a night that keeps changing                                     |
+| SQL                   | **The Guest in 313**: find out who is staying in a room that does not exist                                  |
+| Cybersecurity         | **Something Is Loose**: stop an attack on a zoo before the gates open                                        |
+| Cybersecurity, part 2 | **The Night Shift**: sort real alarms from false ones and follow a thief through the logs                    |
+| Networking, part 2    | **Ten Thousand Phones**: keep a festival online with DHCP, subnets and NAT                                   |
+| Linux, part 2         | **First Winter**: permissions, `sudo`, services, scripts and schedules on a frozen planet                    |
+| Linux, part 3         | **The Station Under the Ice**: files, manuals, `nano`, `vim`, `grep`, `sed`, `awk`, variables and errors     |
+| Linux, part 4         | **The Line to the Valley**: slow computers, full disks, `apt`, `tar`, `ssh`, `rsync` and scripts that decide |
+| Cloud                 | **The Lemon Cake Incident**: move a famous bakery to AWS before the laptop burns down                        |
+| Docker                | **The Elephant in the Box**: pack a small circus into boxes that run on any computer                         |
+| Regex                 | **The Room of Lost Letters**: search four million letters for one person, with patterns that really run      |
 
 Every game also has a **Review** quiz on everything you have learned so far.
 
@@ -36,14 +38,14 @@ Leave `npm run dev` running. When you save a file, the page updates by itself. P
 
 ## The other commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run check` | TypeScript looks for mistakes without running anything |
-| `npm test` | Quick tests: is our Python like real Python, and our Git like real Git? |
+| Command             | What it does                                                            |
+| ------------------- | ----------------------------------------------------------------------- |
+| `npm run check`     | TypeScript looks for mistakes without running anything                  |
+| `npm test`          | Quick tests: is our Python like real Python, and our Git like real Git? |
 | `npm run test:play` | Plays every game to every ending in a real browser. Takes a few minutes |
-| `npm run build` | Makes the finished site in the `dist` folder |
-| `npm run preview` | Shows you that finished site |
-| `npm run format` | Tidies up the code |
+| `npm run build`     | Makes the finished site in the `dist` folder                            |
+| `npm run preview`   | Shows you that finished site                                            |
+| `npm run format`    | Tidies up the code                                                      |
 
 Before your first `npm run test:play`, run `npx playwright install chromium`.
 

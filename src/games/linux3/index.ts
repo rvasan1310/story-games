@@ -4,6 +4,8 @@ import type { Game } from '../../types';
 import { poster, scene } from './art';
 import { chapters, concepts, glossary } from './chapters';
 import { review } from './review';
+import { arrow, b } from '../../engine/show';
+import { node, page, row, rowsOf, shut } from '../../engine/draw';
 import { words, wordsAt } from './words';
 
 const game: Game = {
@@ -34,6 +36,23 @@ const game: Game = {
   scene,
   words,
   wordsAt,
+  drawings: {
+    ...bashGame.drawings,
+    $beacon: ({ text }) => [`Asks the beacon how it is.`, page(rowsOf(text))],
+    $tune({ args: [channel], text }) {
+      if (channel === 'all')
+        return [`Tries every channel, one after the other.`, page(rowsOf(text), () => true)];
+      const heard = !!text?.trim();
+      return [
+        `Turns the dial to channel ${b(channel || '?')}. ${heard ? 'Somebody is there.' : 'Nobody answers.'}`,
+        row(
+          node('you'),
+          heard ? arrow : shut,
+          node(`channel ${channel || '?'}`, heard ? 'here arrives' : 'stopped'),
+        ),
+      ];
+    },
+  },
   forget: { 1: ['letter'], 2: ['paper'], 5: ['careful'] },
 };
 export default game;

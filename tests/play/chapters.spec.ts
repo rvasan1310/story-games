@@ -4,7 +4,7 @@ import { answer, openGame } from './helpers';
 test('players can see how many chapters there are @phone', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-k="sql"] .parts')).toHaveText('5 chapters');
-  await expect(page.locator('[data-k="linux"] .parts')).toHaveText('2 parts, 10 chapters');
+  await expect(page.locator('[data-k="linux"] .parts')).toHaveText('4 parts, 20 chapters');
   await expect(page.locator('[data-k="cyber"] .parts')).toHaveText('3 parts, 15 chapters');
   await expect(page.locator('[data-k="python"] .parts')).toHaveText('4 parts, 20 chapters');
   await page.click('[data-k="linux"]');

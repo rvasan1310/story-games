@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import { openGame, playChapter } from './helpers';
 
 /** Everything that the player types shows what it does, in every chapter of these games. */
-const GAMES = 'linux,linux2,net,net2,git,sql,cyber,cyber2,cyber3,cloud,docker,regex'.split(',');
+const GAMES =
+  'linux,linux2,linux3,linux4,net,net2,git,sql,cyber,cyber2,cyber3,cloud,docker,regex'.split(',');
 /** These end their chapter, so the ending takes the place of the drawing. */
 const LAST = ['./plan.sh'];
 /** The start of commands that need no drawing, because they show nothing new. */
@@ -20,7 +21,7 @@ for (const game of GAMES)
       const panel = document.getElementById('show')!;
       const seen: [string, string, boolean][] = ((window as any).seen = []);
       const typed: string[] = ((window as any).typed = []);
-      const clean = (line: Element) => line.textContent!.replace(/^\S*?:?~\S*\$ /, '');
+      const clean = (line: Element) => line.textContent!.replace(/^\S*\$ /, '');
       new MutationObserver((changes) => {
         for (const change of changes)
           for (const el of change.addedNodes)

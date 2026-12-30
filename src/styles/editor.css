@@ -3,8 +3,8 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
 }
 #edit[hidden] {
@@ -17,6 +17,17 @@
   background: var(--ink);
   font-weight: 700;
 }
+/* On a wide screen it only covers the story, and the picture stays. */
+@media (min-width: 900px) {
+  main {
+    position: relative;
+  }
+}
+#egoal {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--deep);
+}
 #ehelp {
   padding: 10px 16px;
   background: var(--mid);
@@ -27,6 +38,7 @@
   white-space: pre-wrap;
 }
 #etext {
+  flex: 1;
   width: 100%;
   min-height: 0;
   padding: 12px 16px;

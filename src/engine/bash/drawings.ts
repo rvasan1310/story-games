@@ -375,7 +375,7 @@ export const bashDrawings: Record<string, Draw> = {
 
   /* ---------- programs ---------- */
   $top: () => [
-    `Closes ${b('top')}. It showed the programs that work the hardest, again and again.`,
+    `Shows the programs that work the hardest, and looks again every few seconds.`,
     cards(
       state.procs.map((p: any) => `${p.command.split(' ')[0].split('/').pop()} ${p.cpu}%`),
       4,
@@ -414,6 +414,14 @@ export const bashDrawings: Record<string, Draw> = {
   $pgrep: ({ args, text }) => [
     `Finds the numbers of the programs called ${b(args.at(-1)!)}.`,
     cards(rowsOf(text)),
+  ],
+  '$&': () => [
+    `Starts it <b>behind</b> your terminal. You can go on typing right away.`,
+    row(node(state.jobs.at(-1)?.command || 'it', 'here'), arrow, node('your prompt', 'arrives')),
+  ],
+  '$your own': ({ args, text }) => [
+    `Runs your own command. ${b('$1')} is ${b(args[0] || 'empty')} now.`,
+    page(rowsOf(text), () => true),
   ],
   $jobs: ({ text }) => [
     `Shows what you started here, and what it is doing now.`,

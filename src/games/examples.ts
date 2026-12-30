@@ -225,6 +225,527 @@ export const examples: Record<string, Record<string, Example>> = {
       'You decide what somebody may do. If their account is stolen, the thief gets very little.',
     ],
   },
+  linux3: {
+    pwd: [
+      'pwd',
+      'Prints /home/sam/photos, if that is where you are.',
+      'You opened a new window, and do not know where you are.',
+    ],
+    'absolute path': [
+      'cat /etc/hostname',
+      'The / at the start means: begin at the top. It works from every folder.',
+      'You write a path into a script or a settings file.',
+    ],
+    'ls -a': [
+      'ls -a',
+      'Shows .bashrc and .ssh too, not only the normal files.',
+      'Somebody says that there is a settings file, and you cannot see it.',
+    ],
+    'mkdir -p': [
+      'mkdir -p work/2027/january',
+      'Makes all three folders, also if work was not there yet.',
+      'You start a new project with a few folders in it.',
+    ],
+    '*': [
+      'ls *.pdf',
+      'Shows every name that ends in .pdf.',
+      'You want to do the same thing with many files.',
+    ],
+    cp: [
+      'cp cv.docx cv-old.docx',
+      'Makes a second file with the same text in it.',
+      'You are going to change something, and want to keep the old one.',
+    ],
+    'cp -r': [
+      'cp -r website website-backup',
+      'Copies the folder, and all files and folders inside it.',
+      'You try something big, and want a way back.',
+    ],
+    mv: [
+      'mv IMG_2041.jpg passport.jpg',
+      'The same photo has a better name now.',
+      'A file is in the wrong place, or has a bad name.',
+    ],
+    rm: [
+      'rm notes-old.txt',
+      'The file is gone. There is no trash can.',
+      'You are sure that nobody needs it any more.',
+    ],
+    'rm -r': [
+      'rm -r test-folder',
+      'The folder and everything in it are gone.',
+      'You are done with a test, and want to clean up.',
+    ],
+    man: [
+      'man cp',
+      'Opens the manual of cp. Press q to close it.',
+      'You know the command, but not the option.',
+    ],
+    '--help': [
+      'zip --help',
+      'Prints a short list of what zip can do.',
+      'You want a quick look, and not the whole manual.',
+    ],
+    'ls -lt': [
+      'ls -lt Downloads',
+      'Your newest download is at the top.',
+      'You just saved a file, and forgot its name.',
+    ],
+    less: [
+      'less server.log',
+      'Shows one screen. Space goes on, /error searches, q closes.',
+      'A file is too long for cat.',
+    ],
+    'tail -f': [
+      'tail -f server.log',
+      'New lines appear while the program writes them.',
+      'You click on a website, and want to see what the server says.',
+    ],
+    'Ctrl+C': [
+      '',
+      'Stops ping, a loop, or a script that hangs.',
+      'Something is running, and your prompt does not come back.',
+    ],
+    nano: [
+      'nano shopping.txt',
+      'Opens the file. Type, then Ctrl+O to save and Ctrl+X to close.',
+      'You have to change one line on a server.',
+    ],
+    vim: [
+      'vim settings.conf',
+      'Opens the file. Press i to type, and Esc when you are done.',
+      'The server has no nano, and most of them have vim.',
+    ],
+    ':wq': [
+      '',
+      'Typed in vim, after Esc: it saves your changes and closes.',
+      'You are in vim, and want to get out.',
+    ],
+    history: [
+      'history | grep ssh',
+      'Shows every ssh command that you typed before.',
+      'You did it last month, and do not remember how.',
+    ],
+    which: [
+      'which python3',
+      'Prints /usr/bin/python3.',
+      'You have two versions of a program, and want to know which one runs.',
+    ],
+    'wc -l': [
+      'wc -l emails.txt',
+      'Prints 412 emails.txt: there are 412 lines.',
+      'You want to know how many there are.',
+    ],
+    'grep -i': [
+      'grep -i invoice mail.txt',
+      'Finds invoice, Invoice and INVOICE.',
+      'You do not know how somebody wrote it.',
+    ],
+    'grep -c': [
+      'grep -c ERROR app.log',
+      'Prints one number, for example 17.',
+      'Your boss asks how often it went wrong.',
+    ],
+    'grep -v': [
+      'grep -v INFO app.log',
+      'Shows the lines without INFO, so mostly the bad ones.',
+      'A log is full of lines that say that all is well.',
+    ],
+    'grep -rn': [
+      'grep -rn "old-site.com" website',
+      'Shows every file and line where the old address still is.',
+      'You rename something, and it is used in fifty files.',
+    ],
+    'grep -E': [
+      'grep -E "warn|error" app.log',
+      'Shows lines with warn and lines with error.',
+      'You look for two things at the same time.',
+    ],
+    cut: [
+      'cut -d, -f2 contacts.csv',
+      'Shows only the second column, for example all emails.',
+      'You need one column from a big table.',
+    ],
+    sort: ['sort names.txt', 'Puts the names in order, from A to Z.', 'A list is a mess.'],
+    'uniq -c': [
+      'sort votes.txt | uniq -c',
+      'Prints 14 pizza and 9 pasta.',
+      'You count answers from a form.',
+    ],
+    'sort -nr': [
+      'sort -nr scores.txt',
+      'Puts 120 above 99, and 99 above 7.',
+      'You want the top ten.',
+    ],
+    tail: [
+      'tail -n 20 app.log',
+      'Shows the last 20 lines.',
+      'A program just crashed, and the reason is at the end.',
+    ],
+    tr: [
+      'tr a-z A-Z < title.txt',
+      'Turns every small letter into a big one.',
+      'You have to change one sign into another, in a whole file.',
+    ],
+    'sed -n': [
+      "sed -n '120,130p' app.py",
+      'Shows lines 120 to 130, and nothing else.',
+      'An error message says: line 125.',
+    ],
+    'sed s': [
+      "sed 's/2026/2027/' letter.txt",
+      'Shows the letter with the new year in it. The file stays the same.',
+      'You want to see first what a change would do.',
+    ],
+    'sed -i': [
+      "sed -i 's/localhost/db.example.com/' app.conf",
+      'Changes the address in the file itself.',
+      'You have to change the same setting on ten servers.',
+    ],
+    awk: [
+      "ps aux | awk '{print $2, $11}'",
+      'Shows only the number and the name of each program.',
+      'The columns have different numbers of spaces, and cut cannot do it.',
+    ],
+    'awk condition': [
+      "awk '$3 > 500' orders.txt",
+      'Keeps the orders where column 3 is more than 500.',
+      'You only want the big ones.',
+    ],
+    'awk END': [
+      "awk '{s += $2} END {print s}' hours.txt",
+      'Adds up column 2, and prints the sum once.',
+      'You want to know how many hours you worked.',
+    ],
+    'find -name': [
+      "find ~ -name '*.pdf'",
+      'Finds every PDF in your home folder, however deep it is.',
+      'You know that you have the file somewhere.',
+    ],
+    'find -size': [
+      'find /var -size +100M',
+      'Shows files that are bigger than 100 megabytes.',
+      'The disk is full, and you want to know why.',
+    ],
+    xargs: [
+      "find . -name '*.log' | xargs wc -l",
+      'Counts the lines of every file that find found.',
+      'One command finds names, and the next one should use them.',
+    ],
+    diff: [
+      'diff config.old config.new',
+      'Shows the lines that are not the same.',
+      'It worked yesterday, and somebody changed something.',
+    ],
+    'name=value': [
+      'city=Baltimore',
+      'Saves the word in a box called city.',
+      'You use the same value many times.',
+    ],
+    '"$name"': [
+      'echo "Hello from $city"',
+      'Prints: Hello from Baltimore',
+      'You want to use what you saved.',
+    ],
+    '$( )': [
+      'echo "Today is $(date +%F)"',
+      "Prints today's date in the middle of the sentence.",
+      'One command needs the answer of another one.',
+    ],
+    export: [
+      'export API_KEY=abc123',
+      'Now a program that you start can read API_KEY.',
+      'A guide says: set this environment variable.',
+    ],
+    PATH: [
+      'echo $PATH',
+      'Prints the folders, with : between them.',
+      'You installed something, and the shell says command not found.',
+    ],
+    alias: [
+      "alias gs='git status'",
+      'Now gs does the same as git status.',
+      'You type something long fifty times a day.',
+    ],
+    '~/.bashrc': [
+      'nano ~/.bashrc',
+      'Opens the file that every new terminal reads first.',
+      'You want to keep an alias for good.',
+    ],
+    source: [
+      'source ~/.bashrc',
+      'Reads the file now, so you do not need a new window.',
+      'You changed your .bashrc, and nothing happened.',
+    ],
+    '2>': [
+      './backup.sh 2> errors.txt',
+      'The answers stay on the screen, and the errors go into the file.',
+      'You want to read the errors later.',
+    ],
+    '/dev/null': [
+      'find / -name notes.txt 2> /dev/null',
+      'Hides all the Permission denied lines.',
+      'The errors are only noise.',
+    ],
+    '2>&1': [
+      './build.sh > build.log 2>&1',
+      'Puts everything in build.log, the good and the bad.',
+      'A job runs at night, and you read the log in the morning.',
+    ],
+    '$?': [
+      'echo $?',
+      'Prints 0 if the last command went well.',
+      'A program says nothing, and you want to know if it worked.',
+    ],
+    '&& ||': [
+      'npm test && npm run deploy',
+      'Puts the new version online only if the tests passed.',
+      'The second step makes no sense if the first one failed.',
+    ],
+    tee: [
+      './install.sh | tee install.log',
+      'You see it happen, and you keep a copy.',
+      'You may need to show somebody later what it said.',
+    ],
+  },
+  linux4: {
+    top: [
+      'top',
+      'Shows a live list. The program on top works the hardest.',
+      'The computer is slow, and the fan is loud.',
+    ],
+    'ps aux': [
+      'ps aux | grep firefox',
+      'Shows all firefox programs, with their numbers.',
+      'You need the number of a program.',
+    ],
+    kill: [
+      'kill 4410',
+      'Asks program 4410 to stop.',
+      'A program hangs, and has no window to close.',
+    ],
+    'kill -9': [
+      'kill -9 4410',
+      'Program 4410 is gone at once.',
+      'You tried kill, and nothing happened.',
+    ],
+    'free -h': [
+      'free -h',
+      'Shows, for example, 2.1Gi under available.',
+      'You wonder if you need more memory.',
+    ],
+    'df -h': [
+      'df -h',
+      'Shows, for example, 91% for the disk.',
+      'A program says: no space left on device.',
+    ],
+    'du -sh': [
+      'du -sh ~/Downloads',
+      'Prints 14G and the name of the folder.',
+      'You want to know what takes up the space.',
+    ],
+    'sort -h': [
+      'du -sh * | sort -h',
+      'Puts the biggest folder at the bottom, right above your prompt.',
+      'You have sizes such as 900K, 48M and 9G.',
+    ],
+    '&': [
+      './render.sh &',
+      'Starts it, and gives you the prompt back.',
+      'A job takes twenty minutes, and you have other things to do.',
+    ],
+    jobs: [
+      'jobs',
+      'Shows [1]+ Running ./render.sh &',
+      'You forgot what is still running in this window.',
+    ],
+    'Ctrl+Z': [
+      '',
+      'The program stops for now, and you can type again.',
+      'You want to do one quick thing, without closing the program.',
+    ],
+    bg: [
+      'bg',
+      'The paused program goes on, but behind your terminal.',
+      'You forgot the & at the end.',
+    ],
+    nohup: [
+      'nohup ./train.py &',
+      'Goes on after you close the laptop, and writes to nohup.out.',
+      'A job on a server takes all night.',
+    ],
+    'apt update': [
+      'sudo apt update',
+      'Fetches the list. It installs nothing.',
+      'You are about to install something.',
+    ],
+    'apt search': [
+      'apt search markdown',
+      'Shows programs that have something to do with markdown.',
+      'You know what you need, but not the name.',
+    ],
+    'apt install': [
+      'sudo apt install git',
+      'Puts git and everything it needs on the computer.',
+      'A guide says: first install git.',
+    ],
+    'apt upgrade': [
+      'sudo apt upgrade',
+      'Every program gets its newest version.',
+      'Once a week, to close security holes.',
+    ],
+    'apt remove': [
+      'sudo apt remove telnet',
+      'Takes telnet off the computer.',
+      'You do not use it, and less software is safer.',
+    ],
+    'tar -tzf': [
+      'tar -tzf backup.tar.gz',
+      'Lists the files in it, and changes nothing.',
+      'You want to know what will land in your folder.',
+    ],
+    'tar -xzf': [
+      'tar -xzf node.tar.gz',
+      'Unpacks it into this folder.',
+      'You downloaded a program, and it ends in .tar.gz.',
+    ],
+    'tar -czf': [
+      'tar -czf site.tar.gz website',
+      'Puts the whole folder into one small file.',
+      'You want to make a backup, or send many files.',
+    ],
+    gzip: [
+      'gzip access.log',
+      'Turns it into access.log.gz, often ten times smaller.',
+      'Old logs take too much space.',
+    ],
+    'zip -r': [
+      'zip -r homework.zip homework',
+      'Makes a zip that everybody can open.',
+      'You send a folder to somebody with Windows.',
+    ],
+    'ln -s': [
+      'ln -s /var/www/site ~/site',
+      'Now ~/site opens the folder that is far away.',
+      'You always go to the same deep folder.',
+    ],
+    'ip a': [
+      'ip a',
+      'Look for inet, for example 192.168.1.20.',
+      'Somebody asks for the address of your computer.',
+    ],
+    'ping -c 3': [
+      'ping -c 3 example.com',
+      'Sends three questions, and shows how long the answers took.',
+      'A website does not open, and you want to know if it is you.',
+    ],
+    curl: [
+      'curl https://example.com',
+      'Prints the code of the page.',
+      'You want to test a website or an API, without a browser.',
+    ],
+    'ss -tln': [
+      'ss -tln',
+      'Shows, for example, 0.0.0.0:80.',
+      'You started a web server, and want to see if it listens.',
+    ],
+    'ssh-keygen': [
+      'ssh-keygen -t ed25519',
+      'Makes id_ed25519 and id_ed25519.pub in ~/.ssh',
+      'GitHub or a server asks for your public key.',
+    ],
+    'ssh-copy-id': [
+      'ssh-copy-id sam@server.com',
+      'From now on you get in without a password.',
+      'You go to the same server every day.',
+    ],
+    ssh: [
+      'ssh sam@server.com',
+      'Your prompt changes: you are on the server now.',
+      'You have to repair something on a computer far away.',
+    ],
+    exit: ['exit', 'Closes the connection to the server.', 'You are done there.'],
+    scp: [
+      'scp report.pdf sam@server.com:docs/',
+      'Puts the file in the folder docs on the server.',
+      'You need one file on another computer.',
+    ],
+    'rsync -av': [
+      'rsync -av photos/ sam@server.com:photos/',
+      'Sends all photos. The next time, only the new ones.',
+      'You make a backup every week.',
+    ],
+    '#!/bin/bash': [
+      '#!/bin/bash',
+      'The first line of a file. It says: use bash for this.',
+      'You start a new script.',
+    ],
+    'if [ ]': [
+      'if [ "$name" = "sam" ]; then echo hi; fi',
+      'Says hi only if the name is sam.',
+      'A script should not always do the same thing.',
+    ],
+    '-f': [
+      '[ -f notes.txt ] && echo "it is there"',
+      'Speaks only if there is such a file.',
+      'You do not want to write over something by accident.',
+    ],
+    '-gt': [
+      '[ "$count" -gt 100 ] && echo "too many"',
+      'Speaks only if count is more than 100.',
+      'You compare numbers in a script.',
+    ],
+    'exit 1': [
+      'exit 1',
+      'Ends the script, and tells everybody that it went wrong.',
+      'Something is missing, and going on makes no sense.',
+    ],
+    'bash -x': [
+      'bash -x deploy.sh',
+      'Shows every line with a + in front, before it runs.',
+      'A script does something that you do not understand.',
+    ],
+    'while read': [
+      'while read name; do echo "Hi $name"; done < guests.txt',
+      'Says hi to everybody on the list.',
+      'You have a file, and want to do something for each line.',
+    ],
+    'name() { }': [
+      'mkcd() { mkdir -p "$1" && cd "$1"; }',
+      'Now mkcd photos makes a folder and goes into it.',
+      'You always type the same two or three commands together.',
+    ],
+    'systemctl status': [
+      'systemctl status nginx',
+      'Says active (running), or failed.',
+      'A website is down.',
+    ],
+    'journalctl -u': [
+      'journalctl -u nginx -n 50',
+      'Shows the last 50 lines that nginx wrote.',
+      'A service does not start, and you want to know why.',
+    ],
+    'du | sort | tail': [
+      'sudo du -ah /var | sort -h | tail',
+      'Shows the ten biggest things in /var.',
+      'A server is full, and nobody knows why.',
+    ],
+    'systemctl restart': [
+      'sudo systemctl restart nginx',
+      'Stops the web server and starts it again.',
+      'You changed its settings.',
+    ],
+    'crontab -e': [
+      'crontab -e',
+      'Opens your own list of jobs in an editor.',
+      'Something should happen every night, without you.',
+    ],
+    '*/10 * * * *': [
+      '*/10 * * * * ~/check.sh',
+      'Runs check.sh at 0, 10, 20, 30, 40 and 50 minutes past every hour.',
+      'You want to look at something often, but not all the time.',
+    ],
+  },
   python2: {
     'input()': [
       'name = input("Name? ")\nprint("Hi " + name)',

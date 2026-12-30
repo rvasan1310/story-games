@@ -180,7 +180,9 @@ export function runLine(raw: string) {
         ? '<code>top</code> keeps going until you press <b>q</b>.'
         : `<b>${escapeHtml(state.running.label)}</b> is still running, so the terminal is busy. <b>Ctrl+C</b> stops it.`,
     );
-  if (!replaying && !err && !state.running && !state.editor) draw(last, out);
+  // Some commands write to the error door when all is well, such as nohup and ssh-copy-id.
+  if (!replaying && !state.editor && (!err || !state.code || isProgram(last.name)))
+    draw(last, out, line);
   // The editor is open now. The story goes on when it closes.
   if (state.editor) return;
   // Names that were on the screen become buttons.
@@ -219,7 +221,10 @@ function lastWords(list: List): { name: string; args: string[] } {
   return { name: words[0] || '', args: words.slice(1) };
 }
 
-function draw({ name, args }: { name: string; args: string[] }, text: string) {
+/** A program that belongs to the story, such as tune. */
+const isProgram = (name: string) => !!look(findProgram(name) || name).node?.program;
+
+function draw({ name, args }: { name: string; args: string[] }, text: string, line: string) {
   const events: [string, any][] = [];
   if (state.wrote) {
     const { path, op, old } = state.wrote;
@@ -246,6 +251,9 @@ function draw({ name, args }: { name: string; args: string[] }, text: string) {
     ]);
   }
   if (state.helped) name = '--help';
+  if (isProgram(name)) name = name.split('/').pop()!;
+  if (Object.hasOwn(state.functions, name)) name = 'your own';
+  if (/&$/.test(line) && name !== 'nohup') name = '&';
   // A script, or a program that belongs to the story.
   if (!events.length && !Object.hasOwn(game.drawings || {}, `$${name}`)) {
     const file = look(findProgram(name) || name).node;
@@ -423,9 +431,10 @@ export const promptText = () => {
 export const prompt = () => {
   const text = promptText();
   const at = text.indexOf(':') + 1;
-  return state.running
-    ? `<span class="h">${escapeHtml(state.running.label)}</span>`
-    : `<span class="h">${escapeHtml(text.slice(0, at))}</span>${escapeHtml(text.slice(at))}`;
+  if (state.running) return `<span class="h">${escapeHtml(state.running.label)}</span>`;
+  // Phones hide the first part. On another computer it has to stay, because it says where you are.
+  if (state.trips?.length) return escapeHtml(text);
+  return `<span class="h">${escapeHtml(text.slice(0, at))}</span>${escapeHtml(text.slice(at))}`;
 };
 /** Files in this folder, as buttons. */
 export const visibleFiles = () => {
