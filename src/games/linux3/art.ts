@@ -116,11 +116,11 @@ export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
       return `<rect x="${x - 58}" y="${y - 34}" width="116" height="68" rx="16" fill="var(--${lit(n) ? 'glow' : 'lit'})"/><circle cx="${x}" cy="${y}" r="17" fill="var(--deep)"/>`;
     })
     .join('');
-  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><path d="M0 0h1100v96H0z" fill="var(--lit)"/><circle cx="910" cy="44" r="26" fill="var(--glow)"/><path d="M0 92q160-38 330-12t330-6 440 8v58H0z" fill="var(--ink)"/><path d="M0 128h1100v26H0z" fill="var(--soft)" opacity=".5"/><path d="M618 92h44v94h-44z" fill="var(--mid)"/><path d="M606 74h68v20h-68z" fill="var(--glow)"/><path d="M600 214l-60 86M680 214l20 86M560 300l40 86M700 300l60 86" stroke="var(--mid)" stroke-width="24"/>${rooms}${[
-    [440, 250],
-    [470, 400],
-    [900, 250],
-    [960, 350],
+  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><path d="M0 0h1100v96H0z" fill="var(--lit)"/><circle cx="910" cy="44" r="26" fill="var(--glow)"/><path d="M0 92q160-38 330-12t330-6 440 8v58H0z" fill="var(--ink)"/><path d="M0 128h1100v26H0z" fill="var(--soft)" opacity=".5"/><g transform="translate(120 0)"><path d="M618 92h44v94h-44z" fill="var(--mid)"/><path d="M606 74h68v20h-68z" fill="var(--glow)"/><path d="M600 214l-60 86M680 214l20 86M560 300l40 86M700 300l60 86" stroke="var(--mid)" stroke-width="24"/>${rooms}</g>${[
+    [560, 240],
+    [520, 420],
+    [960, 230],
+    [985, 330],
   ]
     .map(
       ([x, y]) =>
