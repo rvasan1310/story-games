@@ -12,9 +12,9 @@ const goat = (x: number, y: number) =>
   `<g transform="translate(${x} ${y})"><g class="hop" style="animation-delay:-${x % 3}s"><path d="M-28-34h44l10-16 14 4-6 16-12 4v26h-8v-18h-30V0h-8v-16z" fill="#fff"/><path d="M24-50q-4-12-12-14M28-50q0-12-6-16" stroke="var(--ink)" stroke-width="3" fill="none"/></g></g>`;
 const cloud = (x: number, y: number, size: number, colour = '#fff') =>
   `<g transform="translate(${x} ${y}) scale(${size})"><path class="cruise" style="animation-delay:-${x % 11}s" d="M-46 20a22 22 0 0 1 4-44 32 32 0 0 1 60 4 21 21 0 0 1 4 40z" fill="${colour}"/></g>`;
-/** The truck from the valley. It bounces, because of the road. */
+/** The truck from the valley. It looks to the left, and bounces because of the road. */
 const truck = (body: string, dark: string) =>
-  `<g class="bounce"><path d="M0 0h110v-46H74l-14-26H8L0-46z" fill="var(--${body})"/><path d="M14-46l6-16h32l8 16z" fill="var(--${dark})"/></g><circle cx="24" cy="4" r="15" fill="var(--ink)"/><circle cx="86" cy="4" r="15" fill="var(--ink)"/><g class="turn fast"><circle cx="24" cy="4" r="15" fill="none"/><path d="M24-6v20M14 4h20" stroke="var(--mid)" stroke-width="3"/></g><g class="turn fast"><circle cx="86" cy="4" r="15" fill="none"/><path d="M86-6v20M76 4h20" stroke="var(--mid)" stroke-width="3"/></g>`;
+  `<g transform="translate(110 0) scale(-1 1)"><g class="bounce"><path d="M0 0h110v-46H74l-14-26H8L0-46z" fill="var(--${body})"/><path d="M14-46l6-16h32l8 16z" fill="var(--${dark})"/></g><circle cx="24" cy="4" r="15" fill="var(--ink)"/><circle cx="86" cy="4" r="15" fill="var(--ink)"/><g class="turn fast"><circle cx="24" cy="4" r="15" fill="none"/><path d="M24-6v20M14 4h20" stroke="var(--mid)" stroke-width="3"/></g><g class="turn fast"><circle cx="86" cy="4" r="15" fill="none"/><path d="M86-6v20M76 4h20" stroke="var(--mid)" stroke-width="3"/></g></g>`;
 const hills =
   '<path d="M0 300q150-120 330-40t300-50 170 60v700H0z" fill="var(--mid)"/><path d="M0 372q200-60 420-14t380-24v900H0z" fill="var(--lit)"/>';
 const room =
