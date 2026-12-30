@@ -2,6 +2,7 @@
 import { byId, calmMotion, escapeHtml, wideScreen } from '../engine/dom';
 import { game, log, state } from '../engine/state';
 import { meterLeft } from '../engine/print';
+import { drawEditor } from './editor';
 import { fillEditor } from './input';
 
 /** Shows one of the four screens and hides the others. */
@@ -82,6 +83,7 @@ export function refresh() {
   byId('airn').textContent = meterLeft();
   byId('airb').style.width = meterLeft() + '%';
   byId('g').textContent = currentGoal()[0];
+  byId('app').classList.toggle('bash', !!game.bash);
   byId('app').classList.toggle('wrap', game.id === 'sql');
   byId('hint').hidden = state.over;
   byId('ps').innerHTML = state.ask ? 'word:' : game.prompt();
@@ -102,6 +104,7 @@ export function refresh() {
     .join('');
   drawScene();
   scrollStory();
+  drawEditor();
 }
 
 /**
@@ -124,7 +127,7 @@ export function showMore() {
 
 /** Puts the cursor in the input, but not on phones, where that would open the keyboard. */
 export function focusInput() {
-  if (!matchMedia('(hover:hover)').matches || state.over || state.choice) return;
+  if (!matchMedia('(hover:hover)').matches || state.over || state.choice || state.editor) return;
   const box = byId(game.mode === 'code' ? 'code' : 'in');
   box.focus();
   // The cursor is at the end, but a long line should still be read from the start.

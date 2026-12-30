@@ -145,6 +145,20 @@
       <main>
         <div id="out" role="log" aria-live="polite" tabindex="0" aria-label="Story"></div>
         <button id="more" hidden>More below</button>
+        <div id="edit" hidden>
+          <p id="ename"></p>
+          <div id="ehelp" hidden></div>
+          <textarea
+            id="etext"
+            aria-label="The file"
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+          <p id="estate" role="status"></p>
+          <div id="ekeys"></div>
+        </div>
         <div id="foot">
           <div id="goal"><span id="g"></span><button id="hint">Hint</button></div>
           <div id="chips"></div>

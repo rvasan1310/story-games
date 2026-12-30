@@ -3,6 +3,7 @@ import { byId, calmMotion } from '../engine/dom';
 import { game, history, state } from '../engine/state';
 import { act, genericHint } from '../engine/story';
 import { plainQuotes } from '../engine/text';
+import { setUpEditor } from './editor';
 import { showMore } from './screen';
 
 let historyAt = 0;
@@ -74,6 +75,15 @@ const COMPLETE =
 /* ---------- command line ---------- */
 function commandKeys(event: KeyboardEvent) {
   const box: HTMLInputElement = byId('in');
+  // Ctrl+C copies if something is selected. In a real terminal it stops the program, so here too.
+  const nothing = box.selectionStart === box.selectionEnd;
+  if (game.bash && event.ctrlKey && /^[czl]$/.test(event.key) && nothing) {
+    event.preventDefault();
+    box.value = '';
+    if (event.key === 'l') act('clear');
+    else if (state.running) act(event.key === 'c' ? '^C' : '^Z');
+    return;
+  }
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
     event.preventDefault();
     const move = event.key === 'ArrowUp' ? -1 : 1;
@@ -90,6 +100,7 @@ function commandKeys(event: KeyboardEvent) {
 
 /** Connects everything once, when the page opens. */
 export function setUpInput() {
+  setUpEditor();
   editor().oninput = () => grow(editor());
   editor().onkeydown = (event) => editorKeys(event, () => byId('cf').requestSubmit());
   byId('out').onscroll = showMore;
@@ -127,6 +138,10 @@ export function setUpInput() {
     if (!name) return;
     if (game.mode === 'code') {
       typeInto(editor(), ...chipText(name));
+      return;
+    }
+    if (state.running) {
+      act(name);
       return;
     }
     const box = byId('in');

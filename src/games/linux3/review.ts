@@ -1,0 +1,197 @@
+/** The review quiz for The Station Under the Ice. */
+import { commandCheck } from '../../engine/command-check';
+import type { Review } from '../../types';
+
+export const KNOWN =
+  'pwd cd ls mkdir touch cp mv rm rmdir man less more cat head tail nano vim vi history which type wc grep egrep sort uniq cut tr sed awk find xargs diff echo export env printenv alias source . tee ln chmod ps top kill pkill killall free df du bg fg jobs nohup sudo apt apt-get tar gzip gunzip zip unzip ip ping curl wget ss ssh ssh-keygen ssh-copy-id scp rsync exit bash if for while crontab systemctl journalctl read'.split(
+    ' ',
+  );
+
+export const review: Review = {
+  intro:
+    'The valley has a computer too, and its files are in no better shape than yours. Wren says: "You do it. I will watch." No hints this time.',
+  reference: `Files     bees.csv  storm.log  goats.conf
+Folders   old  notes
+bees.csv  day,hive,kilos`,
+  check: commandCheck(KNOWN),
+  questions: [
+    {
+      id: 'folder-tree',
+      chapter: 1,
+      idea: 'cp -r',
+      ask: 'Copy the folder notes, with everything in it, to old.',
+      answer: 'cp -r notes old',
+      accept: /^cp -(r|R|a|rv|vr) notes\/? (\.\/)?old\/?$/,
+    },
+    {
+      id: 'parents',
+      chapter: 1,
+      idea: 'mkdir -p',
+      ask: 'Make the folder honey/2027 in one go. There is no honey yet.',
+      answer: 'mkdir -p honey/2027',
+      accept: /^mkdir (-p|-pv|-vp|--parents) (\.\/)?honey\/2027\/?$/,
+    },
+    {
+      id: 'rename',
+      chapter: 1,
+      idea: 'mv',
+      ask: 'Give storm.log the new name april.log.',
+      answer: 'mv storm.log april.log',
+      accept: /^mv (-[iv] )?(\.\/)?storm\.log (\.\/)?april\.log$/,
+    },
+    {
+      id: 'star',
+      chapter: 1,
+      idea: '*',
+      ask: 'A folder has bees.csv, goats.conf and storm.log. What does rm * delete?',
+      options: [
+        'Nothing, it needs -r',
+        'Only the file named *',
+        'All three files',
+        'It asks you first',
+      ],
+      answer: 'All three files',
+      why: 'The star stands for every name. Type <code>ls *</code> first, and look.',
+    },
+    {
+      id: 'manual',
+      chapter: 2,
+      idea: 'man',
+      ask: 'You forgot the options of sort. Open its full manual.',
+      answer: 'man sort',
+    },
+    {
+      id: 'stuck',
+      chapter: 2,
+      idea: 'Ctrl+C',
+      ask: 'You started ping, and it never ends. What do you press?',
+      options: ['Ctrl+C', 'Escape', 'Ctrl+S', 'Delete'],
+      answer: 'Ctrl+C',
+      why: 'It stops the program that has your terminal.',
+    },
+    {
+      id: 'vim-out',
+      chapter: 2,
+      idea: ':wq',
+      ask: 'You are in vim, you were typing, and you want to save and leave. What do you press?',
+      options: ['Ctrl+X', 'Esc, then :wq', 'q', 'Esc, then :q!'],
+      answer: 'Esc, then :wq',
+      why: '<code>:q!</code> leaves too, but it throws your changes away.',
+    },
+    {
+      id: 'newest',
+      chapter: 2,
+      idea: 'ls -lt',
+      ask: 'Show a long list of this folder, with the newest file first.',
+      answer: 'ls -lt',
+      accept: /^ls (-[ah]*(l[ah]*t|t[ah]*l)[ah]*|-l -t|-t -l)( \.)?$/,
+    },
+    {
+      id: 'without',
+      chapter: 3,
+      idea: 'grep -v',
+      ask: 'Show every line of storm.log that does not have the word ok in it.',
+      answer: 'grep -v ok storm.log',
+      accept: /^(grep -v "?ok"? storm\.log|cat storm\.log \| grep -v "?ok"?)$/,
+    },
+    {
+      id: 'top',
+      chapter: 3,
+      idea: 'uniq -c',
+      ask: 'You want to count how often each name is in a list. Which order is right?',
+      options: ['uniq -c | sort', 'sort | uniq -c', 'sort -u | wc', 'count | sort'],
+      answer: 'sort | uniq -c',
+      why: 'uniq only sees lines that are next to each other, so sort comes first.',
+    },
+    {
+      id: 'column',
+      chapter: 3,
+      idea: 'cut',
+      ask: 'bees.csv has commas. Show only the second column.',
+      answer: 'cut -d, -f2 bees.csv',
+      accept:
+        /^(cut (-d ?"?,"? -f ?2|-f ?2 -d ?"?,"?) bees\.csv|cat bees\.csv \| cut (-d ?"?,"? -f ?2|-f ?2 -d ?"?,"?)|awk -F ?"?,"? "\{ ?print \$2 ?\}" bees\.csv)$/,
+    },
+    {
+      id: 'everywhere',
+      chapter: 3,
+      idea: 'grep -rn',
+      ask: 'Search every file in the folder notes for the word goat, and show the line numbers.',
+      answer: 'grep -rn goat notes',
+      accept: /^grep (-(rn|nr|Rn|nR|rni|rin|inr)|-r -n|-n -r) "?goat"? (\.\/)?notes\/?$/,
+    },
+    {
+      id: 'swap',
+      chapter: 4,
+      idea: 'sed -i',
+      ask: 'In goats.conf, change snow to grass, in the file itself.',
+      answer: "sed -i 's/snow/grass/' goats.conf",
+      accept: /^sed (-i|-i\.bak|--in-place) (-e )?"?s\/snow\/grass\/g?"? goats\.conf$/,
+    },
+    {
+      id: 'sum',
+      chapter: 4,
+      idea: 'awk END',
+      ask: "What does awk '{s += $2} END {print s}' do?",
+      options: ['Prints column 2', 'Prints the last line', 'Adds up column 2', 'Counts the lines'],
+      answer: 'Adds up column 2',
+      why: 'It adds on every line, and prints once, at the end.',
+    },
+    {
+      id: 'where',
+      chapter: 4,
+      idea: 'find -name',
+      ask: 'Find every file whose name ends in .csv, here and in all the folders below.',
+      answer: "find . -name '*.csv'",
+      accept: /^find (\.\/? )?(-type f )?-i?name ("\*\.csv"|\\\*\.csv)( -type f)?$/,
+    },
+    {
+      id: 'changes',
+      chapter: 4,
+      idea: 'diff',
+      ask: 'Show what is different between old/plan.txt and plan.txt.',
+      answer: 'diff old/plan.txt plan.txt',
+      accept:
+        /^diff (-u |-y )?((\.\/)?old\/plan\.txt (\.\/)?plan\.txt|(\.\/)?plan\.txt (\.\/)?old\/plan\.txt)$/,
+    },
+    {
+      id: 'spaces',
+      chapter: 5,
+      idea: 'name=value',
+      ask: 'Which line saves a value in a variable?',
+      options: ['goats = 12', '$goats=12', 'goats=12', 'set goats 12'],
+      answer: 'goats=12',
+      why: 'No spaces, and the <code>$</code> is only for getting it out again.',
+    },
+    {
+      id: 'hide',
+      chapter: 5,
+      idea: '/dev/null',
+      ask: 'Run ./count.sh, and throw away its errors. Keep the answers on the screen.',
+      answer: './count.sh 2> /dev/null',
+      accept: /^\.\/count\.sh 2 ?> ?\/dev\/null$/,
+    },
+    {
+      id: 'and-then',
+      chapter: 5,
+      idea: '&& ||',
+      ask: 'make && ./start: when does ./start run?',
+      options: [
+        'Always',
+        'Only if make went well',
+        'Only if make went wrong',
+        'At the same time as make',
+      ],
+      answer: 'Only if make went well',
+      why: 'With <code>||</code> it would run only if make went wrong.',
+    },
+    {
+      id: 'see',
+      chapter: 5,
+      idea: 'export',
+      ask: 'You saved a value in the variable port. Let the programs that you start see it.',
+      answer: 'export port',
+      accept: /^export port(=.*)?$/,
+    },
+  ],
+};

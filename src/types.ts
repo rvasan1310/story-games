@@ -41,6 +41,8 @@ export interface Task {
   wrong?: (rows: number) => string;
   /** SQL: the player writes the ending. */
   final?: boolean;
+  /** Linux 3 and 4: what a good file looks like, for a task that opens an editor. */
+  fill?: string;
   /** Regex: the lines to search. The parts that should be found are marked: '«14» Lantern Street' */
   tray?: string[];
   /** Regex: a second tray, shown only if the first one is right. It catches lucky patterns. */

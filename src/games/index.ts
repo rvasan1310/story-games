@@ -8,6 +8,8 @@ import docker from './docker';
 import git from './git';
 import linux from './linux';
 import linux2 from './linux2';
+import linux3 from './linux3';
+import linux4 from './linux4';
 import net2 from './net2';
 import networking from './networking';
 import python from './python';
@@ -30,6 +32,8 @@ export const games: Record<string, Game> = {
   cyber2,
   net2,
   linux2,
+  linux3,
+  linux4,
   cyber3,
   // Parts go in this order. python4 came later, and saved games already used the name python3.
   python2,
