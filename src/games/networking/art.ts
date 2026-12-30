@@ -28,7 +28,7 @@ const P = {
 export const scene = () => {
   const n = state.nodes,
     show = (x) => (x !== 'rogue' && x !== 'core') || n[x] || (x === 'core' && state.chapter === 5);
-  return `<svg viewBox="${wideScreen.matches ? '20 0 760 460' : '20 10 760 440'}" preserveAspectRatio="xMidYMid meet"><rect x="-900" y="-900" width="2600" height="2300" fill="var(--deep)"/>${[...Array(17)].map((_, i) => `<path d="M-900 ${-700 + i * 110}l2600-520" stroke="var(--bg)" stroke-width="15"/><path d="M${-800 + i * 150} -900l330 2300" stroke="var(--bg)" stroke-width="15"/>`).join('')}<path d="M-900 470q500-60 900-40t380-10 380 30 940-30v900H-900z" fill="var(--mid)"/>
+  return `<svg viewBox="${wideScreen.matches ? '20 0 760 460' : '20 10 760 440'}" preserveAspectRatio="xMidYMid meet"><rect x="-900" y="-900" width="2600" height="2300" fill="var(--deep)"/>${[...Array(17)].map((_, i) => `<path d="M-900 ${-700 + i * 110}l2600-520" stroke="var(--bg)" stroke-width="15"/><path d="M${-800 + i * 150} -900l330 2300" stroke="var(--bg)" stroke-width="15"/>`).join('')}<path d="M-900 470q500-60 900-40t380-10 380 30 940-30v900H-900z" fill="var(--mid)"/>${[0, 1, 2, 3, 4].map((i) => `<path class="march" style="--step:150;animation-duration:${5 + i}s" d="M-300 ${40 + i * 110}l1400-280" stroke="var(--soft)" stroke-width="6" stroke-dasharray="0 150" stroke-linecap="round" fill="none"/>`).join('')}
  ${L.filter((l) => l.every(show))
    .map(([a, b]) => {
      const ok = n[a] === 'ok' && n[b] === 'ok';

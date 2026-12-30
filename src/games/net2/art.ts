@@ -70,11 +70,11 @@ export const scene = () =>
 export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
   const flags = [1, 2, 3, 4, 5].map(
     (n) =>
-      `<path d="M${590 + n * 58} ${112 + Math.abs(n - 3) * -7}l18 40 18-40z" fill="var(--${lit(n) ? 'glow' : 'lit'})"/>`,
+      `<path class="flutter" style="animation-delay:-${n * 0.5}s" d="M${590 + n * 58} ${112 + Math.abs(n - 3) * -7}l18 40 18-40z" fill="var(--${lit(n) ? 'glow' : 'lit'})"/>`,
   );
   return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><circle cx="770" cy="150" r="104" fill="var(--glow)" opacity=".9"/><path d="M640 190h260v70H640z" fill="var(--deep)" opacity=".25"/>
     <path d="M560 396q60-110 210-112t226 112z" fill="var(--mid)"/><path d="M676 330l20-118h150l20 118z" fill="var(--lit)"/><path d="M684 214h174l-16-30H700z" fill="var(--bg)"/>${[716, 770, 824].map((x) => `<path d="M${x} 214l-20 116h40z" fill="var(--glow)" opacity=".35"/>`).join('')}
     <path d="M600 330V100M942 330V100" stroke="var(--lit)" stroke-width="9"/><path d="M600 104q170 60 342 0" stroke="var(--ink)" stroke-width="4" fill="none"/>${flags.join('')}
-    ${[...Array(22)].map((_, i) => `<circle cx="${600 + i * 16}" cy="${352 + ((i * 11) % 26)}" r="6" fill="var(--${i % 3 ? 'glow' : 'ink'})" opacity=".9"/>`).join('')}
-    <path d="M0 392q46-16 92 0t92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0v80H0z" fill="var(--lit)"/><path d="M0 414q46-14 92 0t92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0v80H0z" fill="var(--bg)"/></svg>`;
+    ${[...Array(22)].map((_, i) => `<circle class="hop" style="animation-delay:-${(i * 0.7) % 3.4}s" cx="${600 + i * 16}" cy="${352 + ((i * 11) % 26)}" r="6" fill="var(--${i % 3 ? 'glow' : 'ink'})" opacity=".9"/>`).join('')}
+    <path class="breathe" d="M0 392q46-16 92 0t92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0v80H0z" fill="var(--lit)"/><path class="breathe" style="animation-delay:-1.3s" d="M0 414q46-14 92 0t92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0 92 0v80H0z" fill="var(--bg)"/></svg>`;
 }

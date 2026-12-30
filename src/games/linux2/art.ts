@@ -39,13 +39,16 @@ function card(name: string, x: number, mode: number, good: number): string {
 }
 
 const person = (x: number, coat: string, hat: string) =>
-  `<g transform="translate(${x} 400)"><path d="M-34 0v-96q34-30 68 0V0z" fill="var(--${coat})"/><circle cy="-126" r="25" fill="#f3d9c4"/><path d="M-28-134q2-32 28-32t28 32z" fill="var(--${hat})"/><circle cy="-170" r="8" fill="#fff"/><path d="M-10-124h4M6-124h4" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M-30-98h60v14h-60z" fill="var(--${hat})"/></g>`;
+  `<g transform="translate(${x} 400)"><path d="M-34 8v-104q34-30 68 0V8z" class="breathe" fill="var(--${coat})"/><g class="breathe"><g class="nod"><circle cy="-126" r="25" fill="#f3d9c4"/><path d="M-28-134q2-32 28-32t28 32z" fill="var(--${hat})"/><circle cy="-170" r="8" fill="#fff"/><path d="M-10-124h4M6-124h4" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g><path d="M-30-98h60v14h-60z" fill="var(--${hat})"/></g></g>`;
+/** A window with the winter behind it. */
+const outside = (x: number, y: number, wide: number, high: number) =>
+  `<svg x="${x}" y="${y}" width="${wide}" height="${high}" viewBox="0 0 ${wide} ${high}"><rect width="${wide}" height="${high}" fill="var(--soft)"/>${[...Array(26)].map((_, i) => `<circle class="flake" style="animation-delay:-${(i * 0.7) % 9}s;animation-duration:${5 + (i % 4)}s" cx="${(i * 97) % wide}" cy="${high / 2}" r="${3 + (i % 3) * 1.4}" fill="#fff"/>`).join('')}</svg><path d="M${x} ${y}h${wide}v${high}h-${wide}zM${x + wide / 2} ${y}v${high}" fill="none" stroke="var(--ink)" stroke-width="10"/>`;
 
 /** The boiler. It is blue and asleep until the heater service runs. */
 function boiler(): string {
   const on = state.services?.heater?.active;
   const known = state.osk;
-  return `<rect x="250" y="96" width="300" height="290" rx="34" fill="var(--${on ? 'glow' : 'lit'})"/><path d="M300 96V20h60v76M440 96V-600h60v696" fill="none" stroke="var(--${on ? 'glow' : 'lit'})" stroke-width="26"/><circle cx="400" cy="190" r="56" fill="#fff"/><path d="M400 190l${on ? '32-34' : '-38-18'}" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><circle cx="400" cy="190" r="7" fill="var(--ink)"/><rect x="320" y="278" width="160" height="78" rx="12" fill="var(--ink)"/>${on ? [345, 378, 411, 444].map((x, i) => `<path d="M${x} 350q-16-26 4-50 2 16 12 22 10 14-4 28z" fill="#ffc15a" class="pulse" style="animation-delay:${i * 0.25}s"/>`).join('') : '<path d="M340 340h120" stroke="var(--soft)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 13"/>'}${person(626, known ? 'glow' : 'ink', 'soft')}${known ? '<g transform="translate(668 296) rotate(24)"><path d="M0 0v62" stroke="var(--ink)" stroke-width="11" stroke-linecap="round"/><path d="M-15-24q-4 26 15 26t15-26l-9 12H-6z" fill="var(--ink)"/></g>' : ''}`;
+  return `<rect x="250" y="96" width="300" height="290" rx="34" fill="var(--${on ? 'glow' : 'lit'})"/><path d="M300 96V20h60v76M440 96V-600h60v696" fill="none" stroke="var(--${on ? 'glow' : 'lit'})" stroke-width="26"/><circle cx="400" cy="190" r="56" fill="#fff"/><g class="${on ? 'flutter' : 'shiver'}"><path d="M400 190l${on ? '32-34' : '-38-18'}" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/></g><circle cx="400" cy="190" r="7" fill="var(--ink)"/><rect x="320" y="278" width="160" height="78" rx="12" fill="var(--ink)"/>${on ? [345, 378, 411, 444].map((x, i) => `<path d="M${x} 350q-16-26 4-50 2 16 12 22 10 14-4 28z" fill="#ffc15a" class="flame" style="animation-delay:-${i * 0.45}s"/>`).join('') : '<path d="M340 340h120" stroke="var(--soft)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 13"/>'}${person(626, known ? 'glow' : 'ink', 'soft')}${known ? '<g transform="translate(668 296) rotate(24)"><path d="M0 0v62" stroke="var(--ink)" stroke-width="11" stroke-linecap="round"/><path d="M-15-24q-4 26 15 26t15-26l-9 12H-6z" fill="var(--ink)"/></g>' : ''}`;
 }
 
 /** Three rooms side by side, seen through the wall. */
@@ -81,9 +84,10 @@ const base = (lit: boolean[]) =>
 const views: Record<string, () => string> = {
   pantry: () => {
     const files = state.root?.d.office?.d || {};
-    return `<path d="M0 360h800v600H0z" fill="var(--mid)"/>${card('pantry', 100, files['pantry.txt']?.mode ?? 0o640, 0o640)}${card('medical', 312, files['medical.txt']?.mode ?? 0o660, 0o660)}${card('rota', 524, files['rota.txt']?.mode ?? 0o644, 0o644)}`;
+    return `${outside(60, -150, 680, 510)}<path d="M0 360h800v600H0z" fill="var(--mid)"/>${card('pantry', 100, files['pantry.txt']?.mode ?? 0o640, 0o640)}${card('medical', 312, files['medical.txt']?.mode ?? 0o660, 0o660)}${card('rota', 524, files['rota.txt']?.mode ?? 0o644, 0o644)}`;
   },
-  boiler: () => `<path d="M0 384h800v600H0z" fill="var(--mid)"/>${boiler()}`,
+  boiler: () =>
+    `${outside(90, 60, 130, 170)}<path d="M0 384h800v600H0z" fill="var(--mid)"/>${boiler()}`,
   rooms: () =>
     `${ground}<path d="M86 116L400 26l314 90v26H86z" fill="var(--ink)"/><path d="M100 136h600v232H100z" fill="#fff"/>${rooms()}${flakes(40)}`,
   storm: () => {
@@ -97,5 +101,5 @@ export const scene = () =>
   `<svg viewBox="${wideScreen.matches ? '80 -170 640 780' : '0 0 800 460'}" preserveAspectRatio="xMidYMid slice"><rect y="-700" width="800" height="1800" fill="var(--deep)"/>${views[chapter().room]()}</svg>`;
 
 export function poster(lit: (n: number) => boolean, viewBox = '0 0 1100 460') {
-  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><circle cx="930" cy="110" r="56" fill="#fff"/><path d="M380 400l170-210 90 92 110-150 190 210 160-90v148z" fill="var(--mid)"/><path d="M750 132l-46 63 30 14 24-18 28 26 18-28z" fill="#fff"/><g transform="translate(352 14)">${base([1, 2, 3, 4, 5].map(lit))}</g><path d="M0 404q300-40 560-10t540-14v80H0z" fill="#fff"/>${[...Array(26)].map((_, i) => `<circle cx="${(i * 197) % 1100}" cy="${(i * 61) % 400}" r="${2 + (i % 3) * 1.5}" fill="#fff"/>`).join('')}</svg>`;
+  return `<svg viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice"><rect width="1100" height="460" fill="var(--deep)"/><circle cx="930" cy="110" r="56" fill="#fff"/><path d="M380 400l170-210 90 92 110-150 190 210 160-90v148z" fill="var(--mid)"/><path d="M750 132l-46 63 30 14 24-18 28 26 18-28z" fill="#fff"/><g transform="translate(352 14)">${base([1, 2, 3, 4, 5].map(lit))}</g><path d="M0 404q300-40 560-10t540-14v80H0z" fill="#fff"/>${[...Array(26)].map((_, i) => `<circle class="flake" style="animation-delay:-${(i * 0.7) % 9}s" cx="${(i * 197) % 1100}" cy="${(i * 61) % 400}" r="${2 + (i % 3) * 1.5}" fill="#fff"/>`).join('')}</svg>`;
 }

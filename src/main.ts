@@ -7,7 +7,7 @@ import './styles/play.css';
 import './styles/covers.css';
 import './styles/show.css';
 import './styles/editor.css';
-import './styles/linux.css';
+import './styles/moving.css';
 import './styles/review.css';
 import './styles/transfer.css';
 import { byId } from './engine/dom';

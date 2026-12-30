@@ -6,10 +6,10 @@ import { chapter } from '../../engine/story';
 const at = () => state.step || 0;
 
 const letter = (x: number, y: number, scale = 1, found = false, turn = 0) =>
-  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><rect x="-50" y="-33" width="100" height="66" rx="3" fill="var(--${found ? 'sun' : 'bg'})"/><path d="M-34 2h40M-34 15h28" stroke="var(--${found ? 'ink' : 'lit'})" stroke-width="6" stroke-linecap="round"/><path d="M22-24h19v22H22z" fill="var(--stamp)"/></g>`;
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g ${found ? `class="flutter" style="animation-delay:-${(x + y) % 3}s"` : ''}><rect x="-50" y="-33" width="100" height="66" rx="3" fill="var(--${found ? 'sun' : 'bg'})"/><path d="M-34 2h40M-34 15h28" stroke="var(--${found ? 'ink' : 'lit'})" stroke-width="6" stroke-linecap="round"/><path d="M22-24h19v22H22z" fill="var(--stamp)"/></g></g>`;
 
 const person = (x: number, y: number, coat: string, skin: string, hair: string) =>
-  `<g transform="translate(${x} ${y})"><path d="M-46 0v-94q46-36 92 0V0z" fill="var(--${coat})"/><circle cy="-132" r="30" fill="${skin}"/>${hair}</g>`;
+  `<g transform="translate(${x} ${y})"><path class="breathe" d="M-46 8v-102q46-36 92 0V8z" fill="var(--${coat})"/><g class="breathe"><g class="nod"><circle cy="-132" r="30" fill="${skin}"/>${hair}</g></g></g>`;
 /** Mr. Pell: a bald head, a white beard and round glasses. */
 const pell = (x: number, y: number) =>
   person(
@@ -30,7 +30,7 @@ const juno = (x: number, y: number) =>
   );
 
 const lamp = (x: number) =>
-  `<path d="M${x}-700v742" stroke="var(--ink)" stroke-width="5"/><path d="M${x - 44} 74q8-34 44-34t44 34z" fill="var(--ink)"/><path d="M${x - 40} 74h80l120 330h-320z" fill="var(--sun)" opacity=".3"/><circle cx="${x}" cy="78" r="12" fill="var(--sun)"/>`;
+  `<path d="M${x}-700v742" stroke="var(--ink)" stroke-width="5"/><path d="M${x - 44} 74q8-34 44-34t44 34z" fill="var(--ink)"/><path d="M${x - 40} 74h80l120 330h-320z" fill="var(--sun)" opacity=".3"/><path class="pulse" d="M${x - 40} 74h80l120 330h-320z" fill="var(--sun)" opacity=".12"/><circle cx="${x}" cy="78" r="12" fill="var(--sun)"/>`;
 const floor = (y = 396) => `<path d="M0 ${y}h800v900H0z" fill="var(--mid)"/>`;
 
 const views: Record<string, () => string> = {
@@ -47,7 +47,7 @@ const views: Record<string, () => string> = {
   /** The sorting machine. Letters go in at the top, and the right ones come out lit. */
   sorter: () => {
     const done = Math.min(5, at());
-    return `${floor()}<path d="M70 306h660v24H70z" fill="var(--ink)"/>${[110, 230, 350, 470, 590, 690].map((x) => `<circle cx="${x}" cy="342" r="16" fill="var(--soft)"/>`).join('')}<path d="M236 60h150l-28 60h-94z" fill="var(--lit)"/>${letter(311, 54, 0.7, false, -12)}<rect x="196" y="116" width="230" height="192" rx="10" fill="var(--glow)"/><rect x="222" y="140" width="178" height="60" rx="5" fill="var(--ink)"/><text x="311" y="180" text-anchor="middle" style="font-size:30px;fill:var(--sun)">${['?', 'gr[ae]y', 'KB-204', '{4}', '\\b', '[^ ]'][done]}</text>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${243 + i * 34}" cy="232" r="11" fill="var(--${i < done ? 'sun' : 'ink'})"/>`).join('')}<path d="M222 262h178v22H222z" fill="var(--ink)"/>${letter(120, 274, 0.72)}${done ? letter(482, 274, 0.72, true) : ''}${done > 2 ? letter(562, 274, 0.72, true, 3) : ''}${juno(664, 398)}`;
+    return `${floor()}<path d="M70 306h660v24H70z" fill="var(--ink)"/>${[110, 230, 350, 470, 590, 690].map((x) => `<circle cx="${x}" cy="342" r="16" fill="var(--soft)"/><g class="turn"><circle cx="${x}" cy="342" r="16" fill="none"/><path d="M${x} 330v24M${x - 12} 342h24" stroke="var(--ink)" stroke-width="4"/></g>`).join('')}<path d="M236 60h150l-28 60h-94z" fill="var(--lit)"/>${letter(311, 54, 0.7, false, -12)}<rect x="196" y="116" width="230" height="192" rx="10" fill="var(--glow)"/><rect x="222" y="140" width="178" height="60" rx="5" fill="var(--ink)"/><text x="311" y="180" text-anchor="middle" style="font-size:30px;fill:var(--sun)">${['?', 'gr[ae]y', 'KB-204', '{4}', '\\b', '[^ ]'][done]}</text>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${243 + i * 34}" cy="232" r="11" fill="var(--${i < done ? 'sun' : 'ink'})"/>`).join('')}<path d="M222 262h178v22H222z" fill="var(--ink)"/>${letter(120, 274, 0.72)}${done ? letter(482, 274, 0.72, true) : ''}${done > 2 ? letter(562, 274, 0.72, true, 3) : ''}${juno(664, 398)}`;
   },
   /** His ship. The windows light up while you read. */
   ship: () => {
@@ -77,7 +77,7 @@ const views: Record<string, () => string> = {
             ((i * 47) % 70) - 35,
           );
     });
-    return `<rect y="-700" width="800" height="1800" fill="var(--soft)"/><rect x="50" y="8" width="700" height="430" rx="12" fill="var(--lit)"/>${all.join('')}`;
+    return `<rect y="-700" width="800" height="1800" fill="var(--soft)"/><rect x="50" y="8" width="700" height="430" rx="12" fill="var(--lit)"/>${all.map((one, i) => (i % 5 === 2 ? `<g class="breathe" style="animation-delay:-${i % 4}s">${one}</g>` : one)).join('')}`;
   },
   /** Number 14, at the top of fourteen steps. */
   door: () => {

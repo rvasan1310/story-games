@@ -8,7 +8,14 @@ const LANES = ['var(--glow)', '#8ec8ff', '#ffd98a', '#a7e3a1'];
 const HANDS =
   '<path d="M0 8v-48" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" transform="rotate(356)"/><path d="M0 8v-70" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" transform="rotate(312)"/>';
 const clockFace = (x: number, y: number, r: number) =>
-  `<g transform="translate(${x} ${y}) scale(${r / 80})"><circle r="92" fill="var(--mid)"/><circle r="80" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M0-72v${i % 3 ? 8 : 15}" stroke="var(--deep)" stroke-width="${i % 3 ? 4 : 7}" transform="rotate(${i * 30})"/>`).join('')}${HANDS}<circle r="7" fill="var(--glow)"/></g>`;
+  `<g transform="translate(${x} ${y}) scale(${r / 80})"><circle r="92" fill="var(--mid)"/><circle r="80" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M0-72v${i % 3 ? 8 : 15}" stroke="var(--deep)" stroke-width="${i % 3 ? 4 : 7}" transform="rotate(${i * 30})"/>`).join('')}${HANDS}<g transform="rotate(198)"><path class="tremble" d="M0 0v-64" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/></g><circle r="7" fill="var(--glow)"/></g>`;
+/** It rains all night, behind everything. */
+const weather = [...Array(34)]
+  .map(
+    (_, i) =>
+      `<path class="drop" style="animation-delay:-${(i * 0.13) % 1.1}s" d="M${((i * 173) % 1100) - 200} ${((i * 97) % 800) - 60}l-7 26" stroke="var(--lit)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`,
+  )
+  .join('');
 
 const shorten = (text: string, length: number) =>
   escapeHtml(text.length > length ? text.slice(0, length - 1) + '…' : text);
@@ -33,7 +40,7 @@ export function scene() {
   const rowHeight = wideScreen.matches ? 58 : 50;
   const repo: Repo | null = state.repo;
   const frame = (inside: string) =>
-    `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet"><rect x="-900" y="-900" width="2800" height="2800" fill="var(--deep)"/>${inside}</svg>`;
+    `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet"><rect x="-900" y="-900" width="2800" height="2800" fill="var(--deep)"/>${weather}${inside}</svg>`;
   if (!repo)
     return frame(
       `${clockFace(width / 2, height / 2 - 20, Math.min(width, height) * 0.3)}<text x="${width / 2}" y="${height - 28}" text-anchor="middle" style="font-size:24px;fill:var(--soft)">Nothing is being recorded</text>`,
