@@ -4,18 +4,20 @@
  * Its five chapters follow the five areas of the Security+ exam (SY0-701):
  *   1. General security concepts   2. Threats and weak spots   3. Security architecture
  *   4. Security operations         5. Running a security program
- * Only the first one is written so far, so the game is still `growing`. See index.ts.
+ * The first one is in this file. The others have a file each, named after their day.
  */
-import { changeMeter, say, speaker, tip } from '../../engine/print';
-import { file, folder } from '../../engine/shell';
+import { changeMeter, say, tip, word } from '../../engine/print';
+import { folder } from '../../engine/shell';
 import { state } from '../../engine/state';
 import { finish } from '../../engine/story';
 import type { Chapter } from '../../types';
 import { certificate, signature } from './commands';
 import { FENWICK, FORGED, PORTAL, REPLY, ROUTE, VAULT } from './evidence';
-
-const crane = speaker('MS CRANE', 210);
-const priya = speaker('PRIYA', 300);
+import { friday } from './friday';
+import { buttons, crane, from, priya, text } from './people';
+import { thursday } from './thursday';
+import { tuesday } from './tuesday';
+import { wednesday } from './wednesday';
 
 export const glossary: Record<string, string> = {
   'CIA triad': 'confidentiality, integrity, availability: secret, unchanged, and there when needed',
@@ -31,20 +33,37 @@ export const glossary: Record<string, string> = {
   'gpg --verify': 'checks a signature',
   certificate: 'says who a website belongs to, and who vouches for that',
   'openssl x509': 'reads a certificate',
+  'nmap -sn': 'asks a whole network who is there',
+  nmap: 'shows which ports of a computer are open',
+  'nmap -sV': 'also asks which version is behind each port',
+  'CVE, CVSS': 'the number of a known hole, and how bad it could be, from 0 to 10',
+  'apt install --only-upgrade': 'puts in the new version of one program',
+  'nc -zv': 'knocks on one port of one computer, and says if it opens',
+  segmentation: 'many small networks with doors between them, instead of a big one',
+  'ufw default deny routed': 'closes everything between the networks',
+  'ufw route allow': 'opens one door: from whom, to whom, on which port',
+  'least privilege': 'everybody gets what they need for their work, and nothing more',
+  'ufw show added': 'lists every rule that you have made',
+  SIEM: 'keeps the logs of every computer in one place, so that you can search them',
+  'splunk search': 'asks the SIEM a question',
+  'stats count by': 'counts the events for each user, address or source',
+  'stats dc': 'counts how many different values there are',
+  '| where': 'keeps only the lines with a big enough number',
+  'incident response': 'prepare, detect, analyze, contain, eradicate, recover, learn',
+  'risk register': 'a list of what could go wrong, how bad, how often, and who takes care of it',
+  'SLE, ARO, ALE': 'the loss from one time, times per year, and the loss per year',
+  bc: 'a calculator. Hand it a sum with a pipe',
+  'security policy': 'a rule that says who must do what, so that it can be checked',
+  'sha256sum -c': 'checks files against a list of fingerprints',
+  'gpg --detach-sign': 'signs a file with your private key',
 };
-
-/** Shows only the buttons that this step needs. The files on the desk are added by themselves. */
-const buttons = (...names: string[]) => {
-  state.chips = ['ls', 'cat', ...names];
-};
-const text = (body: string) => file(body, 'you');
-const from = (body: string) => file(body, 'priya');
 
 export const chapters: Record<number, Chapter> = {
   1: {
     name: 'The lock and the key',
     line: 'An inspector has one week to decide if the zoo is safe. She begins with your secrets.',
     look: 'ledger',
+    room: 'desk',
     teach: ['CIA triad', 'encryption', 'public key', 'digital signature', 'certificate'],
     cwd: ['office'],
     know: ['ls', 'cat'],
@@ -118,6 +137,7 @@ export const chapters: Record<number, Chapter> = {
             a.text.includes('GATE CODES') &&
             'That opens it again, because you know the passphrase. Look at it without opening it: <code>cat vault.txt.gpg</code>'),
         onPass() {
+          word('ciphertext');
           crane('Very nice. I cannot read a word of it.');
           say('She turns your screen a little, and points with the very small pencil.');
           crane('I can read this one, though.');
@@ -255,9 +275,7 @@ export const chapters: Record<number, Chapter> = {
             'The first one is good. The second one is <b>BAD</b>. Somebody took a real message from Fenwick, changed a few words, and hoped that nobody would check.',
           );
           priya('Neil. Who steals a panda and calls himself Neil?');
-          tip(
-            'A signature gives you two things: it really came from them, and it was not changed. They cannot say later that they never wrote it, either. That is called <b>non-repudiation</b>.',
-          );
+          word('non-repudiation');
           say('The false message also has a web address, for uploading the route.');
           crane('It has a little padlock in the browser. So it must be safe. Yes?');
           const here = state.root.d.office.d;
@@ -291,6 +309,7 @@ export const chapters: Record<number, Chapter> = {
           tip(
             'That is a <b>self-signed</b> certificate. The padlock means that nobody can listen in. It does not mean that you are talking to an honest person. For that, somebody you trust has to be the issuer.',
           );
+          word('certificate authority');
           priya(
             'So a man called Neil wants to be at our back gate on Thursday, at five in the morning.',
           );
@@ -401,4 +420,8 @@ export const chapters: Record<number, Chapter> = {
       crane('Secrets: acceptable. Tomorrow I will look for the holes.');
     },
   },
+  2: tuesday,
+  3: wednesday,
+  4: thursday,
+  5: friday,
 };

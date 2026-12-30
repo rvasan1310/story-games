@@ -2,6 +2,7 @@
 import { byId, calmMotion } from '../engine/dom';
 import { game, history, state } from '../engine/state';
 import { act, genericHint } from '../engine/story';
+import { plainQuotes } from '../engine/text';
 import { showMore } from './screen';
 
 let historyAt = 0;
@@ -104,7 +105,7 @@ export function setUpInput() {
   byId('in').onkeydown = commandKeys;
   byId('f').onsubmit = (event: Event) => {
     event.preventDefault();
-    const text = byId('in').value;
+    const text = plainQuotes(byId('in').value);
     byId('in').value = '';
     if (!text.trim() || text[0] === '#') return;
     history.push(text);

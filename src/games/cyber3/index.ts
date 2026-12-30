@@ -8,11 +8,11 @@ import { chapters, glossary } from './chapters';
 import { secretTools } from './commands';
 import { drawings } from './drawings';
 import { review } from './review';
+import { words } from './words';
 
 const game: Game = {
   id: 'cyber3',
   partOf: 'cyber',
-  growing: true,
   song: 'cyber',
   mode: 'line',
   title: 'The Inspector',
@@ -26,7 +26,7 @@ const game: Game = {
   counted: 'ideas learned',
   theme: () => 'ledger',
   realNote:
-    'These are real tools: GnuPG, shred and OpenSSL. On a real computer you make your own pair of keys first, with gpg --gen-key.',
+    'These are real tools: GnuPG, OpenSSL, Nmap, ufw and Splunk. The game knows a small part of each one. Only scan networks where you have permission.',
   outOfMeter: [
     'Out of coffee',
     'You fall asleep with your chin on the keyboard. When you wake up, Ms Crane has gone, and there is a note in very small letters: "Unattended computer. Minus ten."',
@@ -43,6 +43,14 @@ const game: Game = {
     'digital signature',
     'certificate',
     'openssl x509',
+    'CVE, CVSS',
+    'segmentation',
+    'least privilege',
+    'SIEM',
+    'incident response',
+    'risk register',
+    'SLE, ARO, ALE',
+    'security policy',
   ],
   review,
   chapters,
@@ -50,12 +58,16 @@ const game: Game = {
   crop: '560 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
-  forget: { 1: ['called', 'trap'] },
+  words,
+  forget: { 1: ['called', 'trap'], 2: ['fish'] },
   newState: (c) => {
     const start = shellState({ d: { [c.cwd[0]]: c.files() } }, c.cwd, 'larkspur');
     return {
       ...start,
       checked: {},
+      /** The network of this chapter, and the firewall in the middle of it. */
+      net: c.net?.(),
+      rules: [],
       /** A file on the desk, or undefined. */
       here: (name: string) => start.root.d[c.cwd[0]].d[name],
     };

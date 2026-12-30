@@ -1,5 +1,6 @@
 /**
- * gpg, shred and openssl, for The Inspector.
+ * Every command of The Inspector. gpg, shred and openssl are here, and the others in network.ts,
+ * siem.ts and proof.ts.
  *
  * Nothing here is really encrypted. A locked file remembers its text and who can open it, and the
  * messages are copied from GnuPG 2.4 and OpenSSL 3. tests/unit/inspector.test.ts checks the rest.
@@ -8,6 +9,9 @@ import { sha256 } from '../../engine/sha256';
 import { emit, fail, find } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Certificate } from './evidence';
+import { networkTools } from './network';
+import { proofTools } from './proof';
+import { splunk, unquoted } from './siem';
 
 /** Text that nobody can read. It is always the same for the same file, because saves are replayed. */
 export function scramble(text: string): string {
@@ -85,6 +89,7 @@ function gpgOptions(args: string[]) {
     '--recipient': 'r',
     '--list-keys': 'k',
     '--verify': 'v',
+    '--detach-sign': 'b',
   };
   const does: string[] = [];
   const files: string[] = [];
@@ -97,10 +102,10 @@ function gpgOptions(args: string[]) {
     }
     const letters = arg.startsWith('--') ? [long[arg]] : [...arg.slice(1)];
     for (const letter of letters) {
-      if (!letter || !'cedrkv'.includes(letter) || arg === '-v')
+      if (!letter || !'cedrkvb'.includes(letter) || arg === '-v')
         fail(
           `gpg: invalid option "${arg}"`,
-          'In this chapter you need <code>-c</code>, <code>-e -r</code>, <code>-d</code>, <code>--list-keys</code> and <code>--verify</code>.',
+          'You need <code>-c</code>, <code>-e -r</code>, <code>-d</code>, <code>--list-keys</code>, <code>--verify</code> and <code>--detach-sign</code>.',
         );
       if (letter === 'r') recipient = args[++i];
       else does.push(letter);
@@ -126,12 +131,18 @@ function verify([sigPath, textPath]: string[]) {
   const good = sha256(text.node.t) === sig.signs;
   state.checked = { ...state.checked, [text.name]: good ? 'good' : 'bad' };
   emit('verify', { file: text.name, now: sha256(text.node.t), signed: sig.signs });
-  return `${textPath ? '' : `gpg: assuming signed data in '${guess}'\n`}gpg: Signature made Mon Jan 11 10:12:44 2027 GMT
-gpg:                using EDDSA key ${FINGERPRINTS.fenwick}
-gpg: ${good ? 'Good' : 'BAD'} signature from "${KEYS.fenwick}" [full]`;
+  return `${textPath ? '' : `gpg: assuming signed data in '${guess}'\n`}gpg: Signature made ${sig.by ? 'Fri Jan 15 05:41:20' : 'Mon Jan 11 10:12:44'} 2027 GMT
+gpg:                using EDDSA key ${FINGERPRINTS[sig.by || 'fenwick']}
+gpg: ${good ? 'Good' : 'BAD'} signature from "${KEYS[sig.by || 'fenwick']}" [${sig.by ? 'ultimate' : 'full'}]`;
 }
 
-export const secretTools: Record<string, (args: string[]) => string> = {
+export const secretTools: Record<string, (args: string[], piped?: string) => string> = {
+  ...networkTools,
+  ...proofTools,
+  splunk,
+  stats: unquoted('stats'),
+  where: unquoted('where'),
+
   gpg(args) {
     const { does, files, recipient, wantsRecipient } = gpgOptions(args);
     if (does === 'k') {
@@ -169,6 +180,12 @@ export const secretTools: Record<string, (args: string[]) => string> = {
       return text;
     }
 
+    if (does === 'b') {
+      if (state.here(`${name}.sig`)) fail(`gpg: ${name}.sig exists already`, 'It is signed.');
+      put(`${name}.sig`, { ...signature(node.t), own: 'you', by: 'larkspur' });
+      emit('sign', { file: name });
+      return '';
+    }
     if (node.secret) fail(`gpg: ${name} is locked already`, 'Once is enough.');
     if (node.cert || node.signs)
       fail('You stop yourself.', 'That one is not a secret. Everybody may see it.');

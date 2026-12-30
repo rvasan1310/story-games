@@ -13,12 +13,18 @@ const DRAWN: [string, number, string[]][] = [
     1,
     ['gpg -c', 'shred', 'gpg --list-keys', 'gpg -e', 'gpg -d', 'gpg --verify', 'openssl'],
   ],
+  ['cyber3', 2, ['cat', 'nmap', 'apt']],
+  ['cyber3', 3, ['nc', 'ufw']],
+  ['cyber3', 4, ['splunk']],
+  ['cyber3', 5, ['|', '>', 'sha256sum', 'cp', 'gpg --detach-sign']],
 ];
 const kind = (line: string) =>
-  line.includes('|')
-    ? '|'
-    : line.match(/>>?/)?.[0] ||
-      line.match(/^(\.\/|gpg \S+|\S+)/)![0].replace('gpg -e -r', 'gpg -e');
+  line.startsWith('splunk')
+    ? 'splunk'
+    : line.includes('|')
+      ? '|'
+      : line.match(/>>?/)?.[0] ||
+        line.match(/^(\.\/|gpg \S+|\S+)/)![0].replace('gpg -e -r', 'gpg -e');
 
 for (const [game, chapter, commands] of DRAWN)
   test(`${game}, chapter ${chapter}: shows what every command does @phone`, async ({ page }) => {

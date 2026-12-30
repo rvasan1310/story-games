@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { review as cloud } from '../../src/games/cloud/review';
 import { review as cyber } from '../../src/games/cyber/review';
 import { review as cyber2 } from '../../src/games/cyber2/review';
+import { review as cyber3 } from '../../src/games/cyber3/review';
 import { review as docker } from '../../src/games/docker/review';
 import { review as git } from '../../src/games/git/review';
 import { review as linux2 } from '../../src/games/linux2/review';
@@ -24,6 +25,7 @@ const reviews = {
   sql,
   cyber,
   cyber2,
+  cyber3,
   net2,
   linux2,
   cloud,

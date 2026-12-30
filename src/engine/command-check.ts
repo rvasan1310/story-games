@@ -1,10 +1,10 @@
 /** Checks typed commands in the review quizzes of the terminal games. */
-import { escapeHtml } from './text';
+import { escapeHtml, plainQuotes } from './text';
 import type { Question, Verdict } from '../types';
 
 /** Ignores differences that do not matter: extra spaces, the kind of quotes, a last semicolon. */
 export const tidy = (typed: string) =>
-  typed
+  plainQuotes(typed)
     .trim()
     .replace(/;$/, '')
     .replace(/'/g, '"')

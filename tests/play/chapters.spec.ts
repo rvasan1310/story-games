@@ -4,7 +4,7 @@ test('players can see how many chapters there are @phone', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-k="sql"] .parts')).toHaveText('5 chapters');
   await expect(page.locator('[data-k="linux"] .parts')).toHaveText('2 parts, 10 chapters');
-  await expect(page.locator('[data-k="cyber"] .parts')).toHaveText('3 parts, 11 chapters');
+  await expect(page.locator('[data-k="cyber"] .parts')).toHaveText('3 parts, 15 chapters');
   await expect(page.locator('[data-k="python"] .parts')).toHaveText('4 parts, 20 chapters');
   await page.click('[data-k="linux"]');
   await expect(page.locator('#go')).toHaveText('Start chapter 1 of 5');
@@ -63,9 +63,7 @@ test('the time bar explains itself, starts full and goes down @phone', async ({ 
   await expect(page.locator('#air')).toContainText('98% left');
 });
 
-test('every part links to the others, and says when more chapters are coming @phone', async ({
-  page,
-}) => {
+test('every part links to the others @phone', async ({ page }) => {
   await page.goto('/');
   await page.click('[data-k="cyber"]');
   await expect(page.locator('.part h2')).toHaveText([
@@ -75,7 +73,7 @@ test('every part links to the others, and says when more chapters are coming @ph
   await expect(page.locator('.coming')).toHaveCount(0);
   await page.click('[data-part="cyber3"]');
   await expect(page.locator('#gt')).toHaveText('The Inspector');
-  await expect(page.locator('.coming')).toBeVisible();
+  await expect(page.locator('.coming')).toHaveCount(0);
   await page.click('[data-part="cyber2"]');
   await expect(page.locator('#gt')).toHaveText('The Night Shift');
   await expect(page.locator('.part')).toHaveCount(2);

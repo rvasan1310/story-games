@@ -1,4 +1,4 @@
-/** What gpg, shred and openssl do, for the panel over the picture. See engine/show.ts. */
+/** What the commands of The Inspector do, for the panel over the picture. See engine/show.ts. */
 import { arrow, b, fileIcon, lines, lock } from '../../engine/show';
 import { escapeHtml } from '../../engine/text';
 import type { Draw } from '../../types';
@@ -76,4 +76,117 @@ export const drawings: Record<string, Draw> = {
         .join('')}</div>`,
     ];
   },
+
+  /* ---------- the network ---------- */
+
+  scan: (_, { hosts }) => [
+    `Calls every address, and writes down who answers: <b>${hosts.length}</b>.`,
+    `<div class="cards">${hosts
+      .map(
+        ({ ip, name }: { ip: string; name: string }, i: number) =>
+          `<span class="card ${name ? '' : 'secret'}" style="--i:${i}">${escapeHtml(name || '?')} <small>${ip.replace(/^.*\./, '.')}</small></span>`,
+      )
+      .join('')}</div>`,
+  ],
+
+  ports: (_, { host, versions }) => [
+    `Knocks on 1000 doors of ${b(host.ip)}. ${host.ports.length === 1 ? '<b>One</b> opens' : `<b>${host.ports.length}</b> open`}${versions ? ', and it asks which <b>version</b> is behind it' : ''}.`,
+    `<div class="row"><div class="doors">${[...Array(8)]
+      .map((_, i) => `<span class="door ${i < host.ports.length ? 'open' : ''}"></span>`)
+      .join('')}</div><div class="page">${host.ports
+      .map(
+        ([port, service, version]: [number, string, string], i: number) =>
+          `<i style="--i:${i}"><b>${port}</b> ${escapeHtml(versions ? version : service)}</i>`,
+      )
+      .join('')}</div></div>`,
+  ],
+
+  upgrade: (_, { name, was, now }) => [
+    `Takes the old ${b(name)} out, and puts the new one in. The hole is gone with it.`,
+    `<div class="row"><span class="node stopped">${was}</span>${arrow}<span class="node here arrives">${now}</span></div>`,
+  ],
+
+  knock(_, { name, port, result }) {
+    const says: Record<string, string> = {
+      open: `Knocks on port ${b(port)} of ${b(name)}. <b>It opens.</b>`,
+      closed: `Knocks on port ${b(port)} of ${b(name)}. It is there, but <b>nothing listens</b> on that port.`,
+      blocked: `Knocks on port ${b(port)} of ${b(name)}. <b>No answer.</b> The wall in between throws the knock away.`,
+    };
+    return [
+      says[result],
+      `<div class="row"><span class="node">you</span>${arrow}${result === 'blocked' ? '<span class="wall shake"></span>' : ''}<span class="node ${result === 'open' ? 'here' : 'stopped'}">${escapeHtml(name)} :${escapeHtml(port)}</span></div>`,
+    ];
+  },
+
+  walls: () => [
+    'Closes <b>everything</b> between the rooms. From now on, only what you allow may pass.',
+    `<div class="row spread">${['visitors', 'keepers', 'gadgets', 'servers']
+      .map(
+        (room, i) =>
+          `${i ? `<span class="wall grows" style="--i:${i}"></span>` : ''}<small>${room}</small>`,
+      )
+      .join('')}</div>`,
+  ],
+
+  rule: (_, { rule }) => [
+    `Opens <b>one door</b> in the wall${rule.port ? `: port ${b(String(rule.port))}, and nothing else` : ', for <b>every</b> port'}.`,
+    `<div class="row"><span class="node">${escapeHtml(rule.from)}</span>${arrow}<span class="node here arrives">${escapeHtml(rule.to)}${rule.port ? ` :${rule.port}` : ''}</span></div>`,
+  ],
+
+  rules: (_, { rules }) => [
+    `Lists every door that you opened: <b>${rules.length}</b>. Everything else stays closed.`,
+    `<div class="page wide">${rules
+      .map(
+        (rule: any, i: number) =>
+          `<i style="--i:${i}">${escapeHtml(rule.from)} → <b>${escapeHtml(rule.to)}</b> :${rule.port || 'all'}</i>`,
+      )
+      .join('')}</div>`,
+  ],
+
+  /* ---------- the logs ---------- */
+
+  search(_, { rows, table, steps, first }) {
+    const parts = [first, ...steps];
+    const says = table
+      ? 'Takes the events from the first part, and hands them on. Each <b>|</b> makes the answer smaller.'
+      : `Looks through every log at once, and finds <b>${rows.length}</b> event${rows.length === 1 ? '' : 's'}.`;
+    const flow = `<div class="pipe">${parts
+      .map(
+        (part: string, i: number) =>
+          `<span class="node arrives" style="--i:${i}">${escapeHtml(part)}</span>`,
+      )
+      .join(arrow)}</div>`;
+    if (!table || !rows.length) return [says, flow];
+    const names = Object.keys(rows[0]);
+    const amount = (row: any) => +row[names[names.length - 1]] || 0;
+    const most = Math.max(1, ...rows.map(amount));
+    return [
+      says,
+      `${flow}<div class="bars">${[...rows]
+        .sort((x: any, y: any) => amount(y) - amount(x))
+        .slice(0, 4)
+        .map(
+          (row: any, i: number) =>
+            `<small>${escapeHtml(names.length > 1 ? row[names[0]] : 'all')}</small><span style="--i:${i};--w:${Math.max(3, (amount(row) / most) * 100)}%"></span><b>${amount(row)}</b>`,
+        )
+        .join('')}</div>`,
+    ];
+  },
+
+  /* ---------- the last day ---------- */
+
+  check: (_, { files }) => [
+    'Makes a new <b>fingerprint</b> of every file, and compares it to the one on the list.',
+    `<div class="cards">${files
+      .map(
+        ({ name, good }: { name: string; good: boolean }, i: number) =>
+          `<span class="card ${good ? '' : 'secret'}" style="--i:${i}">${fileIcon(lines)}${escapeHtml(name)} <b>${good ? '=' : '≠'}</b></span>`,
+      )
+      .join('')}</div>`,
+  ],
+
+  sign: (_, { file }) => [
+    `Signs ${b(file)} with <b>your private key</b>. The text stays readable, and the signature is a file next to it.`,
+    `<div class="row">${named(fileIcon(lines), file)}${named(key(), 'your private key')}${arrow}${named(fileIcon(lock(false)), `${file}.sig`, 'arrives')}</div>`,
+  ],
 };
