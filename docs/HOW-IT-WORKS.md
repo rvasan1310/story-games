@@ -16,7 +16,7 @@ src/
     command-check.ts    checks typed commands in the review quizzes
     shell.ts            the simple terminal of most part 1 games
     python.ts           our Python
-    sql.ts              runs real SQLite
+    sql/                runs real SQLite, checks answers, and draws what a query does
     bash/               our bash: Linux part 3 and 4, and under Git part 2 and 3
     git/                our Git
     network/            our network: Networking part 3 and 4
@@ -120,7 +120,7 @@ steps. Moving it to `steps` would be a very good advanced project.
 
 |                                                   |                                                                                                                                                                                     |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SQL                                               | Real SQLite                                                                                                                                                                         |
+| SQL                                               | Real SQLite. We ran the answers of part 2 in PostgreSQL 16 as well: 45 of 47 are the same there, and the other two use `strftime`, which only SQLite has                            |
 | Python                                            | Our own small version. The tests compare it with real Python 3                                                                                                                      |
 | Git, part 1                                       | Our own simple version. The tests run the same commands in real Git                                                                                                                 |
 | Git, part 2 and 3                                 | Our own Git, in `src/engine/git`. 474 lines give the same answer as real Git 2.43. The hub is pretend, and so are the pull requests: `gh` is a copy of the real one from its manual |

@@ -66,7 +66,7 @@ const PAIRS: Record<string, [string, number]> = {
 
 /** What a quick button types in the code editor: [text, cursor steps back]. */
 export const chipText = (name: string): [string, number] =>
-  PAIRS[name] || [game.id === 'sql' && /^\w+$/.test(name) ? name + ' ' : name, 0];
+  PAIRS[name] || [game.sql && /^\w+$/.test(name) ? name + ' ' : name, 0];
 
 /** Commands that are complete by themselves, so no space is added after them. */
 const COMPLETE =

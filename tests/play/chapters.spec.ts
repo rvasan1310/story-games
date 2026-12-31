@@ -3,7 +3,7 @@ import { answer, openGame } from './helpers';
 
 test('players can see how many chapters there are @phone', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-k="sql"] .parts')).toHaveText('5 chapters');
+  await expect(page.locator('[data-k="sql"] .parts')).toHaveText('2 parts, 10 chapters');
   await expect(page.locator('[data-k="linux"] .parts')).toHaveText('4 parts, 20 chapters');
   await expect(page.locator('[data-k="net"] .parts')).toHaveText('4 parts, 20 chapters');
   await expect(page.locator('[data-k="cyber"] .parts')).toHaveText('3 parts, 15 chapters');
@@ -83,7 +83,7 @@ test('every part links to the others @phone', async ({ page }) => {
   await expect(page.locator('#gt')).toHaveText('Something Is Loose');
   // Games with one part have no links.
   await page.click('#tohub');
-  await page.click('[data-k="sql"]');
+  await page.click('[data-k="docker"]');
   await expect(page.locator('.part')).toHaveCount(0);
 });
 

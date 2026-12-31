@@ -91,7 +91,7 @@ export const chapters: Record<number, Chapter> = {
           'SELECT * FROM rooms\nWHERE number = 313',
         ],
         want: 'SELECT * FROM rooms WHERE number = 313',
-        needs: /where/i,
+        needs: /rooms[\s\S]*where[\s\S]*313/i,
         learn: 'WHERE',
         onPass() {
           say(

@@ -277,3 +277,19 @@
   --ink: #17282e;
   --soft: #44585e;
 }
+
+/* An old railway timetable: cream paper, green ink, and a red line. */
+.timetable {
+  color-scheme: light;
+  --alarm: #a92a1c;
+  --bg: #fbf4e6;
+  --deep: #f0e2c8;
+  --mid: #d9bf94;
+  --lit: #93744a;
+  --glow: #1d5c48;
+  --second: #a63a2b;
+  --third: #7a5a14;
+  --wall: #cddccb;
+  --ink: #1d2520;
+  --soft: #55543f;
+}

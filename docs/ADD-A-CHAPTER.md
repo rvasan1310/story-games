@@ -115,6 +115,17 @@ It has four parts, in this order: `python` (the basics), `python2` (real program
 - **Our Python** is `src/engine/python.ts`. If you need something new in it, add a small program to
   `tests/unit/real/python-answers.json` with `tests/unit/real/python.py`. It writes down what real Python does, and `npm test` compares.
 
+## The SQL stories
+
+Both run real SQLite. `src/engine/sql/game.ts` has everything that they share, and the story brings its own tables
+(`hotel.ts`, `railway.ts`). A task has a `want`: a query with the right answer. Any SQL that finds the same rows is right.
+
+- `needs` says what the query must contain, if the right rows could be found by luck.
+- `slips` are typical mistakes, and what to say about them.
+- Write every column that you show into `GROUP BY`. SQLite does not mind if you forget one, and most other databases do.
+
+`tests/unit/sql2.test.ts` types every hint, and also every wrong answer that we could think of.
+
 ## Words and drawings
 
 Every game explains its words, and shows what each command does.

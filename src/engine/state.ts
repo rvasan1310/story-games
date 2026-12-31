@@ -14,6 +14,7 @@ export const GAME_IDS = [
   'net',
   'git',
   'sql',
+  'sql2',
   'cyber',
   'cyber2',
   'net2',

@@ -4,10 +4,8 @@
  * It uses a different database from the story, so players have to understand SQL, not remember
  * the hotel. Every try starts with a fresh copy, so nothing they type can break the next question.
  */
-import { escapeHtml } from '../../engine/text';
-import { compare, drawTable, newDatabase, query } from '../../engine/sql';
-import type { Question, Review, Verdict } from '../../types';
-import { explain, isForbidden } from './help';
+import { sqlQuiz } from '../../engine/sql/quiz';
+import type { Question, Review } from '../../types';
 
 export const cafe = `
   CREATE TABLE dishes (id INTEGER, name TEXT, kind TEXT, price INTEGER);
@@ -167,58 +165,11 @@ const questions: Question[] = [
   },
 ];
 
-/** Runs some SQL on a fresh café and reports what it showed and what it changed. */
-function attempt(sql: string, after?: string) {
-  const db = newDatabase(cafe);
-  try {
-    const shown = query(db, sql);
-    const changed = db.getRowsModified();
-    return { shown, changed, end: after ? query(db, after) : shown };
-  } finally {
-    db.close();
-  }
-}
-
-export function check(question: Question, sql: string): Verdict {
-  if (isForbidden(sql))
-    return { result: 'free', message: 'The café only needs you to read and write rows.' };
-  const { after, answer, ordered } = question;
-  let mine;
-  try {
-    mine = attempt(sql, after);
-  } catch (problem: any) {
-    return {
-      result: 'free',
-      output: 'Error: ' + escapeHtml(problem.message),
-      message:
-        explain(
-          problem.message,
-          '<code>dishes</code>, <code>orders</code> and <code>waiters</code>',
-        ) + ' This did not use up a try.',
-    };
-  }
-  const isSelect = /^\s*(select|with)\b/i.test(sql);
-  const output = mine.shown.columns.length
-    ? escapeHtml(drawTable(mine.shown, 6))
-    : isSelect
-      ? '(no rows)'
-      : `${mine.changed} row(s) changed`;
-  if (after && isSelect)
-    return { result: 'free', output, message: 'Looking is free. Now make the change.' };
-
-  const best = attempt(answer, after);
-  const same = compare(mine.end, best.end, ordered);
-  if (same === true) return { result: 'right', output };
-  if (!after) return { result: 'wrong', output, message: same };
-  return {
-    result: 'wrong',
-    output,
-    message:
-      mine.changed === best.changed
-        ? 'That changed the right number of rows, but not in the way the question asks.'
-        : `It should change ${best.changed} row${best.changed === 1 ? '' : 's'}, but it changed ${mine.changed}.`,
-  };
-}
+export const check = sqlQuiz(
+  cafe,
+  '<code>dishes</code>, <code>orders</code> and <code>waiters</code>',
+  'The café',
+);
 
 export const review: Review = {
   intro:

@@ -3,7 +3,7 @@ import { loadSql, newDatabase, query } from '../../src/engine/sql';
 import { games } from '../../src/games';
 import { address } from '../../src/games/net/drawings';
 import { joinGroups, takeApart } from '../../src/games/regex/drawings';
-import { clauses, drawQuery } from '../../src/games/sql/drawings';
+import { clauses, drawQuery } from '../../src/engine/sql/drawings';
 import { hotel } from '../../src/games/sql/hotel';
 
 const placed = Object.values(games).filter((game) => game.wordsAt);
@@ -77,7 +77,24 @@ it('counts the rows after every step of a query, and changes nothing', async () 
   expect(draw(missing)).toContain('LEFT JOIN');
   expect(draw(missing)).toContain('in rooms: 46 rows');
   expect(draw('SELECT * FROM stays WHERE room = 313;')).toContain('room = 313: 6 rows');
-  expect(draw('SELECT * FROM stays WHERE id IN (SELECT 1)')).toBe(' ');
+  expect(draw('SELECT * FROM stays WHERE id IN (SELECT 1 UNION SELECT 2)')).toContain(
+    'is answered first: a list of 2 rows',
+  );
+  expect(draw('SELECT name FROM guests WHERE id = (SELECT MAX(id) FROM guests)')).toContain(
+    'is answered first:  106',
+  );
+  const none = `SELECT s.room FROM stays s
+    WHERE NOT EXISTS (SELECT * FROM rooms r WHERE r.number = s.room)`;
+  expect(draw(none)).toContain('is asked again for  every row');
+  expect(draw('SELECT room, COUNT(*) AS n FROM stays GROUP BY room HAVING n > 5')).toMatch(
+    /24 piles.*only the piles where n &#62; 5: 1/,
+  );
+  expect(draw('WITH a AS (SELECT 1 AS x), b AS (SELECT 2) SELECT x FROM a')).toMatch(
+    /WITH.*a : 1 row.*WITH.*b : 1 row/,
+  );
+  expect(draw('SELECT name FROM guests EXCEPT SELECT name FROM staff')).toMatch(
+    /18 rows.*EXCEPT.*10 rows/,
+  );
 });
 
 it('puts an address on the right street', () => {

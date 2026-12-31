@@ -1,23 +1,15 @@
 /** The Guest in 313: the SQL game. */
-import { escapeHtml } from '../../engine/dom';
-import { output, print, tip } from '../../engine/print';
-import { compare, drawTable, loadSql, newDatabase, query } from '../../engine/sql';
-import { replaying, state } from '../../engine/state';
-import { finish, passTask, spendTurn } from '../../engine/story';
+import { query } from '../../engine/sql';
+import { sqlGame, storyDatabase } from '../../engine/sql/game';
+import { state } from '../../engine/state';
 import type { Game } from '../../types';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
-import { explain, isForbidden } from './help';
 import { hotel } from './hotel';
 import { review } from './review';
-import { drawQuery } from './drawings';
-import { openPanel } from '../../engine/show';
 import { words, wordsAt } from './words';
 
-const TABLES = '<code>rooms</code>, <code>guests</code>, <code>stays</code> and <code>staff</code>';
-
 const count = (sql: string) => query(state.db, sql).rows[0][0] as number;
-const undo = () => state.db.run('ROLLBACK TO attempt');
 
 /** The last task has three good answers. Works out which ending the player wrote. */
 function lastLine(): string {
@@ -37,39 +29,9 @@ function lastLine(): string {
   return '';
 }
 
-/** Checks one attempt. Returns true, or a message to show. */
-function judge(sql: string, table: ReturnType<typeof query>): boolean | string {
-  const task = state.task;
-  if (task.final) {
-    const result = lastLine();
-    if (!(result in chapters[5].endings)) {
-      undo();
-      return result;
-    }
-    state.ending = result;
-    return true;
-  }
-  if (task.after) {
-    const now = query(state.db, task.after);
-    const verdict = compare(now, query(state.db, task.want));
-    if (verdict === true) return true;
-    undo();
-    return (
-      task.wrong?.(now.rows.length) ||
-      (now.rows.length
-        ? verdict
-        : 'That did not make the change we need, so the ledger is back as it was. Check each value.')
-    );
-  }
-  const verdict = compare(table, query(state.db, task.want), task.ordered);
-  if (verdict === true && task.needs && !task.needs.test(sql))
-    return 'Those are the right rows, but only by luck. Try it the way the task asks.';
-  return verdict;
-}
-
 const game: Game = {
+  ...sqlGame,
   id: 'sql',
-  mode: 'code',
   title: 'The Guest in 313',
   topic: 'SQL',
   pitch:
@@ -77,7 +39,6 @@ const game: Game = {
   blurb: "Ask a hotel's old ledger the right questions in real SQL, and find out who is upstairs.",
   meter: 'Night',
   sheetTitle: 'SQL you know',
-  counted: 'ideas learned',
   theme: () => 'plum',
   realNote: 'This is real SQL, running in a real SQLite database inside your browser.',
   outOfMeter: [
@@ -94,63 +55,10 @@ const game: Game = {
   words,
   wordsAt,
   forget: { 1: ['key', 'rang'], 2: ['asked'], 3: ['met'] },
-  prepare: loadSql,
   review,
-  newState: () => ({ db: newDatabase(hotel()), opened: false }),
-  prompt: () => 'SQL',
-  currentGoal: () => [state.task?.goal || '', ''],
-  showHint() {
-    const [nudge, answer] = state.task.hint;
-    if (!state.hintsShown) {
-      state.hintsShown = 1;
-      tip('Hint: ' + nudge);
-      tip('Press Hint again to see one way to write it.');
-      return;
-    }
-    tip('One way to write it:');
-    output(`<b class="answer">${escapeHtml(answer)}</b>`);
-  },
-  run(sql) {
-    print(escapeHtml(sql.trim()), 'cmd src');
-    if (isForbidden(sql)) {
-      tip('That is real SQL, but the ledger does not allow it. Stick to reading and writing rows.');
-      return;
-    }
-    // Every attempt can be undone, so a wrong answer never damages the ledger.
-    state.db.run('SAVEPOINT attempt');
-    let table;
-    try {
-      table = query(state.db, sql);
-    } catch (problem: any) {
-      undo();
-      output('Error: ' + escapeHtml(problem.message));
-      tip(explain(problem.message, TABLES) + ' Mistakes cost no time.');
-      return;
-    }
-    const drawing = !replaying && drawQuery(state.db, sql, table);
-    if (drawing) openPanel(...drawing);
-    if (table.columns.length) output(escapeHtml(drawTable(table)));
-    else if (/^\s*select/i.test(sql)) output('(no rows)');
-    else output(`${state.db.getRowsModified()} row(s) changed`);
-    // Looking around is free when the task is to change something.
-    if (/^\s*select/i.test(sql) && (state.task.after || state.task.final)) return;
-    if (!spendTurn()) return;
-    // SQLite shows no column names when nothing matched, so an empty answer is checked by hand.
-    const empty = !table.columns.length && /^\s*select/i.test(sql) && !state.task.after;
-    const verdict = empty
-      ? query(state.db, state.task.want).rows.length === 0 &&
-        (!state.task.needs || state.task.needs.test(sql)) &&
-        /rooms/i.test(sql) &&
-        /313/.test(sql)
-        ? true
-        : 'Nothing matched. Check the value after your condition.'
-      : judge(sql, table);
-    if (verdict === true) {
-      state.db.run('RELEASE attempt');
-      const ending = state.ending;
-      passTask();
-      if (ending) finish(ending);
-    } else if (verdict) tip(verdict);
-  },
+  newState: () => ({ db: storyDatabase(hotel()), opened: false }),
+  tables: '<code>rooms</code>, <code>guests</code>, <code>stays</code> and <code>staff</code>',
+  book: 'the ledger',
+  lastLine,
 };
 export default game;

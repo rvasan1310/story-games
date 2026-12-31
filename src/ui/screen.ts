@@ -71,6 +71,7 @@ export const CODE_CHIPS: Record<string, string[]> = {
   python2: ['print()', '" "', ':', '=', '( )', '[ ]', '.', 'f""', 'indent'],
   python4: ['print()', '" "', ':', '=', '==', '( )', '[ ]', '%', 'indent'],
   python3: ['self', '.', '( )', ':', '=', '" "', 'f""', 'indent'],
+  sql2: ['SELECT', 'FROM', 'JOIN', 'ON', 'GROUP BY', '( )', "' '", ','],
   sql: ['SELECT', '*', 'FROM', 'WHERE', "' '", '=', 'AND', ','],
 };
 
@@ -84,7 +85,7 @@ export function refresh() {
   byId('airb').style.width = meterLeft() + '%';
   byId('g').textContent = currentGoal()[0];
   byId('app').classList.toggle('bash', !!game.bash);
-  byId('app').classList.toggle('wrap', game.id === 'sql');
+  byId('app').classList.toggle('wrap', !!game.sql);
   byId('hint').hidden = state.over;
   byId('ps').innerHTML = state.ask ? 'word:' : game.prompt();
   byId('f').hidden = locked || isCode;
