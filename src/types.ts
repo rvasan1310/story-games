@@ -39,6 +39,12 @@ export interface Task {
   after?: string;
   /** SQL: a special message when the wrong number of rows changed. */
   wrong?: (rows: number) => string;
+  /** SQL: here the task is to see this error. */
+  fails?: RegExp;
+  /** SQL: the texts for the ? in the query. */
+  bind?: string[];
+  /** SQL: does not run this, and says why. */
+  never?: [RegExp, string];
   /** SQL: the player writes the ending. */
   final?: boolean;
   /** Terminal games: what a good file looks like, for a task that opens an editor. */

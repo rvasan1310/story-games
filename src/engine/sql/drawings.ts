@@ -1,6 +1,6 @@
 /** Shows what each part of a query does, with the real number of rows after every step. */
 import type { Database } from 'sql.js';
-import { query, type Table } from '.';
+import { query, statements, type Table } from '.';
 import { escapeHtml } from '../text';
 
 const PARTS = ['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT'];
@@ -90,7 +90,109 @@ const DONE: Record<string, string> = {
   INTERSECT: 'keeps only what is in both lists',
 };
 
-export function drawQuery(db: Database, sql: string, result: Table): [string, string] | undefined {
+/** What the rules of a column mean. */
+const RULES: [RegExp, string][] = [
+  [/\bprimary key\b/i, 'the number that every row is found by, never twice'],
+  [/\bnot null\b/i, 'may not be empty'],
+  [/\bunique\b/i, 'never the same twice'],
+  [/\bdefault\s+('[^']*'|[\w.]+)/i, 'if you say nothing: '],
+  [/\breferences\s+(\w+)/i, 'has to be a row in '],
+  [/\bcheck\s*\((.*)\)/i, 'only if '],
+];
+function rules(column: string): string {
+  const kind = /\bint/i.test(column)
+    ? 'a number'
+    : /\b(text|char|varchar)/i.test(column)
+      ? 'a text'
+      : '';
+  const found = RULES.map(([rule, says]) => {
+    const match = column.match(rule);
+    return match && says + (match[1] ? escapeHtml(match[1]) : '');
+  });
+  return [kind, ...found].filter(Boolean).join(', ') || 'a rule for the table';
+}
+/** Everything that builds, instead of asking. */
+function drawBuild(one: string): string[][] | undefined {
+  const text = clean(one);
+  const name = (rest: string) =>
+    text.match(new RegExp(`${rest}\\s+(?:if not exists\\s+)?(\\w+)`, 'i'))?.[1] || '';
+  if (/^begin\b/i.test(text)) return [['BEGIN', 'from here on, nothing is final']];
+  if (/^(commit|end)\b/i.test(text))
+    return [['COMMIT', 'now everything since BEGIN counts, all at once']];
+  if (/^rollback\b/i.test(text)) return [['ROLLBACK', 'everything since BEGIN never happened']];
+  if (/^create table/i.test(text)) {
+    const inside =
+      tokens(text)
+        .find((piece) => piece[0] === '(')
+        ?.slice(1, -1) || '';
+    const columns = cutAt(inside, /,/)
+      .map((column) => column.trim())
+      .filter(Boolean);
+    return [
+      ['CREATE TABLE', `a new table, <b>${name('table')}</b>, with nothing in it yet`],
+      ...columns.map((column) => [column.split(' ')[0], rules(column.slice(column.indexOf(' ')))]),
+    ];
+  }
+  if (/^alter table/i.test(text)) {
+    const column = text.replace(/^.*?\badd\s+(column\s+)?/i, '');
+    return [
+      ['ALTER TABLE', `changes <b>${name('table')}</b> itself. The rows stay`],
+      [column.split(' ')[0], `a new column: ${rules(column.slice(column.indexOf(' ')))}`],
+    ];
+  }
+  if (/^create (unique )?index/i.test(text))
+    return [
+      [
+        /unique/i.test(text) ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX',
+        `a sorted list, like at the end of a book: <b>${name('index')}</b>`,
+      ],
+      ['ON', escapeHtml(text.replace(/^.*?\bon\s+/i, ''))],
+      ...(/unique/i.test(text) ? [['UNIQUE', 'and nothing may be in it twice']] : []),
+    ];
+  if (/^create view/i.test(text))
+    return [
+      [
+        'CREATE VIEW',
+        `gives a question the name <b>${name('view')}</b>. It has no rows of its own`,
+      ],
+      ['AS', short(text.replace(/^.*?\bas\s+/i, ''), 80)],
+    ];
+}
+
+export function drawQuery(
+  db: Database,
+  sql: string,
+  result: Table,
+  open = false,
+): [string, string] | undefined {
+  const all = statements(sql);
+  const built = all.map(drawBuild);
+  if (built.some(Boolean)) {
+    const steps = all.flatMap(
+      (one, i) =>
+        built[i] || [
+          [one.split(/\s/)[0].toUpperCase(), short(clean(one).replace(/^\w+\s*/, ''), 60)],
+        ],
+    );
+    const control = all.some((one) => /^(begin|commit|end|rollback)\b/i.test(one));
+    return [
+      !control
+        ? 'This does not ask. It <b>builds</b>, and it stays.'
+        : open
+          ? 'You are <b>in the middle</b> of it. Nobody else sees this yet.'
+          : 'All of it, or nothing. There is <b>no half</b>.',
+      `<div class="pieces">${steps.map(([piece, means], i) => line(piece, means, i)).join('')}</div>`,
+    ];
+  }
+  const plan = sql.match(/^\s*explain query plan\s+([\s\S]*)/i);
+  if (plan) {
+    const how = String(result.rows[0]?.at(-1) ?? '');
+    const scan = /^SCAN/.test(how);
+    return [
+      `This does not run the question. It says <b>how</b> the database would do it.`,
+      `<div class="pieces">${line(how.split(' ')[0], scan ? 'reads <b>every</b> row, from the first to the last' : 'goes <b>straight there</b>', 0)}${/INDEX (\w+)/.test(how) ? line('INDEX', `with the help of <b>${how.match(/INDEX (\w+)/)![1]}</b>`, 1) : line('INDEX', 'there is none that helps', 1)}</div>`,
+    ];
+  }
   const changed = sql.trim().match(/^(insert|update|delete)\s+(?:into\s+|from\s+)?(\w+)/i);
   if (changed) {
     const says: Record<string, string> = {
@@ -104,7 +206,9 @@ export function drawQuery(db: Database, sql: string, result: Table): [string, st
       .trim();
     const kind = changed[1].toLowerCase();
     return [
-      `This does not ask. It <b>changes</b> the ledger, and there is no undo.`,
+      open
+        ? 'This <b>changes</b> the rows. But it began with BEGIN, so you can still go back.'
+        : 'This does not ask. It <b>changes</b> the rows, and there is no undo.',
       `<div class="pieces">${[
         line(changed[1].toUpperCase(), `${says[kind]} <b>${escapeHtml(changed[2])}</b>`, 0),
         kind !== 'insert'
@@ -210,6 +314,12 @@ export function drawQuery(db: Database, sql: string, result: Table): [string, st
         ? 'every column'
         : `${/^distinct/i.test(part.SELECT) ? 'each different ' : ''}${short(columns, 70)}${/count\(\*\)/i.test(columns) ? ' (how many)' : ''}`,
     );
+    // A window keeps all the rows, and lets each one look at the others.
+    if (/\bover\s*\(/i.test(columns))
+      add(
+        'OVER',
+        `${/partition by/i.test(columns) ? `begins again for each ${short(columns.match(/partition by\s+([\w.]+)/i)?.[1] || 'group')}, and ` : ''}keeps <b>every</b> row: ${rowsText(result.rows.length)}`,
+      );
     if (part['ORDER BY'])
       add(
         'ORDER BY',

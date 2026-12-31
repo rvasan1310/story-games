@@ -293,3 +293,19 @@
   --ink: #1d2520;
   --soft: #55543f;
 }
+
+/* A town where it always rains: grey light, wet stone, and one red umbrella. */
+.drizzle {
+  color-scheme: light;
+  --alarm: #a11b12;
+  --bg: #f4f6f8;
+  --deep: #dbe2e8;
+  --mid: #abbac7;
+  --lit: #6a7f92;
+  --glow: #a92440;
+  --second: #24577f;
+  --third: #7b5a08;
+  --wall: #c3d0db;
+  --ink: #16202a;
+  --soft: #465362;
+}

@@ -25,10 +25,20 @@ export interface Table {
 }
 
 /** Runs a query and returns the last table it produced. Throws SQLite's own error if it fails. */
-export function query(db: Database, sql: string): Table {
-  const result = db.exec(sql).at(-1);
+export function query(db: Database, sql: string, bind?: string[]): Table {
+  const result = db.exec(sql, bind).at(-1);
   return { columns: result?.columns || [], rows: (result?.values as Table['rows']) || [] };
 }
+
+/** Cuts "a; b;" into its statements. A ; inside of quotes does not count. */
+export const statements = (sql: string): string[] =>
+  sql
+    .split(/('(?:[^']|'')*')/)
+    .map((piece) => (piece[0] === "'" ? piece : piece.replaceAll(';', '\0')))
+    .join('')
+    .split('\0')
+    .map((one) => one.trim())
+    .filter(Boolean);
 
 const asText = (rows: Table['rows'], ordered: boolean) => {
   const lines = rows.map((row) => JSON.stringify(row));

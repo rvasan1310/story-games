@@ -5,21 +5,27 @@ import { compare, drawTable, newDatabase, query } from '.';
 import { explain, isForbidden } from './help';
 
 /** `setup` makes the tables, `tables` is their names for the help text, and `place` is who owns them. */
-export function sqlQuiz(setup: string, tables: string, place: string) {
+export function sqlQuiz(setup: string, tables: string, place: string, builds = false) {
   /** Runs some SQL on a fresh database and reports what it showed and what it changed. */
   function attempt(sql: string, after?: string) {
     const db = newDatabase(setup);
     try {
       const shown = query(db, sql);
-      const changed = db.getRowsModified();
+      // A CREATE does not touch any rows, and SQLite would still give the number from before.
+      const changed = /\b(insert|update|delete)\b/i.test(sql) ? db.getRowsModified() : 0;
       return { shown, changed, end: after ? query(db, after) : shown };
     } finally {
       db.close();
     }
   }
   return function check(question: Question, sql: string): Verdict {
-    if (isForbidden(sql))
-      return { result: 'free', message: `${place} only needs you to read and write rows.` };
+    if (isForbidden(sql, builds))
+      return {
+        result: 'free',
+        message: builds
+          ? `${place} does not allow that one. It can do a lot of damage.`
+          : `${place} only needs you to read and write rows.`,
+      };
     const { after, answer, ordered } = question;
     let mine;
     try {
@@ -36,7 +42,9 @@ export function sqlQuiz(setup: string, tables: string, place: string) {
       ? escapeHtml(drawTable(mine.shown, 6))
       : isSelect
         ? '(no rows)'
-        : `${mine.changed} row(s) changed`;
+        : builds && !mine.changed
+          ? 'Done.'
+          : `${mine.changed} row(s) changed`;
     if (after && isSelect)
       return { result: 'free', output, message: 'Looking is free. Now make the change.' };
 
@@ -58,8 +66,10 @@ export function sqlQuiz(setup: string, tables: string, place: string) {
       result: 'wrong',
       output,
       message:
-        mine.changed === best.changed
-          ? 'That changed the right number of rows, but not in the way the question asks.'
+        mine.changed === best.changed || !best.changed
+          ? best.changed
+            ? 'That changed the right number of rows, but not in the way the question asks.'
+            : 'That worked, but it is not what the question asks. Check the names and the rules.'
           : `It should change ${best.changed} row${best.changed === 1 ? '' : 's'}, but it changed ${mine.changed}.`,
     };
   };

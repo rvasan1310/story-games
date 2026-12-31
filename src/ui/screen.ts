@@ -71,6 +71,7 @@ export const CODE_CHIPS: Record<string, string[]> = {
   python2: ['print()', '" "', ':', '=', '( )', '[ ]', '.', 'f""', 'indent'],
   python4: ['print()', '" "', ':', '=', '==', '( )', '[ ]', '%', 'indent'],
   python3: ['self', '.', '( )', ':', '=', '" "', 'f""', 'indent'],
+  sql3: ['SELECT', 'FROM', 'WHERE', '( )', "' '", ',', ';', 'UPDATE', 'SET'],
   sql2: ['SELECT', 'FROM', 'JOIN', 'ON', 'GROUP BY', '( )', "' '", ','],
   sql: ['SELECT', '*', 'FROM', 'WHERE', "' '", '=', 'AND', ','],
 };

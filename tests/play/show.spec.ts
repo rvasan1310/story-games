@@ -3,7 +3,7 @@ import { openGame, playChapter } from './helpers';
 
 /** Everything that the player types shows what it does, in every chapter of these games. */
 const GAMES =
-  'linux,linux2,linux3,linux4,git2,git3,net,net2,net3,net4,git,sql,sql2,cyber,cyber2,cyber3,cloud,docker,regex'.split(
+  'linux,linux2,linux3,linux4,git2,git3,net,net2,net3,net4,git,sql,sql2,sql3,cyber,cyber2,cyber3,cloud,docker,regex'.split(
     ',',
   );
 /** These end their chapter, so the ending takes the place of the drawing. */

@@ -23,6 +23,7 @@ import python4 from './python4';
 import regex from './regex';
 import sql from './sql';
 import sql2 from './sql2';
+import sql3 from './sql3';
 
 export const games: Record<string, Game> = {
   linux,
@@ -39,6 +40,7 @@ export const games: Record<string, Game> = {
   net3,
   net4,
   sql2,
+  sql3,
   linux2,
   linux3,
   linux4,

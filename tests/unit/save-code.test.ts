@@ -28,7 +28,7 @@ it('brings back everything, and stays short enough to send in a message', async 
   const saves = everything();
   const code = await makeCode(saves);
   expect(code).toMatch(/^STORY1-[\w-]+$/);
-  expect(code.length).toBeLessThan(10_000);
+  expect(code.length).toBeLessThan(12_000);
   const back = await readCode(` ${code.slice(0, 50)}\n${code.slice(50)} `, games);
   for (const id of Object.keys(games)) {
     const { done, cmds, carry, review } = saves[id];

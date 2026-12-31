@@ -117,14 +117,17 @@ It has four parts, in this order: `python` (the basics), `python2` (real program
 
 ## The SQL stories
 
-Both run real SQLite. `src/engine/sql/game.ts` has everything that they share, and the story brings its own tables
-(`hotel.ts`, `railway.ts`). A task has a `want`: a query with the right answer. Any SQL that finds the same rows is right.
+All three run real SQLite. `src/engine/sql/game.ts` has everything that they share, and the story brings its own tables
+(`hotel.ts`, `railway.ts`, `office.ts`). A task has a `want`: a query with the right answer. Any SQL that finds the same rows is right.
 
 - `needs` says what the query must contain, if the right rows could be found by luck.
 - `slips` are typical mistakes, and what to say about them.
+- `check` looks at the result itself. Part 3 uses it for rules: `probe()` tries to break one, and leaves no trace.
+- `fails` is for a task where the error is the right answer, and `never` stops something before it runs.
+- Only a game with `builds: true` lets the player use `CREATE`, `ALTER` and `BEGIN`. Nobody may use `DROP`.
 - Write every column that you show into `GROUP BY`. SQLite does not mind if you forget one, and most other databases do.
 
-`tests/unit/sql2.test.ts` types every hint, and also every wrong answer that we could think of.
+`tests/unit/sql2.test.ts` and `sql3.test.ts` type every hint, and also every wrong answer that we could think of.
 
 ## Words and drawings
 
