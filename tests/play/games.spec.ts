@@ -64,7 +64,9 @@ for (const id of GAMES) {
       for (const picks of PICKS) await playChapter(page, n, picks);
     for (const [n, script] of TYPED[id] || []) await playChapter(page, n, [0], script);
     await page.click('#back');
-    const missing = await page.locator('#list li:not(.got)').count();
+    // Every chapter says, for example, "3 of 3 endings found".
+    const counts = await page.locator('#list li:not(.got)').allInnerTexts();
+    const missing = counts.filter((text) => !/^(\d+) of \1 /.test(text)).length;
     await page
       .locator('#sheet details')
       .evaluateAll((all) => all.forEach((d: any) => (d.open = true)));
