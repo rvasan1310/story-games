@@ -4,6 +4,9 @@ import { output, print, tip } from '../../engine/print';
 import { replaying, state } from '../../engine/state';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
@@ -58,17 +61,14 @@ function judgeSwap(task: Task, typed: string): true | string {
 }
 
 const game: Game = {
-  id: 'regex',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'The Room of Lost Letters',
-  topic: 'Regex',
-  pitch:
-    'Four million letters that nobody could deliver. For forty years, somebody has been writing to a street that does not exist.',
   blurb: 'Search a whole room of letters with patterns, and find out who Ada Quill is.',
   meter: 'Lamp',
   sheetTitle: 'Patterns you know',
   counted: 'signs learned',
-  theme: () => 'post',
   realNote:
     'Your patterns really ran, in the regex engine of your browser. Almost all of these signs work the same way in Python, in code editors and in many other programs.',
   outOfMeter: [
@@ -81,9 +81,8 @@ const game: Game = {
   concepts: ['plain text', 'greedy', 'piece by piece', '[abc]', '[^abc]'],
   review,
   chapters,
-  poster,
-  crop: '564 30 440 400',
   wideCrop: '440 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

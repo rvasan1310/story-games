@@ -1,6 +1,9 @@
 /** Eleven Minutes: part 2 of the SQL game. */
 import { sqlGame, storyDatabase } from '../../engine/sql/game';
 import type { Game } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, concepts, glossary } from './chapters';
 import { railway } from './railway';
@@ -9,18 +12,14 @@ import { words, wordsAt } from './words';
 
 const game: Game = {
   ...sqlGame,
-  id: 'sql2',
-  title: 'Eleven Minutes',
-  topic: 'SQL, part 2',
-  partOf: 'sql',
+  ...card,
+  why,
+  examples,
   song: 'sql',
-  pitch:
-    'A night train is eleven minutes late. Every night, for nine years, and nobody complains. Find out where the minutes go.',
   blurb:
     'Questions inside questions, three tables at once, two lists on top of each other, and a number that is eight times too big.',
   meter: 'Patience',
   sheetTitle: 'SQL you know, part 2',
-  theme: () => 'timetable',
   realNote:
     'This is real SQL, running in a real SQLite database inside your browser. We ran the same answers in PostgreSQL, a big database that many companies use. Only the weekday is written differently there.',
   outOfMeter: [
@@ -32,7 +31,6 @@ const game: Game = {
   concepts,
   chapters,
   poster,
-  crop: '500 0 460 460',
   wideCrop: '440 0 660 460',
   scene,
   words,

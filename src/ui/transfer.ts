@@ -2,7 +2,7 @@
 import { byId } from '../engine/dom';
 import { addProgress, makeCode, readCode } from '../engine/save-code';
 import { allSaves, writeSave } from '../engine/state';
-import { games } from '../games';
+import { loadGame, NoConnection } from '../games';
 
 const message = (text: string) => (byId('tmsg').textContent = text);
 
@@ -40,13 +40,15 @@ async function load(redraw: () => void) {
   const code = byId('tpaste').value.trim();
   if (!code) return message('Paste a code first.');
   try {
-    const found = await readCode(code, games);
+    const found = await readCode(code, loadGame);
     for (const [id, progress] of Object.entries(found)) addProgress(allSaves.games[id], progress);
     writeSave();
     redraw();
     byId('tpaste').value = '';
     message('Your progress is here. Anything you had on this device is still here too.');
-  } catch {
+  } catch (problem) {
+    if (problem instanceof NoConnection)
+      return message('No connection. Your code is fine: try again in a moment.');
     message('That code does not work. Copy all of it, from STORY1 to the very end.');
   }
 }

@@ -6,7 +6,6 @@
  *          -> passTask() -> nextStep() -> ... -> finish('ending')
  */
 import { hideCommand } from './show';
-import { why } from '../games/shared/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
 import { beep } from './music';
@@ -173,7 +172,7 @@ export function finish(key: string) {
   panel.className = 'end';
   panel.innerHTML = `
     <h2>${title}</h2><p>${summary}</p>
-    ${won ? `<dl>${lessons}</dl><p class="real"><b>In real life:</b> ${why[game.id].chapters[n - 1]}</p><p>${game.realNote}</p>` : ''}
+    ${won ? `<dl>${lessons}</dl><p class="real"><b>In real life:</b> ${game.why.chapters[n - 1]}</p><p>${game.realNote}</p>` : ''}
     ${won ? `<p class="next">${next ? `<b>Next: ${next.name}.</b> ${next.line}` : game.draft || game.growing ? 'The next chapter is still being written.' : 'That was the last chapter.'}</p>` : ''}
     <div>
       ${won && next ? `<button class="big" data-a="next">Play chapter ${n + 1}</button>` : ''}

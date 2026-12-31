@@ -1,6 +1,6 @@
 /** Git in the stories: it never breaks, whatever people type, and a saved game plays the same again. */
 import { expect, it } from 'vitest';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { commands } from '../../src/engine/git/commands';
 import { repo } from '../../src/engine/git/game';
 import { setGame, setState, startLog, state } from '../../src/engine/state';

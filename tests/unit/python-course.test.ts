@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runPython } from '../../src/engine/python';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 
 /** What a task says about some code. True means that it is right. */
 const judge = (task: any, code: string) => {

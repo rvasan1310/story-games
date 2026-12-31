@@ -1,21 +1,20 @@
 /** The front page (pick a subject) and each game's own dashboard. */
 import { byId, escapeHtml } from '../engine/dom';
 import { sync } from '../engine/music';
-import { why } from '../games/shared/why';
-import { examples } from '../games/shared/examples';
-import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
+import { allSaves, game, resetSave, save, writeSave } from '../engine/state';
 import { play, stopClock } from '../engine/story';
-import { games } from '../games';
-import type { Game } from '../types';
+import { cards } from '../games';
+import type { Card } from '../types';
+import { loadEarly, openGame } from './open';
 import { setUpReview, showReviewCard } from './review';
 import { focusInput, showAbout, showScreen } from './screen';
 
-const chaptersOf = (g: Game) => Object.keys(g.chapters).map(Number);
+const chaptersOf = (g: Card) => Array.from({ length: g.length }, (_, i) => i + 1);
 
 /** All parts of the same subject, in order: part 1, part 2 and so on. Drafts are left out. */
-function partsOf(g: Game): Game[] {
-  const first = g.partOf ? games[g.partOf] : g;
-  return [first, ...Object.values(games).filter((x) => x.partOf === first.id && !x.draft)];
+function partsOf(g: Card): Card[] {
+  const first = g.partOf ? cards[g.partOf] : g;
+  return [first, ...Object.values(cards).filter((x) => x.partOf === first.id && !x.draft)];
 }
 
 /** Pictures that are out of sight stand still, to save battery. */
@@ -29,12 +28,15 @@ function restCovers() {
   document.querySelectorAll('.game').forEach((card) => covers.observe(card));
 }
 
+/** The story behind the big button on the front page. */
+export let likely = 'linux';
+
 /** The front page. */
 export function showHub() {
   stopClock();
   document.documentElement.className = '';
   showScreen('hub');
-  byId('games').innerHTML = Object.values(games)
+  byId('games').innerHTML = Object.values(cards)
     .filter((g) => !g.partOf)
     .map((g) => {
       const saved = allSaves.games[g.id];
@@ -61,7 +63,7 @@ export function showHub() {
       </button>`;
     })
     .join('');
-  const subjects = Object.values(games).filter((g) => !g.partOf);
+  const subjects = Object.values(cards).filter((g) => !g.partOf);
   const chapters = subjects.flatMap(partsOf).flatMap(chaptersOf).length;
   byId('much').textContent = `${subjects.length} subjects, ${chapters} chapters`;
   // Somebody who has played before goes on where they were.
@@ -69,10 +71,8 @@ export function showHub() {
     partsOf(g).some((part) => allSaves.games[part.id].run?.log?.length),
   );
   byId('first').textContent = last ? `Continue ${last.topic}` : 'Start with Linux';
-  byId('first').onclick = () =>
-    byId('games')
-      .querySelector(`[data-k="${last?.id || 'linux'}"]`)!
-      .click();
+  likely = last?.id || 'linux';
+  byId('first').onclick = () => byId('games').querySelector(`[data-k="${likely}"]`)!.click();
   restCovers();
   byId('hub').scrollTop = 0;
   sync();
@@ -80,7 +80,7 @@ export function showHub() {
 
 /** What the tool is good for. Open for new players, and folded away once they have finished a chapter. */
 function showWhy(finished: number) {
-  const { title, what, who, after } = why[game.id];
+  const { title, what, who, after } = game.why;
   byId('why').open = !finished;
   byId('wq').textContent = title;
   byId('wa').textContent = what;
@@ -173,7 +173,7 @@ export function showDashboard() {
 
 /** What opens when the player taps a line of the cheat sheet. */
 function showExample(name: string) {
-  const [code, does, when] = examples[game.id][name];
+  const [code, does, when] = game.examples[name];
   const top = code
     ? `<h4>Try it</h4><pre>${escapeHtml(code)}</pre><h4>What it does</h4>`
     : '<h4>For example</h4>';
@@ -184,7 +184,7 @@ function showExample(name: string) {
 function showOtherParts() {
   byId('parts').innerHTML = partsOf(game)
     .map((part, i) => {
-      if (part === game) return '';
+      if (part.id === game.id) return '';
       const about = i
         ? `${part.pitch} You can start here if you already know the basics.`
         : 'New to this? Part 1 starts from the very beginning.';
@@ -198,15 +198,18 @@ export function setUpDashboard() {
   byId('games').onclick = (event: Event) => {
     const card = (event.target as HTMLElement).closest<HTMLElement>('.game');
     if (!card) return;
-    setGame(games[card.dataset.k!]);
-    showDashboard();
+    openGame(card.dataset.k!, card.querySelector<HTMLElement>('.cta')!);
   };
   byId('parts').onclick = (event: Event) => {
-    const id = (event.target as HTMLElement).dataset.part;
-    if (!id) return;
-    setGame(games[id]);
-    showDashboard();
+    const button = event.target as HTMLElement;
+    if (button.dataset.part) openGame(button.dataset.part, button);
   };
+  // A finger or a mouse arrives a moment before the tap. That moment is enough to load most of a story.
+  for (const arrives of ['pointerover', 'pointerdown', 'focusin'])
+    document.addEventListener(arrives, (event) => {
+      const target = (event.target as HTMLElement).closest?.<HTMLElement>('[data-k], [data-part]');
+      if (target) loadEarly(target.dataset.k || target.dataset.part!);
+    });
   byId('tohub').onclick = showHub;
   setUpReview();
   byId('back').onclick = showDashboard;

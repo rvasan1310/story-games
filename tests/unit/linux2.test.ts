@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, expect, it } from 'vitest';
 import { setGame, setState } from '../../src/engine/state';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { changeMode, entry, letters, may } from '../../src/games/linux2/access';
 import { commands } from '../../src/games/linux2/commands';
 import { readJob, when } from '../../src/games/linux2/schedule';

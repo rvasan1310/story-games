@@ -11,6 +11,9 @@ import {
 } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { commands } from './commands';
@@ -33,20 +36,16 @@ function runFile(path: string, args: string[]): string {
 useRunFile(runFile);
 
 const game: Game = {
-  id: 'linux2',
-  partOf: 'linux',
+  ...card,
+  why,
+  examples,
   song: 'linux',
   mode: 'line',
-  title: 'First Winter',
-  topic: 'Linux, part 2',
-  pitch:
-    'Forty people, three warm domes and ninety days of snow. Decide who may do what, and keep the heater alive.',
   blurb:
     'Permissions, sudo, services, scripts and schedules, on a planet that wants to freeze you.',
   meter: 'Warmth',
   sheetTitle: 'Linux you know, part 2',
   counted: 'ideas learned',
-  theme: () => 'snow',
   realNote:
     'These are real Linux commands, with shorter answers. Only <code>heat</code> and <code>temp</code> belong to this story.',
   outOfMeter: [
@@ -60,7 +59,6 @@ const game: Game = {
   review,
   chapters,
   poster,
-  crop: '520 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
   words,

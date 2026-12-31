@@ -3,6 +3,9 @@ import { say, tip } from '../../engine/print';
 import { completePath, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { alarmTools, textTools } from './commands';
@@ -11,20 +14,16 @@ import { drawings } from './drawings';
 import { words, wordsAt } from './words';
 
 const game: Game = {
-  id: 'cyber2',
-  partOf: 'cyber',
+  ...card,
+  why,
+  examples,
   song: 'cyber',
   mode: 'line',
-  title: 'The Night Shift',
-  topic: 'Cybersecurity, part 2',
-  pitch:
-    'Four alarms are ringing at the zoo, and three of them are nothing. Read alerts and logs the way a security team does.',
   blurb:
     'Sort real alarms from false ones, follow a thief through the logs, and find out how it began.',
   meter: 'Coffee',
   sheetTitle: 'Night shift skills',
   counted: 'ideas learned',
-  theme: () => 'owl',
   realNote:
     'The searching and sorting commands are real, and so is the way of working. The alarm system is made up, but every security team has a queue like it.',
   outOfMeter: [
@@ -54,7 +53,6 @@ const game: Game = {
   review,
   chapters,
   poster,
-  crop: '560 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
   words,

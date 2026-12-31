@@ -3,6 +3,9 @@ import { say, tip } from '../../engine/print';
 import { completePath, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { secretTools } from './commands';
@@ -11,20 +14,16 @@ import { review } from './review';
 import { words } from './words';
 
 const game: Game = {
-  id: 'cyber3',
-  partOf: 'cyber',
+  ...card,
+  why,
+  examples,
   song: 'cyber',
   mode: 'line',
-  title: 'The Inspector',
-  topic: 'Cybersecurity, part 3',
-  pitch:
-    'An inspector has one week to decide if the zoo is safe. Keep a secret, find the weak spots, and prove it.',
   blurb:
     'Lock up secrets, catch a forged message, and face the inspector. It follows the five areas of the Security+ exam.',
   meter: 'Coffee',
   sheetTitle: 'Security you can prove',
   counted: 'ideas learned',
-  theme: () => 'ledger',
   realNote:
     'These are real tools: GnuPG, OpenSSL, Nmap, ufw and Splunk. The game knows a small part of each one. Only scan networks where you have permission.',
   outOfMeter: [
@@ -55,7 +54,6 @@ const game: Game = {
   review,
   chapters,
   poster,
-  crop: '560 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
   words,

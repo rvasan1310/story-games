@@ -12,7 +12,7 @@
         'error',
         ({ target }) => {
           const file = target && (target.src || target.href);
-          if (!file || !file.startsWith(location.origin + '/assets/')) return;
+          if (window.arrived || !file || !file.startsWith(location.origin + '/assets/')) return;
           const tries = +(sessionStorage.retries || 0);
           if (tries > 4) return;
           sessionStorage.retries = tries + 1;

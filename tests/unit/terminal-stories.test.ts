@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { setGame, setState, startLog, state } from '../../src/engine/state';
 import { tools } from '../../src/engine/bash/run';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { said } from './helpers/page';
 import groups from './real/bash-lines.json';
 import { computer } from './helpers/computer';

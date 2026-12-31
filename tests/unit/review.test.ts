@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadSql } from '../../src/engine/sql';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { check, review } from '../../src/games/sql/review';
 
 beforeAll(loadSql);

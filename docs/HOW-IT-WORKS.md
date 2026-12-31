@@ -23,6 +23,7 @@ src/
     music/              the songs, and the instruments that play them
   ui/                 what you can see and click
     dashboard.ts        the front page and each game's dashboard
+    open.ts             loads a story and opens it
     screen.ts           draws the playing screen
     input.ts            the command line, the code editor and the quick buttons
     editor.ts           nano and vim
@@ -30,13 +31,16 @@ src/
     transfer.ts         the window for save codes
   games/              one folder for each game. The name of the folder is its id
     index.ts            all games, in order
-    shared/             moving.ts (people, fish, steam), why.ts and examples.ts
+    shared/             moving.ts (people, fish, steam)
     git/
+      card.ts             what the front page needs: title, picture, number of chapters
       index.ts            the settings of the game
       chapters.ts         the story
       art.ts              the pictures
       words.ts            the words that it explains
       review.ts           the quiz
+      why.ts              what it is good for
+      examples.ts         the cheat sheet
   styles/             one file for each part of the screen. themes.css has the colours
 tests/
   unit/               quick tests
@@ -47,6 +51,15 @@ tests/
 
 Some games have more files, if there is more to say. A computer that a chapter begins with is in `computer.ts` or `story.ts`,
 and evidence for a crime is in `evidence.ts`. Each one says what it is for in its first line.
+
+## How a story gets to the player
+
+The front page only loads the **cards** in `games/<name>/card.ts`. The story itself is a separate file, and
+`loadGame()` in `games/index.ts` brings it when somebody opens it. This is called lazy loading. It made the first
+visit about five times smaller. `ui/open.ts` does the rest: it starts loading when a finger or the mouse arrives, says so when there
+is no connection, and gets the new version if the site was updated while the page was open.
+
+So `card.ts` must stay small. If it imports `chapters.ts`, the whole story is on the front page again.
 
 ## What happens when you press Enter
 

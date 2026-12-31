@@ -13,6 +13,9 @@ import {
 } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
@@ -40,18 +43,15 @@ const RESPONSES: Record<string, string> = {
 };
 
 const game: Game = {
-  id: 'cyber',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'Something Is Loose',
-  topic: 'Cybersecurity',
-  pitch:
-    'First day in the security office of a zoo. A gate opened by itself at 3 a.m., and there is a penguin at your desk.',
   blurb:
     'Spot the fake email, follow the clues in the logs, and stop an attack before the gates open.',
   meter: 'Coffee',
   sheetTitle: 'Security you know',
   counted: 'ideas learned',
-  theme: () => 'jungle',
   realNote:
     'These are real tools and real habits. Security teams use them every day. Some commands need admin rights on a real computer.',
   outOfMeter: [
@@ -74,10 +74,8 @@ const game: Game = {
   ],
   review,
   chapters,
-  poster,
-  showMiddle: true,
-  crop: '540 0 460 460',
   wideCrop: '430 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

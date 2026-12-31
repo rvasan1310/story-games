@@ -71,34 +71,34 @@ See `src/games/git2/story.ts`. After every task you can ask `repo()` and `theHub
 ## A part 2
 
 A part 2 is a game of its own with five chapters, so nothing about part 1 has to change. See
-`src/games/cyber2`. Follow the steps for a whole new game below, and add two lines to its `index.ts`:
+`src/games/cyber2`. Follow the steps for a whole new game below, and add these lines:
 
 ```ts
-partOf: 'cyber',   // opens from part 1's dashboard, and stays off the front page
-song: 'cyber',     // plays part 1's music. Leave it out if you write a new song
+partOf: 'cyber',   // in card.ts: opens from part 1's dashboard, and stays off the front page
+song: 'cyber',     // in index.ts: plays part 1's music. Leave it out if you write a new song
 ```
 
-If it is not finished yet, add `draft: true`. Then nothing links to it, but you can open it by adding `?try=` and its id to
+If it is not finished yet, add `draft: true` to its `card.ts`. Then nothing links to it, but you can open it by adding `?try=` and its id to
 the address: `typethestory.com/?try=cyber3`.
 
-Once the first chapter is good enough for players, change that to `growing: true`. Now the site links to it, and says that more
+Once the first chapter is good enough for players, take that out, and put `growing: true` in its `index.ts`. Now the site links to it, and says that more
 chapters are coming. Take the line out when the last chapter is done.
 
 ## A whole new game
 
 1. Copy a folder in `src/games/` that works like yours: `git` for a terminal, `sql` for a code editor.
-2. Give it a new `id`, and add that id to `GAME_IDS` in `src/engine/state.ts`.
-3. Add it to `src/games/index.ts`.
+2. Give it a new `id` in `card.ts`, and add that id to `GAME_IDS` in `src/engine/state.ts`.
+3. Add it to `src/games/index.ts`. A part 1 also needs a `poster` in its `card.ts`, because the front page shows it.
 4. Add a song with the same id in `src/engine/music/songs.ts`.
 5. Add colours for it to `src/styles/themes.css`.
 6. Add the id to `GAMES` in `tests/play/games.spec.ts`, `moves.spec.ts` and `show.spec.ts`, and let the robot play it.
 
 ## Say what it is good for
 
-Open `src/games/shared/why.ts`. It has the "What is this?" text of every game, and one "In real life" line for each chapter.
+Open `why.ts` in your game's folder. It has the "What is this?" text, and one "In real life" line for each chapter.
 If your chapter teaches something new, change that line, so that players know when they would use it.
 
-Then open `src/games/shared/examples.ts`. Everything in your game's `glossary` needs a line there: something to type, what it does,
+Then open `examples.ts` next to it. Everything in your game's `glossary` needs a line there: something to type, what it does,
 and when you would use it. Players see it when they tap that line in the cheat sheet. `npm test` tells you if one is missing.
 
 ## The Python course

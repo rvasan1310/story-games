@@ -3,6 +3,9 @@ import { query } from '../../engine/sql';
 import { sqlGame, storyDatabase } from '../../engine/sql/game';
 import { state } from '../../engine/state';
 import type { Game } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { hotel } from './hotel';
@@ -31,15 +34,12 @@ function lastLine(): string {
 
 const game: Game = {
   ...sqlGame,
-  id: 'sql',
-  title: 'The Guest in 313',
-  topic: 'SQL',
-  pitch:
-    'Your first night at a grand old hotel. The bell is ringing for a room that does not exist.',
+  ...card,
+  why,
+  examples,
   blurb: "Ask a hotel's old ledger the right questions in real SQL, and find out who is upstairs.",
   meter: 'Night',
   sheetTitle: 'SQL you know',
-  theme: () => 'plum',
   realNote: 'This is real SQL, running in a real SQLite database inside your browser.',
   outOfMeter: [
     'Morning',
@@ -48,9 +48,8 @@ const game: Game = {
   shareQuestion: 'Would you answer the bell?',
   glossary,
   chapters,
-  poster,
-  crop: '540 0 460 460',
   wideCrop: '440 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

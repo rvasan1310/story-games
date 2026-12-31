@@ -4,6 +4,9 @@ import { completePath, prompt, runShell, shellState, visibleFiles } from '../../
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
 import { textTools } from '../cyber2/commands';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { aws } from './account';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
@@ -12,18 +15,15 @@ import { drawings } from './drawings';
 import { words, wordsAt } from './words';
 
 const game: Game = {
-  id: 'cloud',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'The Lemon Cake Incident',
-  topic: 'Cloud',
-  pitch:
-    "Your grandmother's bakery is suddenly famous, and her website runs on a smoking laptop. Move it to the cloud.",
   blurb:
     'Rent a computer, hide a secret recipe, find a stolen key and survive two million visitors.',
   meter: 'Sugar',
   sheetTitle: 'Cloud you know',
   counted: 'ideas learned',
-  theme: () => 'lemon',
   realNote:
     'These are real AWS commands, with shorter answers. Nothing here is connected to Amazon, and nothing costs money. On a real account it does, so set a budget alarm first.',
   outOfMeter: [
@@ -36,9 +36,8 @@ const game: Game = {
   concepts: Object.keys(glossary),
   review,
   chapters,
-  poster,
-  crop: '540 120 460 340',
   wideCrop: '430 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

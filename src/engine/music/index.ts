@@ -104,6 +104,17 @@ export function sync() {
   startMusic(id, audio);
 }
 
+/** Phones only allow sound during a tap. Call this in the tap, if the music itself starts a little later. */
+export function wakeAudio() {
+  if (!wanted()) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+  } catch {
+    /* this browser has no sound */
+  }
+}
+
 /** A tiny sound effect. Silent when music is off or a saved chapter is loading. */
 export function beep(
   frequency: number,

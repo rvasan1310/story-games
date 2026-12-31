@@ -3,6 +3,9 @@ import { say, tip } from '../../engine/print';
 import { completePath, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { commands } from './commands';
@@ -11,19 +14,15 @@ import { drawings } from './drawings';
 import { words, wordsAt } from './words';
 
 const game: Game = {
-  id: 'net2',
-  partOf: 'net',
+  ...card,
+  why,
+  examples,
   song: 'net',
   mode: 'line',
-  title: 'Ten Thousand Phones',
-  topic: 'Networking, part 2',
-  pitch:
-    'A festival on an island, and the network keeps running out of numbers. Learn DHCP, subnets, NAT and how to listen to traffic.',
   blurb: 'Give out addresses, cut a network into pieces, and find the box that is telling lies.',
   meter: 'Battery',
   sheetTitle: 'Networking you know, part 2',
   counted: 'ideas learned',
-  theme: () => 'lagoon',
   realNote:
     'These are real Linux commands, with shorter answers. Only <code>plan</code> was made for this story. On a real computer, most of them need admin rights.',
   outOfMeter: [
@@ -56,7 +55,6 @@ const game: Game = {
   review,
   chapters,
   poster,
-  crop: '540 0 460 460',
   wideCrop: '430 0 660 460',
   scene,
   words,

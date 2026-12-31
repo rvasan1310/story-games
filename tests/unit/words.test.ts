@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadSql, newDatabase, query } from '../../src/engine/sql';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { address } from '../../src/games/net/drawings';
 import { joinGroups, takeApart } from '../../src/games/regex/drawings';
 import { clauses, drawQuery } from '../../src/engine/sql/drawings';

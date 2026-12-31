@@ -6,10 +6,10 @@
  * code just because it looks like one of ours.
  */
 import type { Game, GameSave } from '../types';
+import { GAME_IDS } from './state';
 
 const START = 'STORY1-';
 type Saves = Record<string, GameSave>;
-type Games = Record<string, Game>;
 
 const pipe = async (data: BlobPart, step: CompressionStream | DecompressionStream) =>
   new Uint8Array(
@@ -63,8 +63,11 @@ function clean(raw: any, game: Game): Omit<GameSave, 'run' | 'open'> {
   return { done, cmds: [...new Set(cmds)], carry, review: { asked, missed, last } };
 }
 
-/** Turns a code back into saves. Throws if it is not a code, or if part of it is missing. */
-export async function readCode(code: string, games: Games) {
+/**
+ * Turns a code back into saves. Throws if it is not a code, or if part of it is missing.
+ * `load` brings the stories in it, because only a story knows its own endings and commands.
+ */
+export async function readCode(code: string, load: (id: string) => Promise<Game>) {
   const text = code.replace(/\s/g, '');
   if (!text.startsWith(START) || text.length > 20_000) throw new Error('not a save code');
   const letters = atob(text.slice(START.length).replace(/-/g, '+').replace(/_/g, '/'));
@@ -72,11 +75,9 @@ export async function readCode(code: string, games: Games) {
   const json = new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw')));
   const raw = JSON.parse(json);
   if (!isObject(raw)) throw new Error('not a save code');
-  return Object.fromEntries(
-    Object.keys(games)
-      .filter((id) => isObject(raw[id]))
-      .map((id) => [id, clean(raw[id], games[id])]),
-  );
+  const ids = GAME_IDS.filter((id) => isObject(raw[id]));
+  const games = await Promise.all(ids.map(load));
+  return Object.fromEntries(games.map((game) => [game.id, clean(raw[game.id], game)]));
 }
 
 /** Adds the progress from a code to a save. Nothing the player already has is lost. */

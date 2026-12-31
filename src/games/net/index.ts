@@ -5,6 +5,9 @@ import { fail, tokens } from '../../engine/shell';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
 import { replaying, state } from '../../engine/state';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
@@ -77,16 +80,14 @@ function runCommand(raw: string) {
 }
 
 const networking: Game = {
-  id: 'net',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'The City Goes Dark',
-  topic: 'Networking',
-  pitch: 'It is 2 a.m., half the city is offline and a hospital is on battery. Find the break.',
   blurb: 'Trace broken connections through a sleeping city, one real network command at a time.',
   meter: 'Backup',
   sheetTitle: 'Networking you know',
   counted: 'ideas learned',
-  theme: () => 'blue',
   realNote:
     'These are real Linux networking commands. Replies are shortened here, and some need admin rights on a real computer.',
   outOfMeter: [
@@ -98,9 +99,8 @@ const networking: Game = {
   concepts: ['IP address', 'gateway', '/24', 'DNS', 'port', '/etc/resolv.conf'],
   review,
   chapters,
-  poster,
-  crop: '590 0 460 460',
   wideCrop: '380 30 700 430',
+  poster,
   scene,
   words,
   wordsAt,

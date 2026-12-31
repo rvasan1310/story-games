@@ -3,6 +3,9 @@ import { say, tip } from '../../engine/print';
 import { completePath, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { docker } from './engine';
@@ -11,18 +14,15 @@ import { drawings } from './drawings';
 import { words, wordsAt } from './words';
 
 const game: Game = {
-  id: 'docker',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'The Elephant in the Box',
-  topic: 'Docker',
-  pitch:
-    'A small circus, a different computer in every town, and a tin elephant who only works on one of them.',
   blurb:
     'Pack programs into boxes that run anywhere, find out why one stopped, and save a guest book.',
   meter: 'Courage',
   sheetTitle: 'Docker you know',
   counted: 'ideas learned',
-  theme: () => 'tent',
   realNote:
     'These are real Docker commands, with shorter answers. The lists show fewer columns than usual, which is a setting that Docker really has.',
   outOfMeter: [
@@ -35,9 +35,8 @@ const game: Game = {
   concepts: Object.keys(glossary),
   review,
   chapters,
-  poster,
-  crop: '540 40 440 400',
   wideCrop: '430 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

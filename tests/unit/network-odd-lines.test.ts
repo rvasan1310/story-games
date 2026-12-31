@@ -1,6 +1,6 @@
 /** The network in the stories: it never breaks, whatever people type, and a saved game plays the same again. */
 import { expect, it } from 'vitest';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { setGame, setState, startLog, state } from '../../src/engine/state';
 import { said } from './helpers/page';
 

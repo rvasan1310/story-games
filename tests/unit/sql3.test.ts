@@ -1,6 +1,6 @@
 /** Nine Hundred Umbrellas: plays every chapter with its hints, and tries a lot of other things on the way. */
 import { beforeAll, expect, it } from 'vitest';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { loadSql, query } from '../../src/engine/sql';
 import { probe } from '../../src/engine/sql/game';
 import { drawQuery } from '../../src/engine/sql/drawings';

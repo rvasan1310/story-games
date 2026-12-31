@@ -1,6 +1,9 @@
 /** Nine Hundred Umbrellas: part 3 of the SQL game, and the end of it. */
 import { sqlGame, storyDatabase } from '../../engine/sql/game';
 import type { Game } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, concepts, glossary } from './chapters';
 import { office } from './office';
@@ -9,18 +12,14 @@ import { words, wordsAt } from './words';
 
 const game: Game = {
   ...sqlGame,
-  id: 'sql3',
-  title: 'Nine Hundred Umbrellas',
-  topic: 'SQL, part 3',
-  partOf: 'sql',
+  ...card,
+  why,
+  examples,
   song: 'sql',
-  pitch:
-    'In a town where it always rains, everybody shares the umbrellas, and the list of them has just washed away. Build a new one, and keep it safe.',
   blurb:
     'Make your own tables, give them rules, survive a power cut, and catch somebody who breaks in through the search box.',
   meter: 'Daylight',
   sheetTitle: 'SQL you know, part 3',
-  theme: () => 'drizzle',
   realNote:
     'This is real SQL, running in a real SQLite database inside your browser. Two things look different in PostgreSQL and MySQL: there you write only EXPLAIN, and you have to ask for numbers that count up by themselves.',
   outOfMeter: [
@@ -32,7 +31,6 @@ const game: Game = {
   concepts,
   chapters,
   poster,
-  crop: '560 0 460 460',
   wideCrop: '440 0 660 460',
   scene,
   words,

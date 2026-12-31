@@ -5,6 +5,9 @@ import { tip } from '../../engine/print';
 import { completePath, file, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';
 import type { Game, Task } from '../../types';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, glossary } from './chapters';
 import { review } from './review';
@@ -25,17 +28,14 @@ const desk: Desk = {
 };
 
 const game: Game = {
-  id: 'git',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'One Night, Twice',
-  topic: 'Git',
-  pitch:
-    'A clock has stopped, its keeper is gone, and the night keeps changing. Save it before it does.',
   blurb: 'Use real Git commands to save, split and rewind one very strange night.',
   meter: 'Lamp',
   sheetTitle: 'Git you know',
   counted: 'ideas learned',
-  theme: () => 'noir',
   realNote:
     'These are real Git commands. Developers use them every day to save and share their work.',
   outOfMeter: [
@@ -48,9 +48,8 @@ const game: Game = {
   concepts: ['conflict'],
   review,
   chapters,
-  poster,
-  crop: '530 0 460 460',
   wideCrop: '430 0 660 460',
+  poster,
   scene,
   words,
   wordsAt,

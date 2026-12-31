@@ -140,21 +140,52 @@ export interface Review {
   check: (question: Question, typed: string) => Verdict;
 }
 
-export interface Game {
+/** What a tool is good for, for people who have never heard of it. Keep it short. */
+export interface Why {
+  /** These four are on the game's page. */
+  title: string;
+  what: string;
+  who: string;
+  after: string;
+  /** One line for the end of each chapter: where that skill turns up in real life. */
+  chapters: string[];
+}
+/**
+ * One example for everything in the glossary: [something to type, what it does, when you would use it].
+ * Some names are ideas, and not commands. Those have '' first, and an example in words.
+ */
+export type Example = [code: string, does: string, when: string];
+export type Examples = Record<string, Example>;
+
+/** What the front page knows about a game. The rest is loaded when somebody opens it. */
+export interface Card {
   id: string;
-  /** 'line' is a terminal. 'code' is a multi-line editor. */
-  mode: 'line' | 'code';
   title: string;
   topic: string;
   /** For a part 2: the id of part 1. It is then left off the front page. */
   partOf?: string;
   /** Still being written: nothing links to it, but ?try=its-id opens it. */
   draft?: boolean;
+  pitch: string;
+  /** Dashboard theme, depending on how many chapters are finished. */
+  theme: (finished: number) => string;
+  /** The big picture. `lit(3)` says whether chapter 3 is finished. Only a part 1 needs it here. */
+  poster?: Game['poster'];
+  /** The front page shows the top of the picture. Set this when the best part is in the middle. */
+  showMiddle?: boolean;
+  /** Which part of the picture is on the card. */
+  crop: string;
+  /** How many chapters there are. */
+  length: number;
+}
+
+export interface Game extends Card {
+  /** 'line' is a terminal. 'code' is a multi-line editor. */
+  mode: 'line' | 'code';
   /** Players can see it, but more chapters are coming. */
   growing?: boolean;
   /** Which song to play, if it is not the one with the same id. */
   song?: string;
-  pitch: string;
   blurb: string;
   /** What runs out: Air, Battery, Backup... */
   meter: string;
@@ -169,19 +200,18 @@ export interface Game {
   /** Glossary entries that are ideas, not something you type. */
   concepts?: string[];
   chapters: Record<number, Chapter>;
-  /** Dashboard theme, depending on how many chapters are finished. */
-  theme: (finished: number) => string;
+  /** What is this good for? */
+  why: Why;
+  /** The cheat sheet has one for every line of the glossary. */
+  examples: Examples;
   /** The big picture. `lit(3)` says whether chapter 3 is finished. */
   poster: (lit: (chapter: number) => boolean, viewBox?: string) => string;
-  /** The front page shows the top of the picture. Set this when the best part is in the middle. */
-  showMiddle?: boolean;
   /** Draws what each command does, over the picture. See engine/show.ts. */
   showsCommands?: boolean;
   /** On a phone, the drawing leaves after a while, because the picture behind it is needed. */
   briefDrawings?: boolean;
   /** Drawings for the game's own commands, next to the ones in engine/show.ts. */
   drawings?: Record<string, Draw>;
-  crop: string;
   wideCrop: string;
   /** The picture beside the terminal, redrawn after every action. */
   scene: () => string;

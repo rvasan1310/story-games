@@ -5,6 +5,9 @@ import { output, print, tip } from '../../engine/print';
 import { passTask, spendTurn } from '../../engine/story';
 import type { Game, Task } from '../../types';
 import { game, log, state } from '../../engine/state';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, errorTips, glossary } from './chapters';
 import { review } from './review';
@@ -14,16 +17,14 @@ import { basics } from './words';
 
 const MAX_LINES = 14;
 const python: Game = {
-  id: 'python',
+  ...card,
+  why,
+  examples,
   mode: 'code',
-  title: 'Pip and the Storm',
-  topic: 'Python',
-  pitch: 'A dark lighthouse, a ferry in trouble and a robot that only understands Python.',
   blurb: 'Write real Python to wake a robot, climb a lighthouse and guide a ferry home.',
   meter: 'Battery',
   sheetTitle: 'Python you know',
   counted: 'ideas learned',
-  theme: () => 'rust',
   realNote: 'This is real Python. The same code works on any computer that has Python.',
   outOfMeter: [
     'Flat battery',
@@ -35,10 +36,8 @@ const python: Game = {
   onRun: (result) => showMemory(result),
   review,
   chapters,
-  poster,
-  showMiddle: true,
-  crop: '520 0 460 460',
   wideCrop: '420 0 640 460',
+  poster,
   scene,
   forget: { 1: ['cold', 'pname'], 2: ['warned'], 4: ['copy', 'forgot'] },
   prompt: () => 'Python',

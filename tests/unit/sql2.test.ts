@@ -1,6 +1,6 @@
 /** Eleven Minutes: every hint works, nothing passes by accident, and typical mistakes get a good answer. */
 import { beforeAll, expect, it } from 'vitest';
-import { games } from '../../src/games';
+import { games } from './helpers/games';
 import { loadSql, query } from '../../src/engine/sql';
 import { drawQuery } from '../../src/engine/sql/drawings';
 import { setGame, setState, startLog, state } from '../../src/engine/state';

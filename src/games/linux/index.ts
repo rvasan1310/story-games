@@ -12,22 +12,23 @@ import { escapeHtml } from '../../engine/dom';
 import { chapter } from '../../engine/story';
 import type { Game } from '../../types';
 import { state } from '../../engine/state';
+import { card } from './card';
+import { examples } from './examples';
+import { why } from './why';
 import { poster, scene } from './art';
 import { chapters, orin } from './chapters';
 import { review } from './review';
 import { words, wordsAt } from './words';
 
 const linux: Game = {
-  id: 'linux',
+  ...card,
+  why,
+  examples,
   mode: 'line',
-  title: 'Wake up, Pod 7',
-  topic: 'Linux',
-  pitch: 'You wake on a dying spaceship. The only thing working is an old terminal.',
   blurb: "Type real Linux commands. Decide who to trust. Get everyone home, or don't.",
   meter: 'Air',
   sheetTitle: 'Commands you know',
   counted: 'commands learned',
-  theme: (n) => (n === 5 ? 'blue' : n ? 'teal' : 'red'),
   realNote: 'These are real commands. They work in a Linux or Mac terminal too.',
   outOfMeter: [
     'Out of breath',
@@ -58,10 +59,9 @@ const linux: Game = {
   },
   review,
   chapters,
-  poster,
   showsCommands: true,
-  crop: '600 0 460 460',
   wideCrop: '270 40 800 330',
+  poster,
   scene,
   words,
   wordsAt,
