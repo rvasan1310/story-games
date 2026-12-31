@@ -227,8 +227,14 @@ export function drawQuery(
   const before = tables.length
     ? `WITH ${tables.map(([name, inside]) => `${name} AS (${inside})`).join(', ')} `
     : '';
-  const count = (text: string) =>
-    Number(query(db, `${before}SELECT COUNT(*) FROM (${text})`).rows[0][0]);
+  // Counting runs the question again, so nothing is counted twice. On a big table that takes time.
+  const counted = new Map<string, number>();
+  const count = (text: string) => {
+    const key = clean(text).replace(/^select \* from/i, 'SELECT 1 FROM');
+    if (!counted.has(key))
+      counted.set(key, Number(query(db, `${before}SELECT COUNT(*) FROM (${text})`).rows[0][0]));
+    return counted.get(key)!;
+  };
   const steps: string[] = [];
   const add = (piece: string, means: string) => steps.push(line(piece, means, steps.length));
   const answer = `The answer has <b>${rowsText(result.rows.length)}</b>.`;
@@ -293,6 +299,12 @@ export function drawQuery(
     if (part.WHERE) {
       inside(part.WHERE);
       so += ` WHERE ${part.WHERE}`;
+      // If nothing comes after WHERE, these are the rows of the answer, and we have them already.
+      const last =
+        !part['GROUP BY'] &&
+        !part.LIMIT &&
+        !/^distinct\b|\b(count|sum|avg|min|max|total|group_concat)\s*\(/i.test(part.SELECT);
+      if (last) counted.set(clean(so), result.rows.length);
       add('WHERE', `only where ${short(part.WHERE)}: ${rowsText(count(so))}`);
     }
     if (part['GROUP BY']) {

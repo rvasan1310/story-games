@@ -972,7 +972,7 @@ export const chapters: Record<number, Chapter> = {
           `CREATE VIEW last_loans AS\n${LAST}`,
         ],
         check() {
-          const there = probe('SELECT umbrella_id, member_id FROM last_loans');
+          const there = probe('SELECT umbrella_id, member_id FROM last_loans LIMIT 0');
           if (there !== true)
             return 'There is no <b>last_loans</b> with an umbrella_id and a member_id yet. Put <code>CREATE VIEW last_loans AS</code> above the question.';
           if (one("SELECT type FROM sqlite_master WHERE name = 'last_loans'") !== 'view')
