@@ -3,7 +3,12 @@ import { expect, type Page } from '@playwright/test';
 /** Opens a game's dashboard from the front page. A part 2 opens from its part 1. */
 export async function chooseGame(page: Page, id: string) {
   await page.click(`[data-k=${id.replace(/[234]$/, '')}]`);
-  if (/[234]$/.test(id)) await page.click(`[data-part=${id}]`);
+  // The story may still be on its way.
+  await expect(page.locator('#home')).toBeVisible();
+  if (!/[234]$/.test(id)) return;
+  await page.click(`[data-part=${id}]`);
+  // The dashboard of part 2 has buttons for all parts except part 2.
+  await expect(page.locator(`[data-part=${id}]`)).toHaveCount(0);
 }
 
 /** Opens a game's dashboard with every chapter unlocked. */
