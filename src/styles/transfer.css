@@ -1,7 +1,3 @@
-#hub footer {
-  background: var(--bg);
-  padding: 18px max(16px, 3vw);
-}
 #transfer {
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);

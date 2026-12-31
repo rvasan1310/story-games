@@ -1,4 +1,5 @@
 /** Where everything starts. */
+import './styles/fonts.css';
 import './styles/themes.css';
 import './styles/base.css';
 import './styles/hub.css';

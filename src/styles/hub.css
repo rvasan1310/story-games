@@ -1,54 +1,138 @@
 #hub {
+  /* Darker than the cards, so that every card stands out. */
+  background: #12070b;
   height: 100%;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
 }
 #hub header {
-  background: var(--bg);
-  padding: 16px max(16px, 3vw);
+  background: none;
+  padding: 18px var(--side) 0;
 }
 #hub header h1 {
-  font-size: clamp(32px, 5vw, 46px);
+  font-size: 28px;
   flex: 1 1 0;
 }
 #hub header img {
   width: auto;
   height: 0.9em;
-  margin-right: 0.3em;
-  vertical-align: -0.14em;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
 }
-#hub header p {
-  margin: 0;
+#lead {
+  padding: clamp(36px, 7vh, 72px) var(--side) clamp(32px, 6vh, 60px);
+}
+#lead h2 {
+  max-width: 15em;
+  font-size: clamp(40px, 5.6vw, 68px);
+  line-height: 1;
+  text-wrap: balance;
+}
+#lead p {
+  max-width: 46ch;
+  margin: 16px 0 24px;
+  color: var(--soft);
+  font-size: 19px;
+}
+#lead div:not(#taste) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+#lead .big {
+  min-height: 50px;
+  padding: 10px 22px;
+}
+#taste {
+  display: none;
+}
+@media (min-width: 960px) {
+  #lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+  }
+  #lead > * {
+    grid-column: 1;
+  }
+  #taste {
+    display: block;
+    grid-area: 1 / 2 / span 3;
+    align-self: center;
+    padding: 24px 26px 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+}
+#taste p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 17px;
+}
+#taste :is(.you, .it) {
+  margin-bottom: 6px;
+  font: 400 15px/1.5 var(--mono);
+}
+#taste .you {
+  color: var(--glow);
+  font-weight: 700;
+}
+#taste .it {
+  margin-bottom: 14px;
+  color: var(--soft);
+}
+#taste i {
+  color: var(--soft);
+  font-style: normal;
+  font-weight: 400;
+}
+#taste u {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  vertical-align: -3px;
+  background: var(--glow);
+  animation: cursor 1.1s steps(1) infinite;
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}
+#much {
   color: var(--soft);
 }
 #games {
-  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(500px, 1fr);
+  gap: 24px;
+  padding: 0 var(--side) 64px;
 }
 .game {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  border-radius: 0;
+  border-radius: 10px;
   padding: 0;
   text-align: left;
-  background: var(--deep);
+  background: var(--bg);
   overflow: hidden;
 }
 .game:hover {
-  background: var(--deep);
+  background: var(--bg);
 }
 .game:focus-visible {
-  outline-offset: -5px;
-  z-index: 1;
+  outline-offset: 4px;
 }
 .game .art {
-  position: absolute;
-  inset: 0 0 42%;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--deep);
 }
 .game svg {
   width: 100%;
@@ -60,60 +144,58 @@
   transform: scale(1.04);
 }
 .game .txt {
-  position: relative;
-  background: var(--bg);
-  padding: 18px 20px 22px;
-  min-height: 36%;
+  flex: 1;
+  width: 100%;
+  padding: 18px 22px 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   align-items: flex-start;
 }
 .game h2 {
-  font-size: clamp(36px, 4.6vw, 52px);
+  font-size: 38px;
 }
 .game b {
   color: var(--glow);
 }
-.game span span {
-  display: block;
-}
 .game .txt > span {
-  font-weight: 400;
   max-width: 40ch;
 }
-.game .cta {
+.game .txt > .low {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
   margin-top: auto;
+  padding-top: 16px;
+}
+.game .cta {
   background: var(--ink);
   color: var(--bg);
   font-weight: 700;
   border-radius: 6px;
-  padding: 10px 16px;
+  padding: 9px 18px;
 }
 .game:hover .cta {
   background: var(--glow);
 }
-@media (max-width: 760px) {
+.game .parts {
+  color: var(--soft);
+  font-size: 15px;
+}
+@media (max-width: 960px) {
+  #games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
   #games {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
+    gap: 20px;
+    padding-bottom: 40px;
   }
-  .game {
-    min-height: 0;
-    display: block;
-  }
-  .game .art {
-    position: relative;
-    inset: auto;
-    display: block;
-    height: clamp(190px, 64vw, 320px);
-  }
-  .game .txt {
-    min-height: 0;
-  }
-  .game .cta {
-    margin-top: 8px;
-  }
+}
+@media (max-width: 760px) {
   #home .hero {
     display: block;
     min-height: 0;
@@ -140,37 +222,10 @@
   stroke-linejoin: round;
 }
 
-#hub header p {
-  flex: 1 1 100%;
-  order: 3;
+#hub footer {
+  padding: 24px var(--side) 36px;
+  border-top: 1px solid var(--line);
 }
-
-.game .txt > .parts {
-  color: var(--soft);
-  font-size: 14px;
-}
-
-/* A card that would be alone in its row gets the whole row. */
-@media (min-width: 761px) {
-  .game:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-    min-height: 380px;
-    justify-content: center;
-    background: var(--bg);
-  }
-  .game:last-child:nth-child(3n + 1) .art {
-    inset: 0 50% 0 0;
-  }
-  .game:last-child:nth-child(3n + 1) .txt {
-    margin-left: 50%;
-    padding-left: 32px;
-    min-height: 0;
-  }
-  .game:last-child:nth-child(3n + 1) .cta {
-    margin-top: 12px;
-  }
-}
-
 #hub footer small {
   display: block;
   margin-top: 14px;

@@ -34,7 +34,7 @@
 }
 #ehelp pre {
   margin: 6px 0 0;
-  font: inherit;
+  font: 400 15px/1.5 var(--mono);
   white-space: pre-wrap;
 }
 #etext {
@@ -47,8 +47,7 @@
   border: 0;
   border-radius: 0;
   /* Smaller than 16px, and an iPhone zooms in. */
-  font: inherit;
-  font-size: 16px;
+  font: 400 16px/1.5 var(--mono);
   line-height: 1.5;
   resize: none;
   white-space: pre;

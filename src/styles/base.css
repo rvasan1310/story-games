@@ -64,6 +64,39 @@ html {
 [hidden] {
   display: none !important;
 }
+:root {
+  --title: 'Saira Condensed', Impact, sans-serif;
+  /* Everything that people read. */
+  --text: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  /* Only what people type, and what the computer answers. */
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  /* The page is never wider than this. Longer lines are hard to read. */
+  --side: max(20px, (100vw - 1200px) / 2);
+  /* A thin line in the colour of the text. */
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+code,
+pre,
+textarea,
+form input,
+#ps,
+#chips button,
+#qchips button,
+#out .cmd:not(.chose),
+#out .o,
+#out .src,
+#out .answer,
+#qout .o,
+#qout .answer,
+#qref,
+#edit,
+.end dt,
+#sheet summary b,
+#sheet .no b,
+#show :is(.node, .card, .page, .letters, .pieces, .strips) {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
 html,
 body {
   height: 100%;
@@ -72,17 +105,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.5 'JetBrains Mono',
-    ui-monospace,
-    Menlo,
-    monospace;
+  font: 17px/1.5 var(--text);
   overflow: hidden;
 }
 h1,
 h2,
 h3 {
-  font-family: 'Saira Condensed', Impact, sans-serif;
+  font-family: var(--title);
   font-weight: 700;
   line-height: 1.05;
   margin: 0;

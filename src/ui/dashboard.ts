@@ -57,10 +57,22 @@ export function showHub() {
               : 'Start';
       return `<button class="game ${g.theme(finished)}" data-k="${g.id}">
         <span class="art" aria-hidden="true">${g.poster(lit, g.crop).replace('xMidYMid', g.showMiddle ? 'xMidYMid' : 'xMidYMin')}</span>
-        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="parts">${parts.length > 1 ? `${parts.length} parts, ` : ''}${all} chapters</span><span class="cta">${button}</span></span>
+        <span class="txt"><h2>${g.topic}</h2><b>${g.title}</b><span>${g.pitch}</span><span class="low"><span class="cta">${button}</span><span class="parts">${parts.length > 1 ? `${parts.length} parts, ` : ''}${all} chapters</span></span></span>
       </button>`;
     })
     .join('');
+  const subjects = Object.values(games).filter((g) => !g.partOf);
+  const chapters = subjects.flatMap(partsOf).flatMap(chaptersOf).length;
+  byId('much').textContent = `${subjects.length} subjects, ${chapters} chapters`;
+  // Somebody who has played before goes on where they were.
+  const last = subjects.find((g) =>
+    partsOf(g).some((part) => allSaves.games[part.id].run?.log?.length),
+  );
+  byId('first').textContent = last ? `Continue ${last.topic}` : 'Start with Linux';
+  byId('first').onclick = () =>
+    byId('games')
+      .querySelector(`[data-k="${last?.id || 'linux'}"]`)!
+      .click();
   restCovers();
   byId('hub').scrollTop = 0;
   sync();
@@ -123,16 +135,16 @@ export function showDashboard() {
       const open = unlocked(n);
       const endings = Object.entries(c.endings)
         .map(([key, [title]]) =>
-          save.done[n]?.includes(key)
-            ? `<li class="got">${title}</li>`
-            : '<li>Ending not found</li>',
+          save.done[n]?.includes(key) ? `<li class="got">${title}</li>` : '',
         )
         .join('');
+      const all = Object.keys(c.endings).length;
+      const count = `<li>${save.done[n]?.length || 0} of ${all} endings found</li>`;
       const label = !open ? 'Locked' : running?.ch === n ? 'Continue' : lit(n) ? 'Replay' : 'Play';
       return `<div class="ch ${open ? '' : 'shut'}"><div>
         <h3>${n}. ${c.name}</h3>
         <p>${c.line}</p>
-        ${open ? `<ul aria-label="Endings">${endings}</ul>` : `<small>Opens after chapter ${n - 1}</small>`}
+        ${open ? `<ul aria-label="Endings">${endings}${count}</ul>` : `<small>Opens after chapter ${n - 1}</small>`}
       </div><button data-c="${n}" ${open ? '' : 'disabled'}>${label}</button></div>`;
     })
     .join('');

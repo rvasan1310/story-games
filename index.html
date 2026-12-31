@@ -51,18 +51,33 @@
       name="claude:search"
       content="Twelve story games that teach beginners Linux, Python, networking, Git, SQL, cybersecurity, cloud, Docker and regex. A front page lets the player choose a subject. Each game has five chapters, choices, several endings, its own soundtrack and a dashboard with progress and a cheat sheet. Players type real commands, Python or SQL on a spaceship, in a lighthouse, a city, a clock tower, a haunted hotel, a zoo, a bakery, a circus or a room full of lost letters. Also: interactive fiction, learn to code, command line practice."
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Condensed:wght@500;700&display=swap"
-    />
   </head>
   <body>
     <div id="hub">
       <header>
         <h1><img src="./logo.svg" alt="" />Type the Story</h1>
-        <p>Learn real tech skills by playing. No experience needed. Every choice matters.</p>
         <button class="snd"></button>
       </header>
+      <section id="lead">
+        <h2>Learn real tech skills by playing through a story.</h2>
+        <p>
+          Type real commands, make choices, and see what happens. No experience needed, no account,
+          and it is free.
+        </p>
+        <div>
+          <button class="big" id="first">Start with Linux</button>
+          <span id="much"></span>
+        </div>
+        <!-- The first minute of the Linux story, as a picture of what playing looks like. -->
+        <div id="taste" aria-hidden="true">
+          <p>You wake up coughing. Everything is red. The only thing working is an old terminal.</p>
+          <p class="you"><i>you@pod7:~$</i> ls</p>
+          <p class="it">note.txt</p>
+          <p class="you"><i>you@pod7:~$</i> cat note.txt</p>
+          <p class="it">If you are reading this, you woke up early.</p>
+          <p class="you"><i>you@pod7:~$</i> <u></u></p>
+        </div>
+      </section>
       <div id="games"></div>
       <footer>
         <button class="move">Use another device</button>
