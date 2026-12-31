@@ -254,3 +254,9 @@
     rotate: 5deg;
   }
 }
+/* The red hand of a clock: one step every second, all the way around. */
+.ticks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turn 60s steps(60) infinite;
+}

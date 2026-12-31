@@ -4,11 +4,11 @@ import { changedFiles, headFiles, type Repo } from '../../engine/git';
 import { state } from '../../engine/state';
 
 const LANES = ['var(--glow)', '#8ec8ff', '#ffd98a', '#a7e3a1'];
-/** The clock always shows 11:52. */
+/** The clock always shows 11:52. Only the seconds go around, and never get anywhere. */
 const HANDS =
   '<path d="M0 8v-48" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" transform="rotate(356)"/><path d="M0 8v-70" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" transform="rotate(312)"/>';
 const clockFace = (x: number, y: number, r: number) =>
-  `<g transform="translate(${x} ${y}) scale(${r / 80})"><circle r="92" fill="var(--mid)"/><circle r="80" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M0-72v${i % 3 ? 8 : 15}" stroke="var(--deep)" stroke-width="${i % 3 ? 4 : 7}" transform="rotate(${i * 30})"/>`).join('')}${HANDS}<g transform="rotate(198)"><path class="tremble" d="M0 0v-64" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/></g><circle r="7" fill="var(--glow)"/></g>`;
+  `<g transform="translate(${x} ${y}) scale(${r / 80})"><circle r="92" fill="var(--mid)"/><circle r="80" fill="var(--ink)"/>${[...Array(12)].map((_, i) => `<path d="M0-72v${i % 3 ? 8 : 15}" stroke="var(--deep)" stroke-width="${i % 3 ? 4 : 7}" transform="rotate(${i * 30})"/>`).join('')}${HANDS}<g class="ticks"><circle r="66" fill="none"/><path d="M0 14v-78" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/></g><circle r="7" fill="var(--glow)"/></g>`;
 /** It rains all night, behind everything. */
 const weather = [...Array(34)]
   .map(
