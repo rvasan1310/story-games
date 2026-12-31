@@ -511,6 +511,10 @@ export const bashDrawings: Record<string, Draw> = {
         `Stops ${b(service)} and starts it again. It reads its settings <b>now</b>.`,
         row(node('stop', 'stopped'), arrow, node('start', 'here arrives')),
       ],
+      reload: [
+        `Lets ${b(service)} read its settings again, <b>without</b> a stop.`,
+        flow('settings', service),
+      ],
       start: [`Starts ${b(service)}.`, flow(service, 'running')],
       stop: [`Stops ${b(service)}.`, row(node(service, 'stopped'))],
       enable: [

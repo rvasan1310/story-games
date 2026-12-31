@@ -13,6 +13,8 @@ import linux2 from './linux2';
 import linux3 from './linux3';
 import linux4 from './linux4';
 import net2 from './net2';
+import net3 from './net3';
+import net4 from './net4';
 import net from './net';
 import python from './python';
 import python2 from './python2';
@@ -33,6 +35,8 @@ export const games: Record<string, Game> = {
   regex,
   cyber2,
   net2,
+  net3,
+  net4,
   linux2,
   linux3,
   linux4,

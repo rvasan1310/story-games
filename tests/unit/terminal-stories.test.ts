@@ -1,5 +1,5 @@
 /**
- * Plays Linux part 3 and 4, and Git part 2 and 3, without a browser: every task must accept its own hint, and must not
+ * Plays Linux part 3 and 4, Git part 2 and 3, and Networking part 3 and 4, without a browser: every task must accept its own hint, and must not
  * accept a line that does nothing. The play tests do the same with a real screen, only slower.
  */
 import { describe, expect, it } from 'vitest';
@@ -27,7 +27,7 @@ export const hints = (task: any): string[] =>
 const filled = ({ fill }: any): string => (typeof fill === 'function' ? fill() : fill);
 
 const wrongLines = ['ls', 'pwd', 'echo hello', 'cat nothing', 'true'];
-for (const id of ['linux3', 'linux4', 'git2', 'git3'].filter((id) => games[id]))
+for (const id of ['linux3', 'linux4', 'git2', 'git3', 'net3', 'net4'].filter((id) => games[id]))
   describe(id, () => {
     for (const [n, chapter] of Object.entries(games[id].chapters))
       it(`chapter ${n}: every hint works, and nothing passes by accident`, () => {
@@ -387,6 +387,124 @@ const WAYS: [string, number, string, (string | { save: string })[], true | RegEx
   ['git3', 5, 'Undo "Tighten', ['git revert HEAD --no-edit'], /something else/],
   ['git3', 5, 'Put the tag', ['git tag v2.0'], /without a message/],
   ['git3', 5, 'Send main and the tag', ['git push'], /tag is not/],
+  [
+    'net4',
+    1,
+    'straight to Tern',
+    ['ssh sorrel', 'conf t', 'ip route 10.3.0.0/16 10.0.13.2'],
+    /old line/,
+  ],
+  [
+    'net4',
+    1,
+    'straight to Tern',
+    [
+      'ssh sorrel',
+      'conf t',
+      'no ip ro 10.3.0.0/16 10.0.12.2',
+      'ip ro 10.3.0.0 255.255.0.0 10.0.13.2',
+    ],
+    true,
+  ],
+  [
+    'net4',
+    1,
+    'way back to you',
+    ['exit', 'ssh tern', 'conf t', 'ip route 10.1.0.0/16 10.0.12.1'],
+    /not that one/,
+  ],
+  [
+    'net4',
+    1,
+    'all three',
+    [
+      'end',
+      'exit',
+      'ssh sorrel',
+      'conf t',
+      'router ospf',
+      'network 10.0.0.0/8 area 0',
+      'do wr',
+      'end',
+      'exit',
+      'ssh brae',
+      'conf t',
+      'router ospf',
+      'network 10.0.0.0/8 area 1',
+      'end',
+      'exit',
+      'ssh tern',
+      'conf t',
+      'router ospf',
+      'network 10.0.0.0/8 area 0',
+    ],
+    /area has to be/,
+  ],
+  [
+    'net4',
+    2,
+    'it is 64510',
+    [
+      'ssh sorrel',
+      'conf t',
+      'router bgp 64500',
+      'no neighbor 192.0.2.1',
+      'neighbor 192.0.2.1 remote-as 64510',
+    ],
+    true,
+  ],
+  [
+    'net4',
+    2,
+    'two halves',
+    [
+      'exit',
+      'ssh sorrel',
+      'conf t',
+      'router bgp 64500',
+      'address-family ipv4 unicast',
+      'network 203.0.113.0/25',
+      'network 203.0.113.128/25',
+    ],
+    /does not have it/,
+  ],
+  [
+    'net4',
+    3,
+    'as short as you can',
+    ['sudo ip -6 addr add 2001:db8:13:1:0:0:0:9/64 dev eth0'],
+    true,
+  ],
+  [
+    'net4',
+    3,
+    'as short as you can',
+    ['sudo ip -6 addr add 2001:db8:13::9/64 dev eth0'],
+    /block by block/,
+  ],
+  ['net4', 3, 'the school over IPv6', ['curl -6 school.islands.example'], true],
+  [
+    'net4',
+    4,
+    'read its certificates again',
+    ['ssh records', 'sudo systemctl restart nginx', 'exit', 'curl https://records.islands.example'],
+    true,
+  ],
+  [
+    'net4',
+    4,
+    'wg0.conf, with',
+    ['nano wg0.conf', { save: '[Interface]\nAddress = 10.66.0.9/24\n' }],
+    /PrivateKey/,
+  ],
+  [
+    'net4',
+    5,
+    'upstream list',
+    ['nano /etc/nginx/nginx.conf', { save: 'events { }\n' }],
+    /three servers/,
+  ],
+  ['net4', 5, 'until you have heard', ['curl http://radio.islands.example'], /old list/],
 ];
 it.each(WAYS)('%s, chapter %i, %s: %j', (id, n, goal, lines, want) => {
   const game = games[id];

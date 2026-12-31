@@ -111,7 +111,17 @@ const NOTES = [
   'stuck',
   'reviewed',
   'leftBehind',
+  // Networks
+  'typed',
+  'closing',
+  'notUnderstood',
+  'asked',
+  'traced',
+  'knocked',
+  'heard',
 ];
+
+export const forgetNotes = () => NOTES.forEach((note) => delete state[note]);
 
 export function runLine(raw: string) {
   if (state.editor) return closeEditor(raw);
@@ -140,7 +150,7 @@ export function runLine(raw: string) {
   if (!list.length) return;
   state.typedLines.push(line);
   if (game.clock) state.now += game.clock;
-  for (const note of NOTES) delete state[note];
+  forgetNotes();
   state.stages = [];
   state.tips = [];
   state.read = [];
@@ -194,8 +204,9 @@ export function runLine(raw: string) {
         : `<b>${escapeHtml(state.running.label)}</b> is still running, so the terminal is busy. <b>Ctrl+C</b> stops it.`,
     );
   // Some commands write to the error door when all is well, such as nohup and ssh-copy-id.
-  if (!replaying && !state.editor && (!err || !state.code || isProgram(last.name)))
-    draw(last, out, line);
+  // And for nc, a closed port is an answer too.
+  const fine = !err || !state.code || isProgram(last.name) || state.knocked;
+  if (!replaying && !state.editor && fine) draw(last, out, line);
   // The editor is open now. The story goes on when it closes.
   if (state.editor) return void (state.editor.line = { raw: line.trim(), ...last });
   // Names that were on the screen become buttons.
@@ -276,7 +287,7 @@ function draw({ name, args }: { name: string; args: string[] }, text: string, li
 }
 
 /** Asks the story what it thinks, and takes a turn from the meter. */
-function settle(attempt: Attempt, costs: boolean) {
+export function settle(attempt: Attempt, costs: boolean) {
   if (state.forbidden) game.onForbidden?.(state.forbidden);
   if (state.over || state.choice) return;
   if (costs) {
@@ -291,7 +302,7 @@ function settle(attempt: Attempt, costs: boolean) {
 }
 
 /** The kindest thing to say about an error. Real errors are short, and beginners need more. */
-function help(err: string, name: string) {
+export function help(err: string, name: string) {
   const special = game.explain?.(err);
   if (special) return tip(special);
   const known = state.unknown as string | undefined;

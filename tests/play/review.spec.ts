@@ -15,6 +15,8 @@ import { review as python2 } from '../../src/games/python2/review';
 import { review as python4 } from '../../src/games/python4/review';
 import { review as python3 } from '../../src/games/python3/review';
 import { review as net2 } from '../../src/games/net2/review';
+import { review as net3 } from '../../src/games/net3/review';
+import { review as net4 } from '../../src/games/net4/review';
 import { review as net } from '../../src/games/net/review';
 import { review as python } from '../../src/games/python/review';
 import { review as regex } from '../../src/games/regex/review';
@@ -33,6 +35,8 @@ const reviews = {
   cyber2,
   cyber3,
   net2,
+  net3,
+  net4,
   linux2,
   linux3,
   linux4,

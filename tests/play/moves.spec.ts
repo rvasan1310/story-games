@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { openGame } from './helpers';
 
 const GAMES =
-  'linux,linux2,linux3,linux4,git2,git3,python,python2,python4,python3,net,net2,git,sql,cyber,cyber2,cyber3,cloud,docker,regex';
+  'linux,linux2,linux3,linux4,git2,git3,python,python2,python4,python3,net,net2,net3,net4,git,sql,cyber,cyber2,cyber3,cloud,docker,regex';
 
 /** A picture that stands still looks broken. In every one, at least one thing should move. */
 test('something moves on every cover and in every chapter', async ({ page }) => {

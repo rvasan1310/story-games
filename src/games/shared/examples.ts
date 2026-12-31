@@ -1313,6 +1313,325 @@ export const examples: Record<string, Record<string, Example>> = {
       'Your computer is using the wrong router.',
     ],
   },
+  net3: {
+    layers: [
+      '',
+      'A page does not load, but ping works. So the first three floors are fine, and you look higher.',
+      'Something is broken, and you do not know where to begin.',
+    ],
+    'ip link': [
+      'ip link',
+      'Shows eth0 and "state UP": a cable is plugged in, and there is somebody at the other end.',
+      'Nothing works at all. Look at the cable before anything else.',
+    ],
+    'ip link set': [
+      'sudo ip link set eth0 up',
+      'Switches the socket eth0 on.',
+      'Somebody switched it off, or a new computer has it off from the start.',
+    ],
+    'ip neigh': [
+      'ip neigh',
+      'Shows that 10.13.1.5 has the hardware address 52:54:00:13:01:05.',
+      'You want to know which real device answers for an address.',
+    ],
+    ARP: [
+      '',
+      'Your laptop shouts "Who has 192.168.1.1?", and your router at home answers with its hardware address.',
+      'It happens by itself, all the time. If nobody answers, the other device is not on your network.',
+    ],
+    'tcpdump -e': [
+      'sudo tcpdump -n -e arp',
+      'Shows all ARP questions and answers, with the hardware addresses in front.',
+      'Two devices have the same address, and you want to find out which ones.',
+    ],
+    TCP: [
+      '',
+      'You download a file, and one piece gets lost. TCP notices, and asks for it again.',
+      'Everything has to arrive: web pages, mails, files.',
+    ],
+    UDP: [
+      '',
+      'In a video call the picture jumps for a moment, and goes on. Nobody sends the old picture again.',
+      'Being quick is more important than being complete.',
+    ],
+    'SYN, SYN-ACK, ACK': [
+      '',
+      '"Hello?" "Yes, hello?" "Good." After these three, two computers can talk.',
+      'You read tcpdump, and want to see if a conversation has really begun.',
+    ],
+    'nc -zv': [
+      'nc -zv 10.13.1.8 80',
+      'Knocks on port 80 of 10.13.1.8, and says if it is open.',
+      'A website does not load. Is anybody listening there at all?',
+    ],
+    RST: [
+      '',
+      'You knock on a port where no program listens, and get "Connection refused" at once.',
+      'A quick no tells you that the computer is on, and the program is not.',
+    ],
+    'ss -tn': [
+      'ss -tn',
+      'Shows every TCP conversation of this computer, with both addresses.',
+      'You want to see who is connected to your server right now.',
+    ],
+    dig: [
+      'dig lifts.meridian.example',
+      'Shows the question, the answer, and which DNS server gave it.',
+      'A name leads to the wrong place, or to nothing.',
+    ],
+    'show interfaces status': [
+      'show interfaces status',
+      'Shows every port: connected, notconnect or disabled, with its name.',
+      'You stand in front of a switch that you have never seen.',
+    ],
+    'show mac address-table': [
+      'show mac address-table',
+      'Shows that 52:54:00:13:0a:13 is behind port Gi0/13.',
+      'You look for one device, and do not want to follow the cable by hand.',
+    ],
+    enable: [
+      'sw1> enable\nsw1#',
+      'From now on you may change things on this switch.',
+      'Always first, before you go to the settings.',
+    ],
+    'configure terminal': [
+      'sw1# configure terminal\nsw1(config)#',
+      'Goes to the settings. With end you come back.',
+      'You want to change something, and not only look.',
+    ],
+    interface: [
+      'interface gi0/4',
+      'Everything that you type next is for port Gi0/4.',
+      'You want to change one port, and leave the others alone.',
+    ],
+    'no shutdown': [
+      'interface gi0/4\nno shutdown',
+      'Switches port Gi0/4 on.',
+      'A port says "disabled". On Cisco devices, "no" in front turns a command around.',
+    ],
+    description: [
+      'description Printer, room 212',
+      'Writes a note on this port. Everybody sees it in show interfaces status.',
+      'Always. In two years, somebody will be very thankful, and it may be you.',
+    ],
+    'interface range': [
+      'interface range gi0/20 - 23\nshutdown',
+      'Switches four ports off with one command.',
+      'Many ports need the same setting.',
+    ],
+    'show running-config': [
+      'show running-config',
+      'Shows all settings of the switch, from top to bottom.',
+      'You want to compare two switches, or check your own work.',
+    ],
+    'write memory': [
+      'write memory',
+      'Saves the settings, so that they are still there after a power cut.',
+      'You are finished, and it works. People forget this one a lot.',
+    ],
+    vlan: [
+      'vlan 20\nname guests',
+      'Makes a new network with the number 20 and the name guests.',
+      'Two groups should not see each other, and share the same switch.',
+    ],
+    'show vlan brief': [
+      'show vlan brief',
+      'Shows every vlan, and which ports are in it.',
+      'A device cannot reach the others. Perhaps it is in the wrong one.',
+    ],
+    'switchport access vlan': [
+      'interface gi0/3\nswitchport access vlan 20',
+      'Whatever is plugged into Gi0/3 is now with the guests.',
+      'You connect a computer, a printer or a camera.',
+    ],
+    'switchport mode trunk': [
+      'interface gi0/24\nswitchport mode trunk',
+      'Gi0/24 carries all vlans now, and puts a label on every packet.',
+      'At the other end of the cable there is another switch, or a router.',
+    ],
+    'switchport trunk allowed vlan': [
+      'switchport trunk allowed vlan add 30',
+      'Vlan 30 may use this cable too.',
+      'A vlan works on one floor and not on the next. Do not forget the word add.',
+    ],
+    'eth0.10': [
+      'eth0.10  10.13.10.1/24',
+      'A router has its own door in vlan 10, over the same cable as the others.',
+      'Two vlans should talk to each other, under your rules.',
+    ],
+    'show spanning-tree': [
+      'show spanning-tree',
+      'Shows which switch is the root, and that port Gi0/23 is BLK, closed.',
+      'You want to know which of two cables is used, and which one waits.',
+    ],
+    'spanning-tree vlan': [
+      'spanning-tree vlan 1',
+      'The switches look for circles now, and close one way in each.',
+      'More than one switch. It is normally on, and should stay on.',
+    ],
+    'iw scan': [
+      'sudo iw dev wlan0 scan',
+      'Shows every Wi-Fi around you, its channel, and how loud it is.',
+      'The Wi-Fi is slow, and you want to see who else is on your channel.',
+    ],
+    'channel 1, 6, 11': [
+      'channel=11',
+      'The neighbours use 1 and 6, so you take 11.',
+      'You set up a Wi-Fi in a house with many others.',
+    ],
+    WPA3: [
+      'wpa_key_mgmt=SAE',
+      'Locks the Wi-Fi in the newest way. SAE is its technical name.',
+      'Every new Wi-Fi. Old devices may need WPA2 as well.',
+    ],
+  },
+  net4: {
+    'show ip route': [
+      'show ip route',
+      'Shows every network that the router knows, and where it sends packets for it.',
+      'Packets go the wrong way, or nowhere.',
+    ],
+    'ip route': [
+      'ip route 10.3.0.0/16 10.0.13.2',
+      'Everything for 10.3 goes to the router 10.0.13.2.',
+      'A small network with one way out, which never changes.',
+    ],
+    'the way back': [
+      '',
+      'Your ping arrives, and the answer goes to a router that does not know you.',
+      'You hear nothing, and one side swears that everything is fine.',
+    ],
+    'router ospf': [
+      'router ospf',
+      'Goes to the part of the settings where OSPF is set up.',
+      'You have several routers, and more than one way between them.',
+    ],
+    'network ... area 0': [
+      'network 10.0.0.0/8 area 0',
+      'The router talks to others on all ports whose address begins with 10.',
+      'You switch OSPF on. The area must be the same on both ends of a cable.',
+    ],
+    'show ip ospf neighbor': [
+      'show ip ospf neighbor',
+      'Shows two neighbours, both Full. They have told each other everything.',
+      'A router does not learn any routes. Is anybody talking to it?',
+    ],
+    distance: [
+      'S  [1/0]   typed in\nO  [110/20] from OSPF',
+      'The router uses the first one, because 1 is lower than 110.',
+      'OSPF has found a good way, and the router does not use it.',
+    ],
+    'AS number': [
+      '',
+      'Google has 15169. If you see that number in a path, your packet goes through Google.',
+      'You read a path on the internet, and want to know whose networks are in it.',
+    ],
+    'router bgp': [
+      'router bgp 64500',
+      'Goes to the BGP settings. 64500 is our own number.',
+      'Your network talks to an internet provider, or to two of them.',
+    ],
+    'neighbor ... remote-as': [
+      'neighbor 192.0.2.1 remote-as 64510',
+      'We talk to 192.0.2.1, and it has to be company 64510.',
+      'You connect to a new provider. Both sides must have the right number.',
+    ],
+    'show bgp summary': [
+      'show bgp summary',
+      'Shows a number for a neighbour that talks, and Active for one that does not.',
+      'The internet is gone. It is the first thing to look at.',
+    ],
+    'network 203.0.113.0/24': [
+      'network 203.0.113.0/24',
+      'Tells the whole world: send packets for these addresses to me.',
+      'You have addresses of your own, and want them to be reachable.',
+    ],
+    'show ip bgp': [
+      'show ip bgp',
+      'Shows every network, and the row of companies on the way to it.',
+      'You want to know why packets go through one provider, and not the other.',
+    ],
+    'the most exact way wins': [
+      '203.0.113.0/24  via north\n203.0.113.0/25  via south',
+      'For 203.0.113.9 both fit. The /25 wins, because it is more exact.',
+      'Two routes fit the same address. This rule comes before all others.',
+    ],
+    IPv6: [
+      '2001:db8:13:1::9',
+      'One new address. There are enough to give every lamp in the world its own.',
+      'Your provider gives you some, or your phone already has one.',
+    ],
+    '::': [
+      '2001:db8:0:0:0:0:0:9\n2001:db8::9',
+      'Both are the same address. The :: stands for the row of zeros.',
+      'You read or write an IPv6 address. Use it only once in each.',
+    ],
+    'fe80::': [
+      'fe80::5054:ff:fe01:a09',
+      'An address that your computer made for itself, for its own cable.',
+      'You see only this one, and no other: then nobody gave you a real address.',
+    ],
+    'ip -6': [
+      'ip -6 route',
+      'Shows the ways that your computer knows for IPv6.',
+      'IPv4 works, and IPv6 does not. They have separate routes.',
+    ],
+    AAAA: [
+      'dig example.com AAAA',
+      'Asks DNS for the IPv6 address of example.com.',
+      'You want to know if a website can be reached the new way.',
+    ],
+    certificate: [
+      '',
+      'Your browser shows a padlock. It has checked who the website is, and that the date is right.',
+      'You run a website, and it should have https.',
+    ],
+    'openssl s_client': [
+      'openssl s_client -connect example.com:443',
+      'Connects like a browser, and shows the certificate of the site.',
+      'A browser says that a site is not safe, and you want to know why.',
+    ],
+    'certbot renew': [
+      'sudo certbot renew',
+      'Gets a new certificate for every one that runs out soon.',
+      'Best from a timer, twice a day, so that no person has to remember it.',
+    ],
+    'systemctl reload nginx': [
+      'sudo systemctl reload nginx',
+      'nginx reads its files again. Nobody who is on the site gets thrown out.',
+      'You have a new certificate or new settings, and nothing has changed yet.',
+    ],
+    VPN: [
+      '',
+      'At the airport, everything goes through a tunnel to your office first. The airport sees only noise.',
+      'You are away, and need something that is only inside the company.',
+    ],
+    'wg genkey': [
+      'wg genkey > private.key\nwg pubkey < private.key',
+      'Makes a secret key, and then the public key that belongs to it.',
+      'You set up WireGuard on a new laptop. The secret one never leaves it.',
+    ],
+    'wg-quick up': [
+      'sudo wg-quick up ./wg0.conf',
+      'Opens the tunnel that is described in wg0.conf.',
+      'You want in. With wg-quick down you close it again.',
+    ],
+    upstream: [
+      'upstream radio {\n  server 10.1.0.21;\n  server 10.1.0.22;\n}',
+      'nginx gives one visitor to .21, the next one to .22, and so on.',
+      'One server is not enough, or you want a spare one.',
+    ],
+    'nginx -t': [
+      'sudo nginx -t',
+      'Reads the settings, and says "syntax is ok" or which line is wrong.',
+      'Every time, before you reload. A missing ; can take a site down.',
+    ],
+    'load balancer': [
+      '',
+      'A shop has a sale. Ten servers do the work, and customers see only one address.',
+      'Many visitors, or a site that may never be offline.',
+    ],
+  },
   git: {
     'git init': [
       'git init',

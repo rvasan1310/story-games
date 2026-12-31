@@ -246,3 +246,34 @@
   --ink: #f4f1ea;
   --soft: #b9c0dc;
 }
+
+/* An empty tower at night: dark glass, and one floor with its light on. */
+.meridian {
+  --alarm: #ff8a80;
+  --bg: #15171c;
+  --deep: #1f232b;
+  --mid: #3a414f;
+  --lit: #7b879c;
+  --glow: #f2c14e;
+  --second: #7fd1b9;
+  --third: #b8a2f2;
+  --wall: #262b36;
+  --ink: #f3f1ec;
+  --soft: #b9bfca;
+}
+
+/* A sea chart: pale water, sand-coloured land. */
+.islands {
+  color-scheme: light;
+  --alarm: #a8261c;
+  --bg: #f5f3e9;
+  --deep: #e2e6dc;
+  --mid: #a9c0c0;
+  --lit: #5f8288;
+  --glow: #8a3b12;
+  --second: #1f6470;
+  --third: #5c4a8c;
+  --wall: #cbdedd;
+  --ink: #17282e;
+  --soft: #44585e;
+}

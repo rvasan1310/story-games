@@ -19,6 +19,7 @@ src/
     sql.ts              runs real SQLite
     bash/               our bash: Linux part 3 and 4, and under Git part 2 and 3
     git/                our Git
+    network/            our network: Networking part 3 and 4
     music/              the songs, and the instruments that play them
   ui/                 what you can see and click
     dashboard.ts        the front page and each game's dashboard
@@ -39,7 +40,7 @@ src/
   styles/             one file for each part of the screen. themes.css has the colours
 tests/
   unit/               quick tests
-    real/               what the real bash, Git and Python answered, and the scripts that asked them
+    real/               what the real bash, Git, Python and routers answered, and the scripts that asked them
     helpers/            things that several tests use
   play/               a robot that plays in a real browser
 ```
@@ -97,6 +98,19 @@ halfway, because it only takes a few minutes.
 
 The codes of commits are different from the real ones, but always the same for the same story. A saved game needs that.
 
+## A real network, and ours
+
+`src/engine/network/lab.ts` has the model: computers, switches and routers, their ports, and the cables between them. Nothing in it
+knows the story. A ping really looks for a way there and a way back. `routing.ts` has OSPF and BGP, `console.ts` the language of the
+switches and routers, and `host.ts` the Linux commands.
+
+`tests/unit/real/network-labs.json` describes 17 small networks, and the lines that somebody types there.
+`sudo python3 tests/unit/real/network.py` builds them for real, with FRR routers and Open vSwitch, and writes down the answers.
+`npm test` compares 934 lines. 925 are the same, and `network-real.test.ts` says why the other 9 are not.
+
+Three things have no real copy next to them: the words of the switch (from the manuals of Cisco), IPv6 routing, and WireGuard.
+The short way to write IPv6 addresses is compared with Python.
+
 ## The Linux game is a bit different
 
 It was built first. Its chapters react to events (`on: { read() {...} }`) instead of using a list of
@@ -104,17 +118,18 @@ steps. Moving it to `steps` would be a very good advanced project.
 
 ## What is real and what is not
 
-|                                             |                                                                                                                                                                                     |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SQL                                         | Real SQLite                                                                                                                                                                         |
-| Python                                      | Our own small version. The tests compare it with real Python 3                                                                                                                      |
-| Git, part 1                                 | Our own simple version. The tests run the same commands in real Git                                                                                                                 |
-| Git, part 2 and 3                           | Our own Git, in `src/engine/git`. 474 lines give the same answer as real Git 2.43. The hub is pretend, and so are the pull requests: `gh` is a copy of the real one from its manual |
-| Hashes                                      | Real SHA-256                                                                                                                                                                        |
-| `cut`, `sort` and `uniq` in Cybersecurity 2 | Our own. The tests compare them with real Linux                                                                                                                                     |
-| Permissions, loops and scripts in Linux 2   | Our own. The tests compare them with real `chmod` and `bash`                                                                                                                        |
-| The whole terminal in Linux part 3 and 4    | Our own small bash, in `src/engine/bash`. `tests/unit/real/bash.py` runs hundreds of lines in the real bash, and the tests compare every answer                                     |
-| Regex                                       | Real. The browser's own regex engine, on one line of text at a time                                                                                                                 |
-| Docker                                      | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile                                                                           |
-| Cloud                                       | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected                                                                                      |
-| Linux, networking, security tools           | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                                                                                                 |
+|                                                   |                                                                                                                                                                                     |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SQL                                               | Real SQLite                                                                                                                                                                         |
+| Python                                            | Our own small version. The tests compare it with real Python 3                                                                                                                      |
+| Git, part 1                                       | Our own simple version. The tests run the same commands in real Git                                                                                                                 |
+| Git, part 2 and 3                                 | Our own Git, in `src/engine/git`. 474 lines give the same answer as real Git 2.43. The hub is pretend, and so are the pull requests: `gh` is a copy of the real one from its manual |
+| Hashes                                            | Real SHA-256                                                                                                                                                                        |
+| `cut`, `sort` and `uniq` in Cybersecurity 2       | Our own. The tests compare them with real Linux                                                                                                                                     |
+| Permissions, loops and scripts in Linux 2         | Our own. The tests compare them with real `chmod` and `bash`                                                                                                                        |
+| The whole terminal in Linux part 3 and 4          | Our own small bash, in `src/engine/bash`. `tests/unit/real/bash.py` runs hundreds of lines in the real bash, and the tests compare every answer                                     |
+| Networking part 3 and 4                           | Our own network, in `src/engine/network`. See above                                                                                                                                 |
+| Regex                                             | Real. The browser's own regex engine, on one line of text at a time                                                                                                                 |
+| Docker                                            | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile                                                                           |
+| Cloud                                             | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected                                                                                      |
+| Linux 1 and 2, networking 1 and 2, security tools | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                                                                                                 |

@@ -1,0 +1,2177 @@
+[
+  {
+    "name": "routes by hand",
+    "devices": {
+      "sorrel": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.12.1/30"],
+          "eth2": ["10.0.13.1/30"],
+          "eth9": ["192.0.2.2/30"],
+          "lan0": ["10.1.0.1/16"],
+          "lan1": ["203.0.113.1/24"]
+        }
+      },
+      "brae": {
+        "kind": "router",
+        "ports": { "eth1": ["10.0.12.2/30"], "eth2": ["10.0.23.1/30"], "lan0": ["10.2.0.1/16"] }
+      },
+      "tern": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.23.2/30"],
+          "eth2": ["10.0.13.2/30"],
+          "eth9": ["192.0.2.6/30"],
+          "lan0": ["10.3.0.1/16"]
+        }
+      },
+      "north": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.1/30"], "eth2": ["192.0.2.9/30"] }
+      },
+      "south": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.5/30"], "eth2": ["192.0.2.13/30"] }
+      },
+      "far": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["192.0.2.10/30"],
+          "eth2": ["192.0.2.14/30"],
+          "lan0": ["198.51.100.1/24"]
+        }
+      },
+      "ann": { "kind": "computer", "ports": { "eth0": ["10.1.0.9/16"] }, "gateway": "10.1.0.1" },
+      "bob": { "kind": "computer", "ports": { "eth0": ["10.2.0.9/16"] }, "gateway": "10.2.0.1" },
+      "cat": { "kind": "computer", "ports": { "eth0": ["10.3.0.9/16"] }, "gateway": "10.3.0.1" },
+      "web": {
+        "kind": "computer",
+        "ports": { "eth0": ["203.0.113.10/24"] },
+        "gateway": "203.0.113.1"
+      },
+      "dan": {
+        "kind": "computer",
+        "ports": { "eth0": ["198.51.100.7/24"] },
+        "gateway": "198.51.100.1"
+      }
+    },
+    "cables": [
+      ["sorrel eth1", "brae eth1"],
+      ["brae eth2", "tern eth1"],
+      ["sorrel eth2", "tern eth2"],
+      ["sorrel eth9", "north eth1"],
+      ["tern eth9", "south eth1"],
+      ["north eth2", "far eth1"],
+      ["south eth2", "far eth2"],
+      ["ann eth0", "sorrel lan0"],
+      ["bob eth0", "brae lan0"],
+      ["cat eth0", "tern lan0"],
+      ["web eth0", "sorrel lan1"],
+      ["dan eth0", "far lan0"]
+    ],
+    "lines": [
+      ["sorrel", "show ip route"],
+      ["ann", "ping -c 1 10.1.0.1"],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["ann", "ping -c 1 10.0.12.2"],
+      ["ann", "traceroute -n -q 1 10.2.0.9"],
+      ["sorrel", ["conf t", "ip route 10.2.0.0/16 10.0.12.2"]],
+      ["sorrel", "show ip route"],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["ann", "traceroute -n -q 1 10.2.0.9"],
+      ["brae", ["conf t", "ip route 10.1.0.0/16 10.0.12.1"]],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["ann", "traceroute -n -q 1 10.2.0.9"],
+      ["sorrel", "show ip route 10.2.0.9"],
+      ["sorrel", "sh ip ro 10.2.0.0/16"],
+      ["sorrel", "show ip route 10.3.0.9"],
+      ["sorrel", "show ip route static"],
+      ["ann", "ping -c 1 10.2.0.77"],
+      ["ann", "traceroute -n -q 1 10.2.0.77"],
+      ["ann", "ping -c 1 10.9.9.9"],
+      ["ann", "ip route"],
+      ["ann", "ip route get 10.2.0.9"],
+      ["sorrel", ["conf t", "ip route 0.0.0.0/0 10.0.12.2"]],
+      ["brae", ["conf t", "ip route 0.0.0.0/0 10.0.12.1"]],
+      ["ann", "ping -c 1 10.9.9.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", ["conf t", "ip route 10.2.0.0/24 blackhole"]],
+      ["sorrel", "show ip route"],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["sorrel", "show ip route 10.2.0.9"],
+      ["sorrel", ["conf t", "no ip route 10.2.0.0/24 blackhole"]],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["sorrel", ["conf t", "interface eth1", "shutdown"]],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show interface brief"],
+      ["brae", "show interface brief"],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["sorrel", ["conf t", "interface eth1", "no shutdown"]],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["sorrel", ["conf t", "ip route 10.8.0.0/16 10.77.0.1"]],
+      ["sorrel", "show ip route static"],
+      ["sorrel", "shw ip route"],
+      ["sorrel", "show ip"],
+      ["sorrel", "show ip route bla"],
+      ["sorrel", ["conf t", "ip route 10.9.0.0/16"]],
+      ["sorrel", ["conf t", "network 10.0.0.0/8 area 0"]],
+      ["sorrel", ["conf t", "no ip route 10.123.0.0/16 10.0.12.2"]],
+      ["ann", "ip addr add 10.1.0.10/16 dev eth0"],
+      ["ann", "ip route del default"],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["ann", "ip route add default via 10.99.0.1"],
+      ["ann", "ip route add default via 10.1.0.1"],
+      ["ann", "ping -c 1 10.2.0.9"]
+    ]
+  },
+  {
+    "name": "ospf",
+    "devices": {
+      "sorrel": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.12.1/30"],
+          "eth2": ["10.0.13.1/30"],
+          "eth9": ["192.0.2.2/30"],
+          "lan0": ["10.1.0.1/16"],
+          "lan1": ["203.0.113.1/24"]
+        }
+      },
+      "brae": {
+        "kind": "router",
+        "ports": { "eth1": ["10.0.12.2/30"], "eth2": ["10.0.23.1/30"], "lan0": ["10.2.0.1/16"] }
+      },
+      "tern": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.23.2/30"],
+          "eth2": ["10.0.13.2/30"],
+          "eth9": ["192.0.2.6/30"],
+          "lan0": ["10.3.0.1/16"]
+        }
+      },
+      "north": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.1/30"], "eth2": ["192.0.2.9/30"] }
+      },
+      "south": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.5/30"], "eth2": ["192.0.2.13/30"] }
+      },
+      "far": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["192.0.2.10/30"],
+          "eth2": ["192.0.2.14/30"],
+          "lan0": ["198.51.100.1/24"]
+        }
+      },
+      "ann": { "kind": "computer", "ports": { "eth0": ["10.1.0.9/16"] }, "gateway": "10.1.0.1" },
+      "bob": { "kind": "computer", "ports": { "eth0": ["10.2.0.9/16"] }, "gateway": "10.2.0.1" },
+      "cat": { "kind": "computer", "ports": { "eth0": ["10.3.0.9/16"] }, "gateway": "10.3.0.1" },
+      "web": {
+        "kind": "computer",
+        "ports": { "eth0": ["203.0.113.10/24"] },
+        "gateway": "203.0.113.1"
+      },
+      "dan": {
+        "kind": "computer",
+        "ports": { "eth0": ["198.51.100.7/24"] },
+        "gateway": "198.51.100.1"
+      }
+    },
+    "cables": [
+      ["sorrel eth1", "brae eth1"],
+      ["brae eth2", "tern eth1"],
+      ["sorrel eth2", "tern eth2"],
+      ["sorrel eth9", "north eth1"],
+      ["tern eth9", "south eth1"],
+      ["north eth2", "far eth1"],
+      ["south eth2", "far eth2"],
+      ["ann eth0", "sorrel lan0"],
+      ["bob eth0", "brae lan0"],
+      ["cat eth0", "tern lan0"],
+      ["web eth0", "sorrel lan1"],
+      ["dan eth0", "far lan0"]
+    ],
+    "lines": [
+      ["sorrel", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["sorrel", "show ip ospf neighbor"],
+      ["sorrel", "show ip route"],
+      ["brae", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["tern", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["sorrel", "show ip ospf neighbor"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip route ospf"],
+      ["brae", "show ip route"],
+      ["tern", "show ip route"],
+      ["ann", "ping -c 1 10.3.0.9"],
+      ["ann", "traceroute -n -q 1 10.3.0.9"],
+      ["ann", "traceroute -n -q 1 10.2.0.9"],
+      ["sorrel", ["conf t", "interface eth2", "ip ospf cost 100"]],
+      ["sorrel", "show ip route"],
+      ["ann", "traceroute -n -q 1 10.3.0.9"],
+      ["cat", "traceroute -n -q 1 10.1.0.9"],
+      ["tern", "show ip route"],
+      ["sorrel", ["conf t", "interface eth2", "no ip ospf cost"]],
+      ["brae", ["conf t", "interface eth2", "shutdown"]],
+      ["sorrel", "show ip route"],
+      ["bob", "traceroute -n -q 1 10.3.0.9"],
+      ["brae", "show ip ospf neighbor"],
+      ["sorrel", ["conf t", "interface eth2", "shutdown"]],
+      ["ann", "ping -c 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["tern", "show ip route"],
+      ["brae", ["conf t", "interface eth2", "no shutdown"]],
+      ["ann", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", ["conf t", "interface eth2", "no shutdown"]],
+      [
+        "sorrel",
+        ["conf t", "ip route 0.0.0.0/0 192.0.2.1", "router ospf", "default-information originate"]
+      ],
+      ["brae", "show ip route"],
+      ["bob", "ping -c 1 198.51.100.7"],
+      ["sorrel", ["conf t", "ip route 10.3.0.0/16 10.0.12.2"]],
+      ["sorrel", "show ip route"],
+      ["brae", ["conf t", "router ospf", "no network 10.0.0.0/8 area 0"]],
+      ["ann", "ping -c 1 10.2.0.9"],
+      ["sorrel", "show ip route"],
+      ["brae", ["conf t", "router ospf", "network 10.0.12.0/24 area 1"]],
+      ["sorrel", "show ip ospf neighbor"]
+    ]
+  },
+  {
+    "name": "bgp",
+    "devices": {
+      "sorrel": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.12.1/30"],
+          "eth2": ["10.0.13.1/30"],
+          "eth9": ["192.0.2.2/30"],
+          "lan0": ["10.1.0.1/16"],
+          "lan1": ["203.0.113.1/24"]
+        }
+      },
+      "brae": {
+        "kind": "router",
+        "ports": { "eth1": ["10.0.12.2/30"], "eth2": ["10.0.23.1/30"], "lan0": ["10.2.0.1/16"] }
+      },
+      "tern": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.23.2/30"],
+          "eth2": ["10.0.13.2/30"],
+          "eth9": ["192.0.2.6/30"],
+          "lan0": ["10.3.0.1/16"]
+        }
+      },
+      "north": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.1/30"], "eth2": ["192.0.2.9/30"] }
+      },
+      "south": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.5/30"], "eth2": ["192.0.2.13/30"] }
+      },
+      "far": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["192.0.2.10/30"],
+          "eth2": ["192.0.2.14/30"],
+          "lan0": ["198.51.100.1/24"]
+        }
+      },
+      "ann": { "kind": "computer", "ports": { "eth0": ["10.1.0.9/16"] }, "gateway": "10.1.0.1" },
+      "bob": { "kind": "computer", "ports": { "eth0": ["10.2.0.9/16"] }, "gateway": "10.2.0.1" },
+      "cat": { "kind": "computer", "ports": { "eth0": ["10.3.0.9/16"] }, "gateway": "10.3.0.1" },
+      "web": {
+        "kind": "computer",
+        "ports": { "eth0": ["203.0.113.10/24"] },
+        "gateway": "203.0.113.1"
+      },
+      "dan": {
+        "kind": "computer",
+        "ports": { "eth0": ["198.51.100.7/24"] },
+        "gateway": "198.51.100.1"
+      }
+    },
+    "cables": [
+      ["sorrel eth1", "brae eth1"],
+      ["brae eth2", "tern eth1"],
+      ["sorrel eth2", "tern eth2"],
+      ["sorrel eth9", "north eth1"],
+      ["tern eth9", "south eth1"],
+      ["north eth2", "far eth1"],
+      ["south eth2", "far eth2"],
+      ["ann eth0", "sorrel lan0"],
+      ["bob eth0", "brae lan0"],
+      ["cat eth0", "tern lan0"],
+      ["web eth0", "sorrel lan1"],
+      ["dan eth0", "far lan0"]
+    ],
+    "lines": [
+      ["sorrel", "show bgp summary"],
+      [
+        "sorrel",
+        [
+          "conf t",
+          "router bgp 64500",
+          "neighbor 192.0.2.1 remote-as 64999",
+          "address-family ipv4 unicast",
+          "network 203.0.113.0/24"
+        ]
+      ],
+      [
+        "north",
+        [
+          "conf t",
+          "router bgp 64510",
+          "neighbor 192.0.2.2 remote-as 64500",
+          "neighbor 192.0.2.10 remote-as 64600",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "south",
+        [
+          "conf t",
+          "router bgp 64520",
+          "neighbor 192.0.2.14 remote-as 64600",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "far",
+        [
+          "conf t",
+          "router bgp 64600",
+          "neighbor 192.0.2.9 remote-as 64510",
+          "neighbor 192.0.2.13 remote-as 64520",
+          "address-family ipv4 unicast",
+          "network 198.51.100.0/24"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["dan", "ping -c 1 203.0.113.10"],
+      [
+        "sorrel",
+        [
+          "conf t",
+          "router bgp 64500",
+          "no neighbor 192.0.2.1",
+          "neighbor 192.0.2.1 remote-as 64510"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show bgp ipv4 unicast"],
+      ["far", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["dan", "ping -c 1 203.0.113.10"],
+      ["dan", "traceroute -n -q 1 203.0.113.10"],
+      ["far", "show ip route 203.0.113.10"],
+      [
+        "south",
+        [
+          "conf t",
+          "ip route 203.0.113.0/25 blackhole",
+          "router bgp 64520",
+          "address-family ipv4 unicast",
+          "network 203.0.113.0/25"
+        ]
+      ],
+      ["far", "show ip bgp"],
+      ["far", "show ip route"],
+      ["dan", "ping -c 1 203.0.113.10"],
+      ["far", ["conf t", "router bgp 64600", "neighbor 192.0.2.13 shutdown"]],
+      ["far", "show bgp summary"],
+      ["dan", "ping -c 1 203.0.113.10"],
+      ["far", ["conf t", "router bgp 64600", "no neighbor 192.0.2.13 shutdown"]],
+      [
+        "south",
+        ["conf t", "router bgp 64520", "address-family ipv4 unicast", "no network 203.0.113.0/25"]
+      ],
+      ["far", "show ip bgp"],
+      [
+        "sorrel",
+        ["conf t", "router bgp 64500", "address-family ipv4 unicast", "network 203.0.112.0/22"]
+      ],
+      ["sorrel", "show ip bgp"],
+      ["far", "show ip bgp"],
+      ["sorrel", ["conf t", "ip route 203.0.112.0/22 blackhole"]],
+      ["far", "show ip bgp"],
+      ["tern", ["conf t", "ip route 203.0.113.0/24 10.0.13.1"]],
+      [
+        "tern",
+        [
+          "conf t",
+          "router bgp 64500",
+          "neighbor 192.0.2.5 remote-as 64520",
+          "address-family ipv4 unicast",
+          "network 203.0.113.0/24"
+        ]
+      ],
+      ["south", ["conf t", "router bgp 64520", "neighbor 192.0.2.6 remote-as 64500"]],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["sorrel", ["conf t", "interface eth9", "shutdown"]],
+      ["far", "show ip bgp"],
+      ["far", "show ip route"],
+      ["sorrel", ["conf t", "ip route 0.0.0.0/0 10.0.13.2"]],
+      ["dan", "ping -c 1 203.0.113.10"],
+      ["dan", "traceroute -n -q 1 203.0.113.10"],
+      ["tern", "show ip bgp"],
+      ["sorrel", ["conf t", "router bgp 64501"]],
+      ["sorrel", ["conf t", "router bgp 64500", "neighbor 192.0.2.77 shutdown"]]
+    ]
+  },
+  {
+    "name": "vlans 1",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "trunk", "native": 10 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "allowed": [10, 20] },
+          "Gi0/8": { "mode": "trunk", "native": 20 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "native": 30 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 2",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "trunk", "allowed": [30, 10] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/9": { "mode": "trunk", "native": 30, "allowed": [20, 30] },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["rt eth0", "sw2 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 3",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/8": { "mode": "trunk", "native": 20, "allowed": [10, 30] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/9": { "mode": "trunk", "native": 20, "allowed": [10, 30] },
+          "Gi0/8": { "mode": "trunk", "native": 30 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "access", "vlan": 30 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 4",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/8": { "mode": "trunk", "native": 20 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "trunk" },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["rt eth0", "sw2 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 5",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "trunk", "native": 10 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "native": 20 },
+          "Gi0/8": { "mode": "trunk", "allowed": [20, 10] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "trunk", "allowed": [20, 10] },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 6",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/8": { "mode": "trunk" }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "trunk" },
+          "Gi0/8": { "mode": "trunk" }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "allowed": [20, 30] },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 7",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "access", "vlan": 30 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "native": 20 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["rt eth0", "sw2 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 8",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/8": { "mode": "trunk", "allowed": [10, 30] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "access", "vlan": 10 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["rt eth0", "sw2 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 9",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "trunk" }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "access", "vlan": 10 },
+          "Gi0/8": { "mode": "access", "vlan": 10 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/9": { "mode": "trunk", "native": 10, "allowed": [10, 20] },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 10",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/8": { "mode": "trunk", "native": 20, "allowed": [10, 30] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/9": { "mode": "access", "vlan": 30 },
+          "Gi0/8": { "mode": "access", "vlan": 10 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "access", "vlan": 10 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 11",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/8": { "mode": "access", "vlan": 10 }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 30 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "access", "vlan": 30 },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["rt eth0", "sw2 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "vlans 12",
+    "devices": {
+      "h1": { "kind": "computer", "ports": { "eth0": ["10.13.0.1/24"] } },
+      "h2": { "kind": "computer", "ports": { "eth0": ["10.13.0.2/24"] } },
+      "h3": { "kind": "computer", "ports": { "eth0": ["10.13.0.3/24"] } },
+      "sw1": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 20 },
+          "Gi0/2": { "mode": "access", "vlan": 10 },
+          "Gi0/3": { "mode": "access", "vlan": 20 },
+          "Gi0/8": { "mode": "trunk" }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h4": { "kind": "computer", "ports": { "eth0": ["10.13.0.4/24"] } },
+      "h5": { "kind": "computer", "ports": { "eth0": ["10.13.0.5/24"] } },
+      "h6": { "kind": "computer", "ports": { "eth0": ["10.13.0.6/24"] } },
+      "sw2": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 30 },
+          "Gi0/3": { "mode": "access", "vlan": 10 },
+          "Gi0/9": { "mode": "trunk", "native": 10 },
+          "Gi0/8": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "h7": { "kind": "computer", "ports": { "eth0": ["10.13.0.7/24"] } },
+      "h8": { "kind": "computer", "ports": { "eth0": ["10.13.0.8/24"] } },
+      "h9": { "kind": "computer", "ports": { "eth0": ["10.13.0.9/24"] } },
+      "sw3": {
+        "kind": "switch",
+        "ports": {
+          "Gi0/1": { "mode": "access", "vlan": 10 },
+          "Gi0/2": { "mode": "access", "vlan": 20 },
+          "Gi0/3": { "mode": "access", "vlan": 30 },
+          "Gi0/9": { "mode": "trunk", "allowed": [30, 20] },
+          "Gi0/7": { "mode": "trunk", "allowed": [10, 20] }
+        },
+        "vlans": [10, 20, 30]
+      },
+      "rt": {
+        "kind": "router",
+        "ports": { "eth0": [], "eth0.10": ["10.13.0.101/24"], "eth0.20": ["10.13.0.102/24"] }
+      }
+    },
+    "cables": [
+      ["h1 eth0", "sw1 Gi0/1"],
+      ["h2 eth0", "sw1 Gi0/2"],
+      ["h3 eth0", "sw1 Gi0/3"],
+      ["h4 eth0", "sw2 Gi0/1"],
+      ["h5 eth0", "sw2 Gi0/2"],
+      ["h6 eth0", "sw2 Gi0/3"],
+      ["h7 eth0", "sw3 Gi0/1"],
+      ["h8 eth0", "sw3 Gi0/2"],
+      ["h9 eth0", "sw3 Gi0/3"],
+      ["sw1 Gi0/8", "sw2 Gi0/9"],
+      ["sw2 Gi0/8", "sw3 Gi0/9"],
+      ["rt eth0", "sw3 Gi0/7"]
+    ],
+    "lines": [
+      ["h1", "reach 10.13.0.2"],
+      ["h1", "reach 10.13.0.3"],
+      ["h1", "reach 10.13.0.4"],
+      ["h1", "reach 10.13.0.5"],
+      ["h1", "reach 10.13.0.6"],
+      ["h1", "reach 10.13.0.7"],
+      ["h1", "reach 10.13.0.8"],
+      ["h1", "reach 10.13.0.9"],
+      ["h2", "reach 10.13.0.1"],
+      ["h2", "reach 10.13.0.3"],
+      ["h2", "reach 10.13.0.4"],
+      ["h2", "reach 10.13.0.5"],
+      ["h2", "reach 10.13.0.6"],
+      ["h2", "reach 10.13.0.7"],
+      ["h2", "reach 10.13.0.8"],
+      ["h2", "reach 10.13.0.9"],
+      ["h3", "reach 10.13.0.1"],
+      ["h3", "reach 10.13.0.2"],
+      ["h3", "reach 10.13.0.4"],
+      ["h3", "reach 10.13.0.5"],
+      ["h3", "reach 10.13.0.6"],
+      ["h3", "reach 10.13.0.7"],
+      ["h3", "reach 10.13.0.8"],
+      ["h3", "reach 10.13.0.9"],
+      ["h4", "reach 10.13.0.1"],
+      ["h4", "reach 10.13.0.2"],
+      ["h4", "reach 10.13.0.3"],
+      ["h4", "reach 10.13.0.5"],
+      ["h4", "reach 10.13.0.6"],
+      ["h4", "reach 10.13.0.7"],
+      ["h4", "reach 10.13.0.8"],
+      ["h4", "reach 10.13.0.9"],
+      ["h5", "reach 10.13.0.1"],
+      ["h5", "reach 10.13.0.2"],
+      ["h5", "reach 10.13.0.3"],
+      ["h5", "reach 10.13.0.4"],
+      ["h5", "reach 10.13.0.6"],
+      ["h5", "reach 10.13.0.7"],
+      ["h5", "reach 10.13.0.8"],
+      ["h5", "reach 10.13.0.9"],
+      ["h6", "reach 10.13.0.1"],
+      ["h6", "reach 10.13.0.2"],
+      ["h6", "reach 10.13.0.3"],
+      ["h6", "reach 10.13.0.4"],
+      ["h6", "reach 10.13.0.5"],
+      ["h6", "reach 10.13.0.7"],
+      ["h6", "reach 10.13.0.8"],
+      ["h6", "reach 10.13.0.9"],
+      ["h1", "reach 10.13.0.101"],
+      ["h1", "reach 10.13.0.102"],
+      ["h2", "reach 10.13.0.101"],
+      ["h2", "reach 10.13.0.102"],
+      ["h3", "reach 10.13.0.101"],
+      ["h3", "reach 10.13.0.102"],
+      ["h4", "reach 10.13.0.101"],
+      ["h4", "reach 10.13.0.102"],
+      ["h5", "reach 10.13.0.101"],
+      ["h5", "reach 10.13.0.102"],
+      ["h6", "reach 10.13.0.101"],
+      ["h6", "reach 10.13.0.102"],
+      ["h7", "reach 10.13.0.101"],
+      ["h7", "reach 10.13.0.102"],
+      ["h8", "reach 10.13.0.101"],
+      ["h8", "reach 10.13.0.102"],
+      ["h9", "reach 10.13.0.101"],
+      ["h9", "reach 10.13.0.102"]
+    ]
+  },
+  {
+    "name": "islands 1",
+    "devices": {
+      "noc": { "kind": "computer", "ports": { "eth0": ["10.1.0.9/16"] }, "gateway": "10.1.0.1" },
+      "clinic": { "kind": "computer", "ports": { "eth0": ["10.2.0.9/16"] }, "gateway": "10.2.0.1" },
+      "school": { "kind": "computer", "ports": { "eth0": ["10.3.0.9/16"] }, "gateway": "10.3.0.1" },
+      "world": {
+        "kind": "computer",
+        "ports": { "eth0": ["198.51.100.7/24"] },
+        "gateway": "198.51.100.1"
+      },
+      "sorrel": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.12.1/30"],
+          "eth2": ["10.0.13.1/30"],
+          "eth9": ["192.0.2.2/30"],
+          "lan0": ["10.1.0.1/16", "203.0.113.1/24"]
+        }
+      },
+      "brae": {
+        "kind": "router",
+        "ports": { "eth1": ["10.0.12.2/30"], "eth2": ["10.0.23.1/30"], "lan0": ["10.2.0.1/16"] }
+      },
+      "tern": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.23.2/30"],
+          "eth2": ["10.0.13.2/30"],
+          "eth9": ["192.0.2.6/30"],
+          "lan0": ["10.3.0.1/16"]
+        }
+      },
+      "north": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.1/30"], "eth2": ["192.0.2.9/30"] }
+      },
+      "south": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.5/30"], "eth2": ["192.0.2.17/30"] }
+      },
+      "mid": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.22/30"], "eth2": ["192.0.2.13/30"] }
+      },
+      "far": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["192.0.2.10/30"],
+          "eth2": ["192.0.2.14/30"],
+          "lan0": ["198.51.100.1/24"]
+        }
+      },
+      "east": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.18/30"], "eth2": ["192.0.2.21/30"] }
+      }
+    },
+    "cables": [
+      ["noc eth0", "sorrel lan0"],
+      ["clinic eth0", "brae lan0"],
+      ["school eth0", "tern lan0"],
+      ["sorrel eth1", "brae eth1"],
+      ["brae eth2", "tern eth1"],
+      ["sorrel eth2", "tern eth2"],
+      ["sorrel eth9", "north eth1"],
+      ["tern eth9", "south eth1"],
+      ["north eth2", "far eth1"],
+      ["mid eth2", "far eth2"],
+      ["world eth0", "far lan0"],
+      ["south eth2", "east eth1"],
+      ["east eth2", "mid eth1"]
+    ],
+    "lines": [
+      ["sorrel", ["conf t", "ip route 10.2.0.0/16 10.0.12.2", "ip route 10.3.0.0/16 10.0.12.2"]],
+      ["brae", ["conf t", "ip route 10.1.0.0/16 10.0.12.1"]],
+      ["tern", ["conf t", "ip route 10.1.0.0/16 10.0.23.1", "ip route 10.2.0.0/16 10.0.23.1"]],
+      ["brae", ["conf t", "interface eth2", "shutdown"]],
+      ["tern", ["conf t", "interface eth1", "shutdown"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      ["sorrel", ["conf t", "no ip route 10.3.0.0/16 10.0.12.2", "ip route 10.3.0.0/16 10.0.13.2"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      ["tern", ["conf t", "ip route 10.1.0.0/16 10.0.13.1"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      ["sorrel", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["brae", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["tern", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      [
+        "sorrel",
+        ["conf t", "no ip route 10.2.0.0/16 10.0.12.2", "no ip route 10.3.0.0/16 10.0.13.2"]
+      ],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      ["brae", ["conf t", "interface eth2", "no shutdown"]],
+      ["tern", ["conf t", "interface eth1", "no shutdown"]],
+      [
+        "tern",
+        [
+          "conf t",
+          "no ip route 10.1.0.0/16 10.0.13.1",
+          "no ip route 10.1.0.0/16 10.0.23.1",
+          "no ip route 10.2.0.0/16 10.0.23.1"
+        ]
+      ],
+      ["brae", ["conf t", "no ip route 10.1.0.0/16 10.0.12.1"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"],
+      ["sorrel", ["conf t", "interface eth2", "shutdown"]],
+      ["noc", "ping -c 1 10.2.0.9"],
+      ["noc", "ping -c 1 10.3.0.9"],
+      ["noc", "traceroute -n -q 1 10.3.0.9"],
+      ["sorrel", "show ip route"],
+      ["sorrel", "show ip ospf neighbor"]
+    ]
+  },
+  {
+    "name": "islands 2",
+    "devices": {
+      "noc": {
+        "kind": "computer",
+        "ports": { "eth0": ["203.0.113.9/24"] },
+        "gateway": "203.0.113.1"
+      },
+      "clinic": { "kind": "computer", "ports": { "eth0": ["10.2.0.9/16"] }, "gateway": "10.2.0.1" },
+      "school": { "kind": "computer", "ports": { "eth0": ["10.3.0.9/16"] }, "gateway": "10.3.0.1" },
+      "world": {
+        "kind": "computer",
+        "ports": { "eth0": ["198.51.100.7/24"] },
+        "gateway": "198.51.100.1"
+      },
+      "sorrel": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.12.1/30"],
+          "eth2": ["10.0.13.1/30"],
+          "eth9": ["192.0.2.2/30"],
+          "lan0": ["10.1.0.1/16", "203.0.113.1/24"]
+        }
+      },
+      "brae": {
+        "kind": "router",
+        "ports": { "eth1": ["10.0.12.2/30"], "eth2": ["10.0.23.1/30"], "lan0": ["10.2.0.1/16"] }
+      },
+      "tern": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["10.0.23.2/30"],
+          "eth2": ["10.0.13.2/30"],
+          "eth9": ["192.0.2.6/30"],
+          "lan0": ["10.3.0.1/16"]
+        }
+      },
+      "north": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.1/30"], "eth2": ["192.0.2.9/30"] }
+      },
+      "south": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.5/30"], "eth2": ["192.0.2.17/30"] }
+      },
+      "mid": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.22/30"], "eth2": ["192.0.2.13/30"] }
+      },
+      "far": {
+        "kind": "router",
+        "ports": {
+          "eth1": ["192.0.2.10/30"],
+          "eth2": ["192.0.2.14/30"],
+          "lan0": ["198.51.100.1/24"]
+        }
+      },
+      "east": {
+        "kind": "router",
+        "ports": { "eth1": ["192.0.2.18/30"], "eth2": ["192.0.2.21/30"] }
+      }
+    },
+    "cables": [
+      ["noc eth0", "sorrel lan0"],
+      ["clinic eth0", "brae lan0"],
+      ["school eth0", "tern lan0"],
+      ["sorrel eth1", "brae eth1"],
+      ["brae eth2", "tern eth1"],
+      ["sorrel eth2", "tern eth2"],
+      ["sorrel eth9", "north eth1"],
+      ["tern eth9", "south eth1"],
+      ["north eth2", "far eth1"],
+      ["mid eth2", "far eth2"],
+      ["world eth0", "far lan0"],
+      ["south eth2", "east eth1"],
+      ["east eth2", "mid eth1"]
+    ],
+    "lines": [
+      ["sorrel", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["brae", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      ["tern", ["conf t", "router ospf", "network 10.0.0.0/8 area 0"]],
+      [
+        "sorrel",
+        [
+          "conf t",
+          "router bgp 64500",
+          "neighbor 192.0.2.1 remote-as 64501",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "north",
+        [
+          "conf t",
+          "router bgp 64510",
+          "neighbor 192.0.2.2 remote-as 64500",
+          "neighbor 192.0.2.10 remote-as 64600",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "south",
+        [
+          "conf t",
+          "router bgp 64520",
+          "neighbor 192.0.2.18 remote-as 64540",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "east",
+        [
+          "conf t",
+          "router bgp 64540",
+          "neighbor 192.0.2.17 remote-as 64520",
+          "neighbor 192.0.2.22 remote-as 64530",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "mid",
+        [
+          "conf t",
+          "router bgp 64530",
+          "neighbor 192.0.2.21 remote-as 64540",
+          "neighbor 192.0.2.14 remote-as 64600",
+          "address-family ipv4 unicast"
+        ]
+      ],
+      [
+        "far",
+        [
+          "conf t",
+          "router bgp 64600",
+          "neighbor 192.0.2.9 remote-as 64510",
+          "neighbor 192.0.2.13 remote-as 64530",
+          "address-family ipv4 unicast",
+          "network 198.51.100.0/24"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"],
+      [
+        "sorrel",
+        [
+          "conf t",
+          "router bgp 64500",
+          "no neighbor 192.0.2.1",
+          "neighbor 192.0.2.1 remote-as 64510"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"],
+      [
+        "sorrel",
+        ["conf t", "router bgp 64500", "address-family ipv4 unicast", "network 203.0.113.0/24"]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"],
+      [
+        "south",
+        [
+          "conf t",
+          "ip route 203.0.113.0/25 blackhole",
+          "router bgp 64520",
+          "address-family ipv4 unicast",
+          "network 203.0.113.0/25"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"],
+      [
+        "sorrel",
+        [
+          "conf t",
+          "router bgp 64500",
+          "address-family ipv4 unicast",
+          "network 203.0.113.0/25",
+          "network 203.0.113.128/25"
+        ]
+      ],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"],
+      ["sorrel", ["conf t", "ip route 203.0.113.0/25 lan0", "ip route 203.0.113.128/25 lan0"]],
+      ["sorrel", "show bgp summary"],
+      ["sorrel", "show ip bgp"],
+      ["sorrel", "show ip route"],
+      ["far", "show ip bgp"],
+      ["far", "show bgp summary"],
+      ["far", "show ip route"],
+      ["noc", "ping -c 1 198.51.100.7"],
+      ["world", "ping -c 1 203.0.113.9"],
+      ["noc", "traceroute -n -q 1 198.51.100.7"],
+      ["world", "traceroute -n -q 1 203.0.113.9"]
+    ]
+  }
+]
