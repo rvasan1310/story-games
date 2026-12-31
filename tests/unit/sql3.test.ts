@@ -167,67 +167,63 @@ const TYPED: [string, string, true | RegExp][] = [
 
 const typed = new Set<string>();
 // Chapter 4 has twelve thousand rows, and GitHub's computers are slow. So it gets a whole minute.
-it.each([1, 2, 3, 4, 5])(
-  'chapter %i',
-  (n) => {
-    setGame(game);
-    startLog({});
-    const chapter = game.chapters[n];
-    setState({
-      chapter: n,
-      step: 99,
-      meter: 99999,
-      trust: 0,
-      carry: {},
-      chips: [],
-      choice: null,
-      over: false,
-      ...game.newState(chapter),
-    });
-    chapter.intro!();
-    for (const step of chapter.steps! as any[]) {
-      if (typeof step === 'function') step();
-      if (!step.goal) continue;
-      let passed = false;
-      const run = (sql: string) => {
-        state.task = { ...step, learn: [], onPass: () => (passed = true) };
-        said.length = 0;
-        game.run(sql);
-        return plain(said.join('\n'));
-      };
-      if (step.code.trim()) run(step.code);
-      expect(passed, `${step.goal}: the code that is there already`).toBe(false);
-      if (state.open && !/Take back|coins out of|How many rows/.test(step.goal)) run('ROLLBACK');
-      if (/In one transaction/.test(step.goal) && state.open) run('ROLLBACK');
-      for (const [goal, sql, want] of TYPED) {
-        if (!step.goal.includes(goal)) continue;
-        typed.add(goal + sql);
-        const reply = run(sql);
-        expect(passed, `${sql}\n${reply}`).toBe(want === true);
-        if (want !== true) expect(reply, sql).toMatch(want);
-      }
-      const answer = step.hint[1];
-      // There is a picture for it, with real numbers.
-      if (!step.fails) {
-        const looks = /^\s*(select|with|explain)/i.test(answer)
-          ? query(state.db, answer, step.bind)
-          : { columns: [], rows: [] };
-        const [says, picture] = drawQuery(state.db, answer, looks)!;
-        expect(says + picture, answer).not.toMatch(/undefined|NaN/);
-      }
-      const reply = run(answer);
-      expect(passed, `${answer}\n${reply}`).toBe(true);
-      step.onPass?.();
-      expect(plain(said.join('\n'))).not.toMatch(/undefined|NaN|null/);
-      game.scene();
+it.each([1, 2, 3, 4, 5])('chapter %i', (n) => {
+  setGame(game);
+  startLog({});
+  const chapter = game.chapters[n];
+  setState({
+    chapter: n,
+    step: 99,
+    meter: 99999,
+    trust: 0,
+    carry: {},
+    chips: [],
+    choice: null,
+    over: false,
+    ...game.newState(chapter),
+  });
+  chapter.intro!();
+  for (const step of chapter.steps! as any[]) {
+    if (typeof step === 'function') step();
+    if (!step.goal) continue;
+    let passed = false;
+    const run = (sql: string) => {
+      state.task = { ...step, learn: [], onPass: () => (passed = true) };
+      said.length = 0;
+      game.run(sql);
+      return plain(said.join('\n'));
+    };
+    if (step.code.trim()) run(step.code);
+    expect(passed, `${step.goal}: the code that is there already`).toBe(false);
+    if (state.open && !/Take back|coins out of|How many rows/.test(step.goal)) run('ROLLBACK');
+    if (/In one transaction/.test(step.goal) && state.open) run('ROLLBACK');
+    for (const [goal, sql, want] of TYPED) {
+      if (!step.goal.includes(goal)) continue;
+      typed.add(goal + sql);
+      const reply = run(sql);
+      expect(passed, `${sql}\n${reply}`).toBe(want === true);
+      if (want !== true) expect(reply, sql).toMatch(want);
     }
-    // Nothing is left open, and everything that was changed is still there.
-    expect(state.open).toBe(false);
-    expect(probe('SELECT 1')).toBe(true);
-    expect(() => state.db.run('BEGIN; COMMIT')).not.toThrow();
-  },
-  60_000,
-);
+    const answer = step.hint[1];
+    // There is a picture for it, with real numbers.
+    if (!step.fails) {
+      const looks = /^\s*(select|with|explain)/i.test(answer)
+        ? query(state.db, answer, step.bind)
+        : { columns: [], rows: [] };
+      const [says, picture] = drawQuery(state.db, answer, looks)!;
+      expect(says + picture, answer).not.toMatch(/undefined|NaN/);
+    }
+    const reply = run(answer);
+    expect(passed, `${answer}\n${reply}`).toBe(true);
+    step.onPass?.();
+    expect(plain(said.join('\n'))).not.toMatch(/undefined|NaN|null/);
+    game.scene();
+  }
+  // Nothing is left open, and everything that was changed is still there.
+  expect(state.open).toBe(false);
+  expect(probe('SELECT 1')).toBe(true);
+  expect(() => state.db.run('BEGIN; COMMIT')).not.toThrow();
+});
 it('has tried everything in the list', () =>
   expect(TYPED.filter(([goal, sql]) => !typed.has(goal + sql))).toEqual([]));
 
