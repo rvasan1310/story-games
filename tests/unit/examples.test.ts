@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { games } from '../../src/games';
-import { examples } from '../../src/games/examples';
+import { examples } from '../../src/games/shared/examples';
 
 const words = (text: string) => text.split(/\s+/).length;
 

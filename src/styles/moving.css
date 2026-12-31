@@ -260,3 +260,26 @@
   transform-origin: center;
   animation: turn 60s steps(60) infinite;
 }
+.turn.back {
+  animation-direction: reverse;
+}
+.turn.slow {
+  animation-duration: 24s;
+}
+.snowflake {
+  animation: snowflake 9s linear infinite;
+}
+@keyframes snowflake {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 0.8;
+  }
+  to {
+    translate: 34px 230px;
+    opacity: 0;
+  }
+}

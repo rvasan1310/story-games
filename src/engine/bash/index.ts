@@ -83,7 +83,6 @@ const NOTES = [
   'installed',
   'uninstalled',
   'upgraded',
-  'fetched',
   'saved',
   'pinged',
   'sent',
@@ -99,6 +98,19 @@ const NOTES = [
   'wipe',
   'nohup',
   'helped',
+  // Git
+  'looked',
+  'cloned',
+  'committed',
+  'merged',
+  'fetched',
+  'refused',
+  'guarded',
+  'pushed',
+  'forced',
+  'stuck',
+  'reviewed',
+  'leftBehind',
 ];
 
 export function runLine(raw: string) {
@@ -127,6 +139,7 @@ export function runLine(raw: string) {
   }
   if (!list.length) return;
   state.typedLines.push(line);
+  if (game.clock) state.now += game.clock;
   for (const note of NOTES) delete state[note];
   state.stages = [];
   state.tips = [];
@@ -184,7 +197,7 @@ export function runLine(raw: string) {
   if (!replaying && !state.editor && (!err || !state.code || isProgram(last.name)))
     draw(last, out, line);
   // The editor is open now. The story goes on when it closes.
-  if (state.editor) return;
+  if (state.editor) return void (state.editor.line = { raw: line.trim(), ...last });
   // Names that were on the screen become buttons.
   const seen = Object.keys(look('.').node?.d || {}).filter((one) => out.includes(one));
   if (last.name === 'ls' || state.known)
@@ -279,6 +292,8 @@ function settle(attempt: Attempt, costs: boolean) {
 
 /** The kindest thing to say about an error. Real errors are short, and beginners need more. */
 function help(err: string, name: string) {
+  const special = game.explain?.(err);
+  if (special) return tip(special);
   const known = state.unknown as string | undefined;
   if (known) {
     const lower = known.toLowerCase();
@@ -370,26 +385,11 @@ function stopRunning(raw: string) {
 
 /** The editor sends "^O" with the text when it saves, and "^X" when it closes. */
 function closeEditor(raw: string) {
-  const { path, name, program } = state.editor;
+  const { name, program } = state.editor;
   const [key, ...rest] = raw.split('\n');
   if (key === '^O' || key === '^OX') {
     const text = rest.join('\n').replace(/\n*$/, '\n');
-    const real = path || state.newName;
-    let problem: string | undefined;
-    if (name === 'crontab') {
-      try {
-        installCron(text);
-      } catch (wrong) {
-        if (!(wrong instanceof Problem)) throw wrong;
-        problem = wrong.message;
-      }
-    } else if (!real) problem = 'it has no name yet';
-    else {
-      const me = state.user;
-      state.user = state.editor.as || me;
-      problem = write(real, text === '\n' ? '' : text);
-      state.user = me;
-    }
+    const problem = state.editor.finish ? undefined : saveFile(text);
     print(
       `${program === 'nano' ? 'nano' : 'vim'}: ${problem ? `could not save ${escapeHtml(name)}: ${escapeHtml(problem)}` : `saved <b>${escapeHtml(name)}</b>, ${text.split('\n').length - 1} lines`}`,
       'o',
@@ -398,24 +398,65 @@ function closeEditor(raw: string) {
     state.editor.saved = !problem;
   } else if (key !== '^X') return;
   if (key === '^O') return;
+  if (state.editor.finish) return goOn();
   const { saved } = state.editor;
   if (!replaying && saved)
     showCommand({ name: program, args: [name], from: state.cwd, events: [], text: '' });
   state.editor = null;
-  settle(
-    {
-      ok: true,
-      code: 0,
-      raw: program,
-      name: program,
-      args: [name],
-      out: '',
-      err: '',
-      read: [],
-      saved: saved ? name : undefined,
+  const attempt = { ok: true, code: 0, raw: program, name: program, args: [name] };
+  settle({ ...attempt, out: '', err: '', read: [], saved: saved ? name : undefined }, true);
+}
+/** Puts the text in the file. Gives back what went wrong, if something did. */
+function saveFile(text: string): string | undefined {
+  const { path, name } = state.editor;
+  const real = path || state.newName;
+  if (name === 'crontab') {
+    try {
+      installCron(text);
+    } catch (wrong) {
+      if (!(wrong instanceof Problem)) throw wrong;
+      return wrong.message;
+    }
+    return;
+  }
+  if (!real) return 'it has no name yet';
+  const me = state.user;
+  state.user = state.editor.as || me;
+  const problem = write(real, text === '\n' ? '' : text);
+  state.user = me;
+  return problem;
+}
+/** Git opened the editor, and waited. Now it goes on with what was written. */
+function goOn() {
+  const { text, finish: then, line } = state.editor;
+  state.editor = null;
+  let [out, err, html] = ['', '', ''];
+  const screen: Io = {
+    in: null,
+    screen: true,
+    out: (more, colored) => {
+      out += more;
+      html += colored ?? escapeHtml(more);
     },
-    true,
-  );
+    err: (more) => {
+      err += more;
+      html += escapeHtml(more);
+    },
+  };
+  state.code = 0;
+  try {
+    then(text, screen);
+  } catch (problem) {
+    if (!(problem instanceof Problem)) throw problem;
+    screen.err(problem.message + '\n');
+    state.code = problem.code;
+  }
+  if (html.trim()) output(html.replace(/\n+$/, ''));
+  if (state.code) help(err, line.name);
+  // Git can ask for more than one message.
+  if (state.editor) return void (state.editor.line = line);
+  if (!replaying) draw(line, out, line.raw);
+  settle({ ...line, ok: !state.code, code: state.code, out, err, read: [] }, true);
 }
 
 /* ---------- what the screen needs ---------- */

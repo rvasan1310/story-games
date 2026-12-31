@@ -1,5 +1,6 @@
 /** One Night, Twice: the Git game. */
-import { runGit, newRepo, type Desk, type Snapshot } from '../../engine/git';
+import type { Snapshot } from '../../engine/git/compare';
+import { runGit, newRepo, type Desk } from '../../engine/git/small';
 import { tip } from '../../engine/print';
 import { completePath, file, prompt, runShell, shellState, visibleFiles } from '../../engine/shell';
 import { state } from '../../engine/state';

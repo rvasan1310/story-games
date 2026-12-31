@@ -1,32 +1,14 @@
 /**
- * Plays Linux part 3 and 4 without a browser: every task must accept its own hint, and must not
+ * Plays Linux part 3 and 4, and Git part 2 and 3, without a browser: every task must accept its own hint, and must not
  * accept a line that does nothing. The play tests do the same with a real screen, only slower.
  */
 import { describe, expect, it } from 'vitest';
-import { carriedIn, setGame, setState, startLog, state } from '../../src/engine/state';
+import { setGame, setState, startLog, state } from '../../src/engine/state';
 import { tools } from '../../src/engine/bash/run';
 import { games } from '../../src/games';
-import groups from './bash-lines.json';
-import { computer } from './test-computer';
-
-void carriedIn;
-/** A page that is not there. It accepts everything, and remembers the text. */
-const said: string[] = [];
-const nothing: any = () =>
-  new Proxy({ dataset: {}, children: [], classList: { toggle() {} }, style: {} } as any, {
-    get: (it, key) => (key in it ? it[key] : key === 'innerHTML' ? '' : () => undefined),
-    set: (it, key, value) => {
-      if (key === 'innerHTML' && value) said.push(String(value));
-      it[key] = value;
-      return true;
-    },
-  });
-(globalThis as any).document = {
-  getElementById: nothing,
-  createElement: nothing,
-  documentElement: nothing(),
-};
-(globalThis as any).localStorage = {};
+import { said } from './helpers/page';
+import groups from './real/bash-lines.json';
+import { computer } from './helpers/computer';
 
 const plain = (html: string) =>
   html
@@ -41,8 +23,11 @@ export const hints = (task: any): string[] =>
     ? [...task.hintText().matchAll(/<code>(.*?)<\/code>/gs)].map((m: any) => plain(m[1]))
     : [task.hint];
 
+/** What the player would write in the editor. */
+const filled = ({ fill }: any): string => (typeof fill === 'function' ? fill() : fill);
+
 const wrongLines = ['ls', 'pwd', 'echo hello', 'cat nothing', 'true'];
-for (const id of ['linux3', 'linux4'].filter((id) => games[id]))
+for (const id of ['linux3', 'linux4', 'git2', 'git3'].filter((id) => games[id]))
   describe(id, () => {
     for (const [n, chapter] of Object.entries(games[id].chapters))
       it(`chapter ${n}: every hint works, and nothing passes by accident`, () => {
@@ -88,10 +73,13 @@ for (const id of ['linux3', 'linux4'].filter((id) => games[id]))
           expect(passed, `"${step.goal}" accepts anything`).toBe(false);
           said.length = 0;
           const typed = hints(step);
-          for (const line of typed) {
-            game.run(line);
-            if (state.editor) game.run(`^OX\n${step.fill}`);
-          }
+          // Some tasks take a few rounds, such as git bisect. The hint changes with every one.
+          for (let round = 0; round < 6 && !passed; round++)
+            for (const line of round ? hints(step) : typed) {
+              if (passed) break;
+              game.run(line);
+              while (state.editor) game.run(`^OX\n${filled(step)}`);
+            }
           expect(
             passed,
             `${step.goal}\n${typed.join('\n')}\n${said.map(plain).slice(-8).join('\n')}`,
@@ -299,6 +287,106 @@ const WAYS: [string, number, string, (string | { save: string })[], true | RegEx
     true,
   ],
   ['linux4', 5, 'folder crew', ['tar czf crew.tar.gz crew', 'scp crew.tar.gz guest@heron:'], true],
+  ['git2', 1, 'Tell Git your email', ['git config --global user.email sam'], /@/],
+  ['git2', 1, 'Copy the shared case', ['git clone git@hub:tower/museum.git case'], true],
+  ['git2', 1, 'Add a line to boats', ['echo "Wednesday 6" > boats.txt'], /two arrows/],
+  ['git2', 1, 'Save it, with a message', ['git add .', 'git commit -m "Wednesday"'], true],
+  ['git2', 1, 'Save it, with a message', ['git commit -a', { save: 'Six boats\n' }], true],
+  [
+    'git2',
+    1,
+    'Save it, with a message',
+    ['git commit -a', { save: '# nothing\n' }],
+    /empty commit message/,
+  ],
+  ['git2', 1, 'Send your commit', ['git push origin main'], true],
+  ['git2', 2, 'without changing your own', ['git pull --no-edit'], true],
+  ['git2', 2, 'Read which commits', ['git log origin/main..main'], /other way round/],
+  ['git2', 2, 'Read which commits', ['git log ..origin/main -p'], true],
+  ['git2', 2, "Bring Wren's", ['git pull', { save: 'Merge the door\n' }], true],
+  ['git2', 2, "Bring Wren's", ['git pull --rebase'], true],
+  ['git2', 2, "Bring Wren's", ['git merge origin/main -m "Together"'], true],
+  [
+    'git2',
+    2,
+    'Repair boats.txt',
+    ['nano boats.txt', { save: 'Sunday\n<<<<<<< HEAD\nThursday 7 boats' }],
+    /mark/,
+  ],
+  [
+    'git2',
+    2,
+    'Repair boats.txt',
+    ["sed -i '/^[<=>]/d; /Thursday.*6/d' boats.txt", 'cat boats.txt'],
+    true,
+  ],
+  ['git2', 3, 'Start a branch', ['git checkout -b camera'], true],
+  ['git2', 3, 'Send the new branch', ['git push origin camera'], /-u/],
+  ['git2', 3, 'Send the new branch', ['git push'], /push -u origin camera/],
+  ['git2', 3, 'Open a pull request', ['gh pr create --fill'], true],
+  ['git2', 3, 'Merge your own', ['gh pr merge 1 --squash --delete-branch'], true],
+  [
+    'git2',
+    3,
+    'Take the branch camera away',
+    ['git switch camera', 'git branch -d camera'],
+    /standing on it/,
+  ],
+  ['git2', 4, 'Write .gitignore', ['echo "*" > .gitignore'], /notes are hidden/],
+  ['git2', 4, 'Write .gitignore', ['echo "camera.log" > .gitignore'], /frames/],
+  ['git2', 4, 'Write .gitignore', ["printf '*.log\\nframes\\n.env\\n' > .gitignore"], true],
+  ['git2', 4, 'Make Git forget', ['git rm codes.txt'], /--cached/],
+  ['git2', 4, 'Rename night.txt', ['mv night.txt nights.txt'], /git add -A/],
+  ['git2', 4, 'Rename night.txt', ['mv night.txt nights.txt', 'git add -A'], true],
+  ['git2', 5, 'list all branches', ['git branch -a'], /git fetch/],
+  ['git2', 5, 'list all branches', ['git fetch', 'git branch'], /-a/],
+  ['git2', 5, 'Read letter.txt', ['git show origin/nora:letter.txt'], true],
+  [
+    'git2',
+    5,
+    'Start a branch called report',
+    ['git switch main', 'git switch -c report'],
+    /old main/,
+  ],
+  ['git3', 1, 'Repair the message', ['git commit --amend', { save: 'Oil the big wheel\n' }], true],
+  ['git3', 1, 'Repair the message', ['git commit --allow-empty -m "Oil"'], /two commits/],
+  ['git3', 1, 'Put bolts.txt', ['git commit -am "bolts"'], /commit of its own/],
+  ['git3', 1, 'Put bolts.txt', ['git commit -a --amend --no-edit'], true],
+  ['git3', 1, 'Take cake.txt', ['git reset cake.txt'], true],
+  ['git3', 1, 'last three commits', ['git reset HEAD~3'], true],
+  ['git3', 1, 'last three commits', ['git reset --hard HEAD~3'], /--soft/],
+  [
+    'git3',
+    1,
+    'last three commits',
+    ['git reset --hard HEAD~3', 'git reset --hard ORIG_HEAD', 'git reset --soft HEAD~3'],
+    true,
+  ],
+  ['git3', 2, 'Get all five', ['git reset --hard ORIG_HEAD'], true],
+  ['git3', 2, 'Get all five', ['git reset --hard HEAD@{2}'], /pen/],
+  ['git3', 2, 'Go to the commit', ['git switch HEAD~4'], /--detach/],
+  ['git3', 2, 'Go to the commit', ['git checkout HEAD~4', 'cat diary.txt'], true],
+  ['git3', 3, 'chime on top', ['git merge main -m "merge"'], /one line/],
+  ['git3', 3, 'careful way', ['git push --force origin chime'], true],
+  [
+    'git3',
+    3,
+    'one commit out of the four',
+    ['git switch ropes', 'git reset --soft main', 'git commit -m "All ropes"'],
+    /what Ida did on main/,
+  ],
+  ['git3', 4, 'Test with ./hours.sh', ['git bisect run ./hours.sh'], true],
+  [
+    'git3',
+    4,
+    'Test with ./hours.sh',
+    ['git bisect bad', 'git bisect bad', 'git bisect bad', 'git bisect bad', 'git bisect bad'],
+    /start again/,
+  ],
+  ['git3', 5, 'Bring only', ['git merge origin/agnes -m "all"'], /silent/],
+  ['git3', 5, 'Undo "Tighten', ['git revert HEAD --no-edit'], /something else/],
+  ['git3', 5, 'Put the tag', ['git tag v2.0'], /without a message/],
+  ['git3', 5, 'Send main and the tag', ['git push'], /tag is not/],
 ];
 it.each(WAYS)('%s, chapter %i, %s: %j', (id, n, goal, lines, want) => {
   const game = games[id];
@@ -317,23 +405,34 @@ it.each(WAYS)('%s, chapter %i, %s: %j', (id, n, goal, lines, want) => {
     ...game.newState(chapter),
     task: null,
   });
+  chapter.intro();
   let passed = false;
   for (const step of chapter.steps!) {
+    if (typeof step === 'function') step();
     if (typeof step === 'function' || 'choice' in step) continue;
     const mine = step.goal.includes(goal);
     passed = false;
     state.step = 99;
-    state.task = { ...step, learn: [], onPass: () => (passed = true) };
+    state.task = {
+      ...step,
+      learn: [],
+      onPass: (a: any) => {
+        if (!mine || id.startsWith('git')) step.onPass?.(a);
+        passed = true;
+      },
+    };
     said.length = 0;
     if (!mine) {
+      if (typeof step.onStart === 'function') step.onStart();
       for (const line of hints(step)) {
         game.run(line);
-        if (state.editor) game.run(`^OX\n${step.fill}`);
+        while (state.editor) game.run(`^OX\n${filled(step)}`);
       }
       if (state.running) game.run('^C');
       continue;
     }
-    for (const line of lines) game.run(typeof line === 'string' ? line : `^OX\n${line.save}`);
+    for (const line of lines)
+      if (!passed) game.run(typeof line === 'string' ? line : `^OX\n${line.save}`);
     const text = plain(said.join('\n'));
     expect(passed, text).toBe(want === true);
     if (want !== true) expect(text.split('\n').slice(1).join('\n')).toMatch(want);

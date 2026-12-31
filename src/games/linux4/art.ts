@@ -2,7 +2,7 @@
 import { wideScreen } from '../../engine/dom';
 import { state } from '../../engine/state';
 import { chapter } from '../../engine/story';
-import { bubbles, person } from '../moving';
+import { bubbles, person } from '../shared/moving';
 
 const at = (path: string) =>
   path.split('/').reduce((node: any, part) => node?.d?.[part], state.root);

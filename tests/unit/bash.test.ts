@@ -1,15 +1,15 @@
 /**
  * Runs hundreds of lines in our small bash, and compares every answer with the real one.
- * bash-answers.json comes from tests/unit/real-bash.py, which runs the same lines in bash 5.2 with
+ * bash-answers.json comes from tests/unit/real/bash.py, which runs the same lines in bash 5.2 with
  * the GNU tools. Run it again after you change bash-lines.json.
  */
 import { expect, it } from 'vitest';
 import { parse, SyntaxProblem } from '../../src/engine/bash/parse';
 import { Exit, freshSteps, runList, type Io } from '../../src/engine/bash/run';
 import { setState, state } from '../../src/engine/state';
-import answers from './bash-answers.json';
-import groups from './bash-lines.json';
-import { computer } from './test-computer';
+import answers from './real/bash-answers.json';
+import groups from './real/bash-lines.json';
+import { computer } from './helpers/computer';
 
 /** Runs one line. The output goes to a pipe, so ls prints one name on each line. */
 function type(line: string): [string, number] {

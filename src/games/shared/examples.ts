@@ -2204,4 +2204,268 @@ export const examples: Record<string, Record<string, Example>> = {
       'The pattern is long. Test each piece before you add the next one.',
     ],
   },
+  git2: {
+    'git config': [
+      'git config --global user.name "Ada"',
+      'Writes your name in every commit from now on.',
+      'You have a new computer, or your commits have the wrong name.',
+    ],
+    'git clone': [
+      'git clone git@github.com:ada/garden.git',
+      'Makes a folder garden, with the project and its whole history.',
+      'You join a project, or want to try one from GitHub.',
+    ],
+    'git log': [
+      'git log',
+      'Shows every commit with its name, time and message. q closes a long list.',
+      'You are new in a project, and want to know what happened lately.',
+    ],
+    'git remote -v': [
+      'git remote -v',
+      'Shows the address for fetch, and the one for push.',
+      'You do not remember where this folder came from.',
+    ],
+    origin: [
+      'git push origin main',
+      'Sends the branch main to the place called origin.',
+      'You see origin in a command, and wonder what it is.',
+    ],
+    'git commit -am': [
+      'git commit -am "Water the roses"',
+      'Saves all changed files that Git knows. New files still need git add.',
+      'You changed three files, and all of them belong together.',
+    ],
+    'git push': [
+      'git push',
+      'Sends your new commits to the shared project.',
+      'Your work is done, and the others need it.',
+    ],
+    'git fetch': [
+      'git fetch',
+      'Gets the news from the hub. Your files stay exactly as they are.',
+      'You want to look before you merge.',
+    ],
+    'main..origin/main': [
+      'git log main..origin/main',
+      'Shows the commits that are on the hub and not on your main.',
+      'You fetched, and want to read what is new.',
+    ],
+    'git pull': [
+      'git pull',
+      'Brings the newest commits into your branch.',
+      'It is morning, and you begin to work.',
+    ],
+    'git log --graph': [
+      'git log --oneline --graph --all',
+      'Draws every branch with lines on the left.',
+      'You lost track of which branch came from where.',
+    ],
+    '<<<<<<<': [
+      '<<<<<<< HEAD',
+      'Below it are your lines, until =======. Then come theirs, until >>>>>>>.',
+      'A pull or a merge says CONFLICT.',
+    ],
+    'git push -u': [
+      'git push -u origin roses',
+      'Sends the branch roses. After that, git push alone is enough.',
+      'You push a new branch for the first time.',
+    ],
+    'gh pr create': [
+      'gh pr create --title "New roses" --body "Red ones"',
+      'Asks the team to look at your branch.',
+      'Your branch is finished, and main is protected.',
+    ],
+    'gh pr view': [
+      'gh pr view 12',
+      'Shows request 12, with all comments.',
+      'Somebody has written something about your work.',
+    ],
+    'gh pr diff': [
+      'gh pr diff 12',
+      'Shows every line that request 12 would change.',
+      'Somebody asks you to look at their work.',
+    ],
+    'gh pr review': [
+      'gh pr review 12 --approve',
+      'Says that request 12 is good. --request-changes asks for something else.',
+      'You have read all of it, and not only the title.',
+    ],
+    'gh pr merge': [
+      'gh pr merge 12 --merge',
+      'Brings request 12 into main on the hub.',
+      'It has been approved, and all checks are green.',
+    ],
+    'git branch -d': [
+      'git branch -d roses',
+      'Takes the branch away. It refuses if work would get lost.',
+      'The branch is merged, and nobody needs it any more.',
+    ],
+    '.gitignore': [
+      'node_modules/',
+      'One line in the file .gitignore. Git leaves that whole folder alone.',
+      'git status shows hundreds of files that you did not write.',
+    ],
+    'git rm --cached': [
+      'git rm --cached .env',
+      'Git forgets .env, and the file stays on your computer.',
+      'You committed something that should never have been there.',
+    ],
+    'git mv': [
+      'git mv rose.txt roses.txt',
+      'Renames the file, and Git still knows its history.',
+      'A name does not fit any more.',
+    ],
+    'git stash': [
+      'git stash',
+      'Puts your changes away. git stash pop brings them back.',
+      'Something urgent comes up while you are in the middle of a change.',
+    ],
+    'git branch -a': [
+      'git branch -a',
+      'Lists your branches, and those on the hub in front of remotes/origin.',
+      'Somebody says: it is on my branch.',
+    ],
+  },
+  git3: {
+    'git commit --amend': [
+      'git commit --amend -m "Water the roses"',
+      'Replaces the last commit by one with a better message.',
+      'You see the typo one second after you press Enter.',
+    ],
+    'git restore --staged': [
+      'git restore --staged notes.txt',
+      'Takes notes.txt out of the next commit. The file does not change.',
+      'You typed git add . and it took too much.',
+    ],
+    'git restore': [
+      'git restore roses.txt',
+      'Throws away your changes in roses.txt, for good.',
+      'You tried something, and it was a bad idea.',
+    ],
+    'HEAD~2': [
+      'git show HEAD~2',
+      'Opens the commit that is two steps before the newest one.',
+      'You need an older commit, and do not want to look up its code.',
+    ],
+    'git reset --soft': [
+      'git reset --soft HEAD~3',
+      'Takes back three commits, and keeps their work ready to save.',
+      'You want one good commit instead of three small ones.',
+    ],
+    'git restore --source': [
+      'git restore --source=HEAD~5 roses.txt',
+      'Brings roses.txt back as it was five commits ago.',
+      'One file was better last week. The others are fine.',
+    ],
+    'git reset --hard': [
+      'git reset --hard HEAD~1',
+      'Throws the last commit away, and its changes too.',
+      'You want to go back completely, and you are sure.',
+    ],
+    'git reflog': [
+      'git reflog',
+      'Shows where you have been, with a code for every step.',
+      'Something is gone, and you do not know how that happened.',
+    ],
+    'git switch --detach': [
+      'git switch --detach 4f0c2aa',
+      'Shows the whole project as it was at that commit.',
+      'You want to try the version from last month.',
+    ],
+    'detached HEAD': [
+      'HEAD detached at 4f0c2aa',
+      'You are only visiting. git switch main brings you home.',
+      'git status says it, and it sounds worse than it is.',
+    ],
+    'git branch name code': [
+      'git branch rescue 4f0c2aa',
+      'Puts the branch rescue on that commit, so that it stays.',
+      'You found a lost commit in the reflog.',
+    ],
+    'git clean': [
+      'git clean -n',
+      'Shows what would be deleted. Then git clean -f does it.',
+      'Your folder is full of files that some program made.',
+    ],
+    'git rebase': [
+      'git rebase main',
+      'Puts your commits on top of the newest main.',
+      'Your branch is a few days old, and main has moved on.',
+    ],
+    'git push --force-with-lease': [
+      'git push --force-with-lease',
+      'Replaces your branch on the hub, unless somebody else pushed to it.',
+      'You rebased your own branch after you had pushed it.',
+    ],
+    'git rebase --abort': [
+      'git rebase --abort',
+      'Goes back to how it was before the rebase.',
+      'There are too many conflicts, or you are tired.',
+    ],
+    'git rebase --continue': [
+      'git rebase --continue',
+      'Goes on with the next commit.',
+      'You repaired the conflict and added the file.',
+    ],
+    'git rebase -i': [
+      'git rebase -i HEAD~4',
+      'Opens a list with your last four commits.',
+      'You want to make them tidy before others read them.',
+    ],
+    'git log --author': [
+      'git log --author=Ada',
+      'Shows only what Ada did.',
+      'Somebody asks what you did this week.',
+    ],
+    'git log --grep': [
+      'git log --grep=roses',
+      'Shows commits with roses in the message.',
+      'You know what it was about, but not when it was.',
+    ],
+    'git log -S': [
+      'git log -S waterPump',
+      'Shows the commits that added or removed waterPump.',
+      'A piece of code is gone, and you want to know who took it out.',
+    ],
+    'git log -- file': [
+      'git log --oneline -- roses.txt',
+      'Shows the history of one file only.',
+      'You want to know how this file became what it is.',
+    ],
+    'git blame': [
+      'git blame roses.txt',
+      'Shows name, date and commit in front of every line.',
+      'You read a strange line, and wonder why it is there.',
+    ],
+    'git bisect': [
+      'git bisect start HEAD v1.0',
+      'Starts a search: HEAD is bad, and v1.0 was good.',
+      'It worked once. Now it does not, and nobody knows since when.',
+    ],
+    'git bisect run': [
+      'git bisect run ./test.sh',
+      'Tests every step with test.sh until the bad commit is found.',
+      'You have a test that fails, and no time to do it by hand.',
+    ],
+    'git cherry-pick': [
+      'git cherry-pick 4f0c2aa',
+      'Copies that commit to the branch where you are.',
+      'You need one repair from another branch, right now.',
+    ],
+    'git revert': [
+      'git revert 4f0c2aa',
+      'Adds a commit that undoes 4f0c2aa. The history stays.',
+      'Something bad is in main, and the others have it already.',
+    ],
+    'git tag -a': [
+      'git tag -a v1.2 -m "Spring"',
+      'Calls this commit v1.2, for good.',
+      'You give a version to other people.',
+    ],
+    'git push origin v2.0': [
+      'git push origin v1.2',
+      'Sends the tag v1.2. git push --tags sends all of them.',
+      'You made a tag, and nobody else can see it.',
+    ],
+  },
 };

@@ -10,7 +10,7 @@ vi.mock('../../src/engine/shell', () => ({
     throw { m };
   },
 }));
-const { newRepo, runGit } = await import('../../src/engine/git');
+const { newRepo, runGit } = await import('../../src/engine/git/small');
 
 /** A script is a list of git commands and file writes: ['write', name, text] or ['git', ...args]. */
 type Script = string[][];

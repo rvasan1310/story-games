@@ -8,7 +8,10 @@ import { byId, escapeHtml } from '../engine/dom';
 import { state } from '../engine/state';
 import { act } from '../engine/story';
 import { plainQuotes } from '../engine/text';
+import type { Task } from '../types';
 
+/** What a good file looks like. For Git it can depend on the codes of the commits. */
+const goodFile = ({ fill }: Task) => (typeof fill === 'function' ? fill() : fill) || '';
 let openFor: object | null = null;
 let mode: 'normal' | 'insert' = 'insert';
 let keys = '';
@@ -93,7 +96,7 @@ function press(does: string) {
     setMode(does === 'insert' ? 'insert' : 'normal');
   else if (does === 'help') {
     byId('ehelp').innerHTML =
-      `The file could look like this:<pre>${escapeHtml(state.task.fill)}</pre>`;
+      `The file could look like this:<pre>${escapeHtml(goodFile(state.task))}</pre>`;
     byId('ehelp').hidden = false;
   } else if (does[0] === ':') colon(does);
   if (state.editor) box().focus();

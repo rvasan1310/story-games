@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answer, chooseGame, openGame, playChapter } from './helpers';
+import { answer, chooseGame, openGame } from './helpers';
 
 /** Everything that only a real screen can show: the editors, Ctrl+C, Tab, and saved games. */
 test('nano and vim work like the real ones, and a saved game remembers @phone', async ({
@@ -79,16 +79,3 @@ test('something that never ends can be stopped, and Tab finishes names', async (
   await page.press('#in', 'Tab');
   await expect(page.locator('#in')).toHaveValue('less /station/logs/engine.log ');
 });
-
-for (const id of ['linux3', 'linux4'])
-  test(`${id}: every ending can be reached`, async ({ page }) => {
-    test.setTimeout(240_000);
-    const problems: string[] = [];
-    page.on('pageerror', (error) => problems.push(error.message));
-    await openGame(page, id);
-    const seen = new Set<string>();
-    for (let n = 1; n <= 5; n++)
-      for (const pick of [0, 1, 2]) seen.add(await playChapter(page, n, [pick]));
-    expect(problems).toEqual([]);
-    expect(seen.size).toBe(15);
-  });

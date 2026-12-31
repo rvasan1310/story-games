@@ -1,0 +1,1086 @@
+[
+  [
+    ["", 0],
+    ["fatal: not a git repository (or any of the parent directories): .git\n", 128],
+    ["Initialized empty Git repository in /home/you/case/.git/\n", 0],
+    [".\n..\n.git\n", 0],
+    [
+      "On branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use \"git add\" to track)\n",
+      0
+    ],
+    ["", 0],
+    [
+      "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ta.txt\n\tb.txt\n\tsub/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    ["?? a.txt\n?? b.txt\n?? sub/\n", 0],
+    ["", 0],
+    [
+      "On branch main\n\nNo commits yet\n\nChanges to be committed:\n  (use \"git rm --cached <file>...\" to unstage)\n\tnew file:   a.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tb.txt\n\tsub/\n\n",
+      0
+    ],
+    ["A  a.txt\n?? b.txt\n?? sub/\n", 0],
+    [
+      "[main (root-commit) 4fec817] First\n 1 file changed, 1 insertion(+)\n create mode 100644 a.txt\n",
+      0
+    ],
+    ["", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   b.txt\n\tnew file:   sub/c.txt\n\n",
+      0
+    ],
+    [
+      "[main c2b74da] Second and third\n 2 files changed, 2 insertions(+)\n create mode 100644 b.txt\n create mode 100644 sub/c.txt\n",
+      0
+    ],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["c2b74da Second and third\n4fec817 First\n", 0],
+    [
+      "commit c2b74dab3b18d00c519cc2c11f65f62df7fa13ce\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    Second and third\n\ncommit 4fec817d0772150cf4e2769aeab0071ac8312d10\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    First\n",
+      0
+    ],
+    ["", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   a.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "diff --git a/a.txt b/a.txt\nindex 5626abf..9a72323 100644\n--- a/a.txt\n+++ b/a.txt\n@@ -1 +1,2 @@\n one\n+more\n",
+      0
+    ],
+    ["", 0],
+    ["", 0],
+    [
+      "diff --git a/a.txt b/a.txt\nindex 5626abf..9a72323 100644\n--- a/a.txt\n+++ b/a.txt\n@@ -1 +1,2 @@\n one\n+more\n",
+      0
+    ],
+    ["", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   a.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   a.txt\n\n",
+      0
+    ],
+    ["MM a.txt\n", 0],
+    ["", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   a.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["", 0],
+    ["one\n", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 1],
+    [
+      "commit c2b74dab3b18d00c519cc2c11f65f62df7fa13ce\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    Second and third\n\ndiff --git a/b.txt b/b.txt\nnew file mode 100644\nindex 0000000..f719efd\n--- /dev/null\n+++ b/b.txt\n@@ -0,0 +1 @@\n+two\ndiff --git a/sub/c.txt b/sub/c.txt\nnew file mode 100644\nindex 0000000..587be6b\n--- /dev/null\n+++ b/sub/c.txt\n@@ -0,0 +1 @@\n+x\n",
+      0
+    ],
+    [
+      "commit c2b74dab3b18d00c519cc2c11f65f62df7fa13ce\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    Second and third\n\n b.txt     | 1 +\n sub/c.txt | 1 +\n 2 files changed, 2 insertions(+)\n",
+      0
+    ],
+    [
+      "commit 4fec817d0772150cf4e2769aeab0071ac8312d10\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    First\n\ndiff --git a/a.txt b/a.txt\nnew file mode 100644\nindex 0000000..5626abf\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+one\n",
+      0
+    ],
+    [
+      "fatal: ambiguous argument 'nonsense': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+      128
+    ],
+    ["git: 'frobnicate' is not a git command. See 'git --help'.\n", 1],
+    ["", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add/rm <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tdeleted:    b.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["[main aa769d6] Remove b\n 1 file changed, 1 deletion(-)\n delete mode 100644 b.txt\n", 0],
+    ["aa769d6 Remove b\nc2b74da Second and third\n", 0],
+    ["aa769d6 Remove b\n", 0],
+    [
+      "commit aa769d617c970eb911d68f00dab777390b497a32\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    Remove b\n\n b.txt | 1 -\n 1 file changed, 1 deletion(-)\n",
+      0
+    ],
+    [
+      "commit aa769d617c970eb911d68f00dab777390b497a32\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:33 2026 +0000\n\n    Remove b\n\ndiff --git a/b.txt b/b.txt\ndeleted file mode 100644\nindex f719efd..0000000\n--- a/b.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-two\n",
+      0
+    ],
+    ["a.txt\nsub/c.txt\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) 1483088] base\n 1 file changed, 9 insertions(+)\n create mode 100644 n\n",
+      0
+    ],
+    ["", 0],
+    [
+      "diff --git a/n b/n\nindex 0719398..e931c27 100644\n--- a/n\n+++ b/n\n@@ -1,9 +1,9 @@\n 1\n-2\n+two\n 3\n 4\n 5\n 6\n 7\n-8\n+eight\n 9\n",
+      0
+    ],
+    [" n | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n", 0],
+    ["[main b0d25e3] change\n 1 file changed, 2 insertions(+), 2 deletions(-)\n", 0],
+    ["* main\n", 0],
+    ["", 0],
+    ["* main\n  side\n", 0],
+    ["* main b0d25e3 change\n  side 1483088 base\n", 0],
+    ["Switched to branch 'side'\n", 0],
+    ["1483088 base\n", 0],
+    ["1\n2\n3\n", 0],
+    ["[side 0b46231] middle\n 1 file changed, 1 insertion(+), 1 deletion(-)\n", 0],
+    ["Switched to branch 'main'\n", 0],
+    [
+      "Auto-merging n\nMerge made by the 'ort' strategy.\n n | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    ["1\ntwo\n3\n4\nfive\n6\n7\neight\n9\n", 0],
+    ["841ecfc Bring side in\n0b46231 middle\nb0d25e3 change\n1483088 base\n", 0],
+    [
+      "*   841ecfc Bring side in\n|\\  \n| * 0b46231 middle\n* | b0d25e3 change\n|/  \n* 1483088 base\n",
+      0
+    ],
+    ["Deleted branch side (was 0b46231).\n", 0],
+    ["* main\n", 0],
+    ["Switched to a new branch 'new'\n", 0],
+    ["[new 76b26cf] z\n 1 file changed, 1 insertion(+)\n create mode 100644 z\n", 0],
+    ["Switched to branch 'main'\n", 0],
+    [
+      "Updating 841ecfc..76b26cf\nFast-forward\n z | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 z\n",
+      0
+    ],
+    ["Deleted branch new (was 76b26cf).\n", 0],
+    ["error: branch 'nope' not found\n", 1],
+    ["fatal: invalid reference: nope\n", 128],
+    ["fatal: a branch named 'main' already exists\n", 128],
+    ["fatal: a branch named 'main' already exists\n", 128],
+    [
+      "* 76b26cf z\n*   841ecfc Bring side in\n|\\  \n| * 0b46231 middle\n* | b0d25e3 change\n|/  \n* 1483088 base\n",
+      0
+    ],
+    ["merge: nope - not something we can merge\n", 1],
+    ["Already up to date.\n", 0],
+    ["* old\n", 0],
+    ["fatal: invalid reference: main\n", 128]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) 7ee4d83] start\n 1 file changed, 3 insertions(+)\n create mode 100644 c\n",
+      0
+    ],
+    [
+      "Switched to a new branch 'a'\n[a 89e39f2] Big green\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Switched to branch 'main'\n[main f38aa0d] Leaf\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Auto-merging c\nCONFLICT (content): Merge conflict in c\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      1
+    ],
+    [
+      "On branch main\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   c\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["UU c\n", 0],
+    ["red\n<<<<<<< HEAD\nleaf\n=======\nGREEN\n>>>>>>> a\nblue\n", 0],
+    [
+      "diff --cc c\nindex 895dd34,9db0f7c..0000000\n--- a/c\n+++ b/c\n@@@ -1,3 -1,3 +1,7 @@@\n  red\n++<<<<<<< HEAD\n +leaf\n++=======\n+ GREEN\n++>>>>>>> a\n  blue\n",
+      0
+    ],
+    [
+      "error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\nU\tc\n",
+      128
+    ],
+    [
+      "fatal: cannot switch branch while merging\nConsider \"git merge --quit\" or \"git worktree add\".\n",
+      128
+    ],
+    ["", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["red\nleaf\nblue\n", 0],
+    [
+      "Auto-merging c\nCONFLICT (content): Merge conflict in c\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      1
+    ],
+    ["", 0],
+    ["", 0],
+    [
+      "On branch main\nAll conflicts fixed but you are still merging.\n  (use \"git commit\" to conclude merge)\n\nChanges to be committed:\n\tmodified:   c\n\n",
+      0
+    ],
+    ["[main 120ccea] Both greens\n", 0],
+    [
+      "*   120ccea Both greens\n|\\  \n| * 89e39f2 Big green\n* | f38aa0d Leaf\n|/  \n* 7ee4d83 start\n",
+      0
+    ],
+    ["120ccea Both greens\nf38aa0d Leaf\n", 0],
+    ["", 0],
+    [
+      "commit 120cceafec0baa3f5b78c9f54d10c4aae64a1c3f\nMerge: f38aa0d 89e39f2\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:34 2026 +0000\n\n    Both greens\n\n c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ]
+  ],
+  [
+    ["Cloning into 'case'...\ndone.\n", 0],
+    ["", 0],
+    ["README.md\nnotes.txt\n", 0],
+    ["origin\t/srv/hub/case.git (fetch)\norigin\t/srv/hub/case.git (push)\n", 0],
+    ["* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n", 0],
+    [
+      "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["c58cdef Add a clue\nd722d08 Open the case\n", 0],
+    ["[main 766a1e2] My note\n 1 file changed, 1 insertion(+)\n create mode 100644 mine.txt\n", 0],
+    [
+      "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["To /srv/hub/case.git\n   c58cdef..766a1e2  main -> main\n", 0],
+    [
+      "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["766a1e2 My note\nc58cdef Add a clue\nd722d08 Open the case\n", 0],
+    ["Everything up-to-date\n", 0],
+    ["Cloning into 'other'...\ndone.\n", 0],
+    [
+      "[main 3853a6b] Their note\n 1 file changed, 1 insertion(+)\n create mode 100644 theirs.txt\nTo /srv/hub/case.git\n   766a1e2..3853a6b  main -> main\n",
+      0
+    ],
+    ["[main 5b0ecbb] Second note\n 1 file changed, 1 insertion(+)\n", 0],
+    [
+      "To /srv/hub/case.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to '/srv/hub/case.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      1
+    ],
+    ["From /srv/hub/case\n   766a1e2..3853a6b  main       -> origin/main\n", 0],
+    [
+      "On branch main\nYour branch and 'origin/main' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["3853a6b Their note\n766a1e2 My note\nc58cdef Add a clue\nd722d08 Open the case\n", 0],
+    ["3853a6b Their note\n", 0],
+    [
+      "Merge made by the 'ort' strategy.\n theirs.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 theirs.txt\n",
+      0
+    ],
+    ["README.md\nmine.txt\nnotes.txt\ntheirs.txt\n", 0],
+    [
+      "*   4ab273f Merge branch 'main' of /srv/hub/case\n|\\  \n| * 3853a6b Their note\n* | 5b0ecbb Second note\n|/  \n* 766a1e2 My note\n* c58cdef Add a clue\n* d722d08 Open the case\n",
+      0
+    ],
+    ["To /srv/hub/case.git\n   3853a6b..4ab273f  main -> main\n", 0],
+    [
+      "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["", 0],
+    [
+      "From /srv/hub/case\n   3853a6b..4ab273f  main       -> origin/main\nUpdating 3853a6b..4ab273f\nFast-forward\n mine.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+      0
+    ],
+    ["4ab273f Merge branch 'main' of /srv/hub/case\n5b0ecbb Second note\n3853a6b Their note\n", 0],
+    ["", 0]
+  ],
+  [
+    ["Cloning into 'case'...\ndone.\n", 0],
+    ["Switched to a new branch 'idea'\n", 0],
+    ["[idea 4c1886e] An idea\n 1 file changed, 1 insertion(+)\n create mode 100644 idea.txt\n", 0],
+    [
+      "fatal: The current branch idea has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin idea\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n\n",
+      128
+    ],
+    [
+      "To /srv/hub/case.git\n * [new branch]      idea -> idea\nbranch 'idea' set up to track 'origin/idea'.\n",
+      0
+    ],
+    ["* idea 4c1886e [origin/idea] An idea\n  main c58cdef [origin/main] Add a clue\n", 0],
+    [
+      "On branch idea\nYour branch is up to date with 'origin/idea'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    [
+      "* idea\n  main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/idea\n  remotes/origin/main\n",
+      0
+    ],
+    ["Switched to branch 'main'\nYour branch is up to date with 'origin/main'.\n", 0],
+    ["  origin/HEAD -> origin/main\n  origin/idea\n  origin/main\n", 0],
+    ["To /srv/hub/case.git\n - [deleted]         idea\n", 0],
+    ["  idea\n* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n", 0],
+    [
+      "error: the branch 'idea' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D idea'\n",
+      1
+    ],
+    ["Deleted branch idea (was 4c1886e).\n", 0],
+    ["fatal: repository '/srv/hub/nothing.git' does not exist\n", 128],
+    ["", 0],
+    [
+      "backup\t/srv/hub/empty.git (fetch)\nbackup\t/srv/hub/empty.git (push)\norigin\t/srv/hub/case.git (fetch)\norigin\t/srv/hub/case.git (push)\n",
+      0
+    ],
+    ["To /srv/hub/empty.git\n * [new branch]      main -> main\n", 0],
+    ["backup\norigin\n", 0],
+    ["", 0],
+    ["origin\t/srv/hub/case.git (fetch)\norigin\t/srv/hub/case.git (push)\n", 0],
+    [
+      "fatal: 'backup' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
+      1
+    ]
+  ],
+  [
+    ["Cloning into 'a'...\ndone.\nCloning into 'b'...\ndone.\n", 0],
+    [
+      "[main aac8bf0] A line\n 1 file changed, 1 insertion(+), 1 deletion(-)\nTo /srv/hub/case.git\n   c58cdef..aac8bf0  main -> main\n",
+      0
+    ],
+    ["[main 7555d9a] B line\n 1 file changed, 1 insertion(+), 1 deletion(-)\n", 0],
+    [
+      "From /srv/hub/case\n   c58cdef..aac8bf0  main       -> origin/main\nAuto-merging notes.txt\nCONFLICT (content): Merge conflict in notes.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      1
+    ],
+    [
+      "On branch main\nYour branch and 'origin/main' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   notes.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "<<<<<<< HEAD\nB was here\n=======\nA was here\n>>>>>>> aac8bf0fac3b90c207bfebe4e6dd73108a62b6a9\nsecond\nthird\n",
+      0
+    ],
+    ["[main 0626f98] Both\n", 0],
+    ["To /srv/hub/case.git\n   aac8bf0..0626f98  main -> main\n", 0],
+    [
+      "*   0626f98 Both\n|\\  \n| * aac8bf0 A line\n* | 7555d9a B line\n|/  \n* c58cdef Add a clue\n* d722d08 Open the case\n",
+      0
+    ],
+    ["", 0],
+    [
+      "From /srv/hub/case\n   aac8bf0..0626f98  main       -> origin/main\nUpdating aac8bf0..0626f98\nFast-forward\n notes.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    ["A and B\nsecond\nthird\n", 0],
+    [
+      "[main 1127ab7] x\n 1 file changed, 1 insertion(+)\n[main c0c6aa1] y\n 1 file changed, 1 insertion(+)\n create mode 100644 y\nTo /srv/hub/case.git\n   0626f98..c0c6aa1  main -> main\n",
+      0
+    ],
+    [
+      "From /srv/hub/case\n   0626f98..c0c6aa1  main       -> origin/main\nRebasing (1/1)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/main.\n",
+      0
+    ],
+    [
+      "* 2cadba6 x\n* c0c6aa1 y\n*   0626f98 Both\n|\\  \n| * aac8bf0 A line\n* | 7555d9a B line\n|/  \n* c58cdef Add a clue\n* d722d08 Open the case\n",
+      0
+    ],
+    ["To /srv/hub/case.git\n   c0c6aa1..2cadba6  main -> main\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    ["", 0],
+    [
+      "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ta.log\n\tbuild/\n\tcode.sh\n\tkeys.env\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    ["", 0],
+    [
+      "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.gitignore\n\tcode.sh\n\tkeys.env\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    [
+      "[main (root-commit) 65f5a78] Everything\n 3 files changed, 4 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 code.sh\n create mode 100644 keys.env\n",
+      0
+    ],
+    [".gitignore\ncode.sh\nkeys.env\n", 0],
+    ["", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["rm 'keys.env'\n", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tdeleted:    keys.env\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\n",
+      0
+    ],
+    ["a.log\nbuild\ncode.sh\nkeys.env\n", 0],
+    [
+      "[main 5697eb1] Stop following the keys\n 2 files changed, 1 insertion(+), 1 deletion(-)\n delete mode 100644 keys.env\n",
+      0
+    ],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    [
+      "The following paths are ignored by one of your .gitignore files:\na.log\nhint: Use -f if you really want to add them.\nhint: Turn this message off by running\nhint: \"git config advice.addIgnoredFile false\"\n",
+      1
+    ],
+    ["", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\trenamed:    code.sh -> main.sh\n\n",
+      0
+    ],
+    [
+      "[main b86dee4] Better name\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename code.sh => main.sh (100%)\n",
+      0
+    ],
+    ["rm 'main.sh'\n", 0],
+    ["a.log\nbuild\nkeys.env\n", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tdeleted:    main.sh\n\n",
+      0
+    ],
+    ["a.log\nbuild\nkeys.env\nmain.sh\n", 0],
+    ["a.log\n", 0],
+    ["", 0],
+    ["Would remove junk\n", 0],
+    ["Removing junk\n", 0],
+    ["a.log\nbuild\nkeys.env\nmain.sh\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) b392b2a] one\n 1 file changed, 1 insertion(+)\n create mode 100644 f\n",
+      0
+    ],
+    ["", 0],
+    ["Saved working directory and index state WIP on main: b392b2a one\n", 0],
+    ["1\n", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["stash@{0}: WIP on main: b392b2a one\n", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (dff4afa092fc5e78cb0c1cf7f6b24e6ba7aa63b3)\n",
+      0
+    ],
+    ["1\n2\n", 0],
+    ["Saved working directory and index state On main: half a thought\n", 0],
+    ["stash@{0}: On main: half a thought\n", 0],
+    ["[main 9ac89e7] g\n 1 file changed, 1 insertion(+)\n create mode 100644 g\n", 0],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["stash@{0}: On main: half a thought\n", 0],
+    ["Dropped refs/stash@{0} (a03bddb2558ca974b63100a620d0bdeab688e59c)\n", 0],
+    ["", 0],
+    ["No stash entries found.\n", 1],
+    ["No local changes to save\n", 0],
+    ["Saved working directory and index state WIP on main: 9ac89e7 g\n", 0],
+    ["f\ng\n", 0],
+    [
+      "Already up to date.\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tu\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nDropped refs/stash@{0} (bae9eec01564a29159607f04344090110e8c7002)\n",
+      0
+    ],
+    ["No stash entries found.\n", 1]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) 3f2d2b9] Frist\n 1 file changed, 1 insertion(+)\n create mode 100644 a\n",
+      0
+    ],
+    [
+      "[main 377ec3e] First\n Date: Thu Dec 31 00:42:35 2026 +0000\n 1 file changed, 1 insertion(+)\n create mode 100644 a\n",
+      0
+    ],
+    ["377ec3e First\n", 0],
+    [
+      "[main 977907e] First\n Date: Thu Dec 31 00:42:35 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 a\n create mode 100644 b\n",
+      0
+    ],
+    [
+      "commit 977907e6d5033de1a36a96f838a08721f208cbb6\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:35 2026 +0000\n\n    First\n\n a | 1 +\n b | 1 +\n 2 files changed, 2 insertions(+)\n",
+      0
+    ],
+    [
+      "[main 71b04dd] c\n 1 file changed, 1 insertion(+)\n create mode 100644 c\n[main b2fbf9e] d\n 1 file changed, 1 insertion(+)\n create mode 100644 d\n",
+      0
+    ],
+    ["b2fbf9e d\n71b04dd c\n977907e First\n", 0],
+    ["", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   d\n\n",
+      0
+    ],
+    ["[main 505c3f3] d again\n 1 file changed, 1 insertion(+)\n create mode 100644 d\n", 0],
+    ["", 0],
+    [
+      "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\td\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    ["[main b524195] d third\n 1 file changed, 1 insertion(+)\n create mode 100644 d\n", 0],
+    ["HEAD is now at 977907e First\n", 0],
+    ["a\nb\n", 0],
+    ["977907e First\n", 0],
+    [
+      "977907e HEAD@{0}: reset: moving to HEAD~2\nb524195 HEAD@{1}: commit: d third\n71b04dd HEAD@{2}: reset: moving to HEAD~1\n505c3f3 HEAD@{3}: commit: d again\n71b04dd HEAD@{4}: reset: moving to HEAD~1\nb2fbf9e HEAD@{5}: commit: d\n71b04dd HEAD@{6}: commit: c\n977907e HEAD@{7}: commit (amend): First\n377ec3e HEAD@{8}: commit (amend): First\n3f2d2b9 HEAD@{9}: commit (initial): Frist\n",
+      0
+    ],
+    ["HEAD is now at b524195 d third\n", 0],
+    ["b524195 d third\n71b04dd c\n977907e First\n", 0],
+    ["71b04dd c\n977907e First\n", 0],
+    ["", 0],
+    ["Unstaged changes after reset:\nM\td\n", 0],
+    ["HEAD is now at b524195 d third\n", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) 059fa9c] Step 1\n 1 file changed, 1 insertion(+)\n create mode 100644 f1\n[main ea17e3f] Step 2\n 1 file changed, 1 insertion(+)\n create mode 100644 f2\n[main 8ebe8ff] Step 3\n 1 file changed, 1 insertion(+)\n create mode 100644 f3\n",
+      0
+    ],
+    [
+      "Note: switching to 'HEAD~1'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at ea17e3f Step 2\n",
+      0
+    ],
+    ["HEAD detached at ea17e3f\nnothing to commit, working tree clean\n", 0],
+    ["f1\nf2\n", 0],
+    ["Previous HEAD position was ea17e3f Step 2\nSwitched to branch 'main'\n", 0],
+    ["HEAD is now at 059fa9c Step 1\n", 0],
+    ["* (HEAD detached at 059fa9c)\n  main\n", 0],
+    [
+      "[detached HEAD 7637614] On no branch\n 1 file changed, 1 insertion(+)\n create mode 100644 lost\n",
+      0
+    ],
+    [
+      "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  7637614 On no branch\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 7637614\n\nSwitched to branch 'main'\n",
+      0
+    ],
+    [
+      "8ebe8ff HEAD@{0}: checkout: moving from 7637614473e766a1b88274cd39375c5d8ad6e08a to main\n7637614 HEAD@{1}: commit: On no branch\n059fa9c HEAD@{2}: checkout: moving from main to HEAD~2\n8ebe8ff HEAD@{3}: checkout: moving from ea17e3f4c7b47673365bdda3e141ae7e1c8c8319 to main\nea17e3f HEAD@{4}: checkout: moving from main to HEAD~1\n8ebe8ff HEAD@{5}: commit: Step 3\nea17e3f HEAD@{6}: commit: Step 2\n059fa9c HEAD@{7}: commit (initial): Step 1\n",
+      0
+    ],
+    ["7637614 On no branch\n059fa9c Step 1\n", 0],
+    ["", 0],
+    ["", 0],
+    ["v1.0\nv1.1\n", 0],
+    ["8ebe8ff Step 3\nea17e3f Step 2\n059fa9c Step 1\n", 0],
+    [
+      "commit 8ebe8ff7e45ce95475fc2455bb6d461b6a069ab5\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:35 2026 +0000\n\n    Step 3\n\n f3 | 1 +\n 1 file changed, 1 insertion(+)\n",
+      0
+    ],
+    ["Deleted tag 'v1.0' (was 8ebe8ff)\n", 0],
+    ["fatal: tag 'v1.1' already exists\n", 128],
+    [
+      "Note: switching to 'v1.1'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at ea17e3f Step 2\n",
+      0
+    ],
+    ["Previous HEAD position was ea17e3f Step 2\nSwitched to branch 'main'\n", 0],
+    ["v1.1-1-g8ebe8ff\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) edea232] base\n 1 file changed, 3 insertions(+)\n create mode 100644 f\n",
+      0
+    ],
+    [
+      "Switched to a new branch 'work'\n[work 29856d3] w1\n 1 file changed, 1 insertion(+)\n create mode 100644 w1\n[work b7e20a9] w2\n 1 file changed, 1 insertion(+)\n create mode 100644 w2\n",
+      0
+    ],
+    [
+      "Switched to branch 'main'\n[main 78edc3a] m\n 1 file changed, 1 insertion(+)\n create mode 100644 m\n",
+      0
+    ],
+    ["Switched to branch 'work'\n", 0],
+    [
+      "Rebasing (1/2)\nRebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/work.\n",
+      0
+    ],
+    ["* 6175828 w2\n* 45eb94a w1\n* 78edc3a m\n* edea232 base\n", 0],
+    ["Current branch work is up to date.\n", 0],
+    [
+      "Switched to branch 'main'\nUpdating 78edc3a..6175828\nFast-forward\n w1 | 1 +\n w2 | 1 +\n 2 files changed, 2 insertions(+)\n create mode 100644 w1\n create mode 100644 w2\n",
+      0
+    ],
+    [
+      "Switched to a new branch 'x'\n[x a313131] X\n 1 file changed, 1 insertion(+), 1 deletion(-)\nSwitched to branch 'main'\n[main 50683aa] M\n 1 file changed, 1 insertion(+), 1 deletion(-)\nSwitched to branch 'x'\n",
+      0
+    ],
+    [
+      "Rebasing (1/1)\nAuto-merging f\nCONFLICT (content): Merge conflict in f\nerror: could not apply a313131... X\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply a313131... X\n",
+      1
+    ],
+    [
+      "interactive rebase in progress; onto 50683aa\nLast command done (1 command done):\n   pick a313131 X\nNo commands remaining.\nYou are currently rebasing branch 'x' on '50683aa'.\n  (fix conflicts and then run \"git rebase --continue\")\n  (use \"git rebase --skip\" to skip this patch)\n  (use \"git rebase --abort\" to check out the original branch)\n\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["1\n<<<<<<< HEAD\nM\n=======\nX\n>>>>>>> a313131 (X)\n3\n", 0],
+    ["", 0],
+    ["On branch x\nnothing to commit, working tree clean\n", 0],
+    [
+      "Rebasing (1/1)\nAuto-merging f\nCONFLICT (content): Merge conflict in f\nerror: could not apply a313131... X\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply a313131... X\n",
+      1
+    ],
+    ["", 0],
+    [
+      "interactive rebase in progress; onto 50683aa\nLast command done (1 command done):\n   pick a313131 X\nNo commands remaining.\nYou are currently rebasing branch 'x' on '50683aa'.\n  (all conflicts fixed: run \"git rebase --continue\")\n\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   f\n\n",
+      0
+    ],
+    [
+      "[detached HEAD 3c61863] X\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/x.\n",
+      0
+    ],
+    ["3c61863 X\n50683aa M\n6175828 w2\n45eb94a w1\n78edc3a m\nedea232 base\n", 0],
+    [
+      "Switched to branch 'main'\n[main 36b20ec] X\n Date: Thu Dec 31 00:42:35 2026 +0000\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    ["36b20ec X\n50683aa M\n", 0],
+    ["fatal: bad revision 'nope'\n", 128]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) ac5afe0] Add a\n 1 file changed, 1 insertion(+)\n create mode 100644 a\n[main 75461b7] Add b\n 1 file changed, 1 insertion(+)\n create mode 100644 b\n[main 08f3e34] Add c\n 1 file changed, 1 insertion(+)\n create mode 100644 c\nSwitched to a new branch 'other'\n[other 3e36008] Fix the lamp\n 1 file changed, 1 insertion(+)\n create mode 100644 q\n[other 6872ed9] More\n 1 file changed, 1 insertion(+)\n create mode 100644 r\nSwitched to branch 'main'\n",
+      0
+    ],
+    [
+      "[main 7864a3c] Fix the lamp\n Date: Thu Dec 31 00:42:35 2026 +0000\n 1 file changed, 1 insertion(+)\n create mode 100644 q\n",
+      0
+    ],
+    ["7864a3c Fix the lamp\n08f3e34 Add c\n75461b7 Add b\nac5afe0 Add a\n", 0],
+    ["a\nb\nc\nq\n", 0],
+    [
+      "[main a11b086] Revert \"Fix the lamp\"\n Date: Thu Dec 31 00:42:35 2026 +0000\n 1 file changed, 1 deletion(-)\n delete mode 100644 q\n",
+      0
+    ],
+    ["a11b086 Revert \"Fix the lamp\"\n7864a3c Fix the lamp\n", 0],
+    [
+      "[main 7426c38] Change b\n 1 file changed, 1 insertion(+), 1 deletion(-)\nSwitched to branch 'other'\n[other e75a1b7] Other b\n 1 file changed, 1 insertion(+)\n create mode 100644 b\nSwitched to branch 'main'\n",
+      0
+    ],
+    [
+      "Auto-merging b\nCONFLICT (add/add): Merge conflict in b\nerror: could not apply e75a1b7... Other b\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\n",
+      1
+    ],
+    [
+      "On branch main\nYou are currently cherry-picking commit e75a1b7.\n  (fix conflicts and run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth added:      b\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    [
+      "[main e87b486] Revert \"Add c\"\n Date: Thu Dec 31 00:42:35 2026 +0000\n 1 file changed, 1 deletion(-)\n delete mode 100644 c\n",
+      0
+    ],
+    ["a\nb\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    [
+      "[main (root-commit) 1a4d458] Write two lines\n 1 file changed, 2 insertions(+)\n create mode 100644 f\n",
+      0
+    ],
+    ["[main 7f27bed] Use a number\n 1 file changed, 1 insertion(+), 1 deletion(-)\n", 0],
+    [
+      "[main a857027] Third line and g\n 2 files changed, 2 insertions(+)\n create mode 100644 g\n",
+      0
+    ],
+    ["a857027 Third line and g\n", 0],
+    ["a857027 Third line and g\n", 0],
+    ["7f27bed Use a number\n", 0],
+    ["a857027 Third line and g\n7f27bed Use a number\n1a4d458 Write two lines\n", 0],
+    ["", 0],
+    [
+      "a857027 Third line and g\ndiff --git a/f b/f\nindex f903b0d..66d7f36 100644\n--- a/f\n+++ b/f\n@@ -1,2 +1,3 @@\n line one\n line 2\n+line three\n7f27bed Use a number\ndiff --git a/f b/f\nindex e5c5c55..f903b0d 100644\n--- a/f\n+++ b/f\n@@ -1,2 +1,2 @@\n line one\n-line two\n+line 2\n1a4d458 Write two lines\ndiff --git a/f b/f\nnew file mode 100644\nindex 0000000..e5c5c55\n--- /dev/null\n+++ b/f\n@@ -0,0 +1,2 @@\n+line one\n+line two\n",
+      0
+    ],
+    [
+      "a857027 Third line and g\n f | 1 +\n g | 1 +\n 2 files changed, 2 insertions(+)\n7f27bed Use a number\n f | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    ["a857027 Third line and g\n7f27bed Use a number\n1a4d458 Write two lines\n", 0],
+    [
+      "diff --git a/f b/f\nindex e5c5c55..66d7f36 100644\n--- a/f\n+++ b/f\n@@ -1,2 +1,3 @@\n line one\n-line two\n+line 2\n+line three\ndiff --git a/g b/g\nnew file mode 100644\nindex 0000000..b680253\n--- /dev/null\n+++ b/g\n@@ -0,0 +1 @@\n+z\n",
+      0
+    ],
+    [
+      "diff --git a/f b/f\nindex f903b0d..66d7f36 100644\n--- a/f\n+++ b/f\n@@ -1,2 +1,3 @@\n line one\n line 2\n+line three\ndiff --git a/g b/g\nnew file mode 100644\nindex 0000000..b680253\n--- /dev/null\n+++ b/g\n@@ -0,0 +1 @@\n+z\n",
+      0
+    ],
+    [
+      "diff --git a/g b/g\nnew file mode 100644\nindex 0000000..b680253\n--- /dev/null\n+++ b/g\n@@ -0,0 +1 @@\n+z\n",
+      0
+    ],
+    ["f\ng\n", 0],
+    ["line one\nline two\n", 0],
+    ["z\n", 0],
+    ["1a4d458 Write two lines\n7f27bed Use a number\na857027 Third line and g\n", 0],
+    ["     3\tyou\n", 0],
+    ["line one\nline two\n M f\n", 0],
+    ["", 0],
+    ["you\n", 0],
+    ["Ada\n", 0],
+    ["user.name=you\nuser.name=Ada\n", 0]
+  ],
+  [
+    ["Initialized empty Git repository in /home/you/r/.git/\n", 0],
+    ["", 0],
+    ["status: waiting for both good and bad commits\n", 0],
+    ["status: waiting for good commit(s), bad commit known\n", 0],
+    [
+      "Bisecting: 3 revisions left to test after this (roughly 2 steps)\n[7491531f9318dbc3a20b271d3c0518f30c30b2a2] Night 4\n",
+      0
+    ],
+    ["4\n", 0],
+    [
+      "HEAD detached at 7491531\nYou are currently bisecting, started from branch 'main'.\n  (use \"git bisect reset\" to get back to the original branch)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    [
+      "Bisecting: 1 revision left to test after this (roughly 1 step)\n[40fdc1d1eb9f16d6e5f2a1f4db12fc79643c35d8] Night 6\n",
+      0
+    ],
+    [
+      "Bisecting: 0 revisions left to test after this (roughly 0 steps)\n[99646bed87dd3c4d1a248b159fc8b5d5206b721b] Night 5\n",
+      0
+    ],
+    ["Previous HEAD position was 99646be Night 5\nSwitched to branch 'main'\n", 0],
+    [
+      "Bisecting: 3 revisions left to test after this (roughly 2 steps)\n[7491531f9318dbc3a20b271d3c0518f30c30b2a2] Night 4\n",
+      0
+    ],
+    [
+      "running 'sh' '/tmp/check.sh'\nBisecting: 1 revision left to test after this (roughly 1 step)\n[40fdc1d1eb9f16d6e5f2a1f4db12fc79643c35d8] Night 6\nrunning 'sh' '/tmp/check.sh'\nBisecting: 0 revisions left to test after this (roughly 0 steps)\n[99646bed87dd3c4d1a248b159fc8b5d5206b721b] Night 5\nrunning 'sh' '/tmp/check.sh'\n40fdc1d1eb9f16d6e5f2a1f4db12fc79643c35d8 is the first bad commit\ncommit 40fdc1d1eb9f16d6e5f2a1f4db12fc79643c35d8\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:35 2026 +0000\n\n    Night 6\n\n f | 2 ++\n 1 file changed, 2 insertions(+)\nbisect found first bad commit\n",
+      0
+    ],
+    ["Previous HEAD position was 99646be Night 5\nSwitched to branch 'main'\n", 0],
+    ["On branch main\nnothing to commit, working tree clean\n", 0]
+  ],
+  [
+    ["Cloning into 'a'...\ndone.\nCloning into 'b'...\ndone.\n", 0],
+    [
+      "[main eb0f124] One\n 1 file changed, 1 insertion(+)\n create mode 100644 one.txt\nTo /srv/hub/case.git\n   97b6417..eb0f124  main -> main\n",
+      0
+    ],
+    [
+      "[main c0786f3] Two\n 1 file changed, 1 insertion(+)\n create mode 100644 two.txt\nFrom /srv/hub/case\n   97b6417..eb0f124  main       -> origin/main\n",
+      0
+    ],
+    [
+      "On branch main\nYour branch and 'origin/main' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["", 0],
+    ["* main c0786f3 [origin/main: ahead 1, behind 1] Two\n", 0],
+    ["* main c0786f3 [ahead 1, behind 1] Two\n", 0],
+    ["* c0786f3 Two\n| * eb0f124 One\n|/  \n* 97b6417 Add a clue\n* 44e7fb9 Open the case\n", 0],
+    ["eb0f124 One\n", 0],
+    ["c0786f3 Two\n", 0],
+    [" one.txt | 1 +\n two.txt | 1 -\n 2 files changed, 1 insertion(+), 1 deletion(-)\n", 0],
+    ["one.txt\n", 0],
+    [
+      "hint: You have divergent branches and need to specify how to reconcile them.\nhint: You can do so by running one of the following commands sometime before\nhint: your next pull:\nhint: \nhint:   git config pull.rebase false  # merge\nhint:   git config pull.rebase true   # rebase\nhint:   git config pull.ff only       # fast-forward only\nhint: \nhint: You can replace \"git config\" with \"git config --global\" to set a default\nhint: preference for all repositories. You can also pass --rebase, --no-rebase,\nhint: or --ff-only on the command line to override the configured default per\nhint: invocation.\nfatal: Need to specify how to reconcile divergent branches.\n",
+      128
+    ],
+    ["", 0],
+    [
+      "Merge made by the 'ort' strategy.\n one.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 one.txt\n",
+      0
+    ],
+    [
+      "*   7592d5c Merge branch 'main' of /srv/hub/case\n|\\  \n| * eb0f124 One\n* | c0786f3 Two\n|/  \n* 97b6417 Add a clue\n* 44e7fb9 Open the case\n",
+      0
+    ],
+    ["To /srv/hub/case.git\n   eb0f124..7592d5c  main -> main\n", 0],
+    [
+      "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    [
+      "commit 7592d5ce9731c77f04b3c40538def9b9f9ea2bf3\nMerge: c0786f3 eb0f124\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:36 2026 +0000\n\n    Merge branch 'main' of /srv/hub/case\n\n",
+      0
+    ],
+    [
+      "commit 7592d5ce9731c77f04b3c40538def9b9f9ea2bf3\nMerge: c0786f3 eb0f124\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:36 2026 +0000\n\n    Merge branch 'main' of /srv/hub/case\n\n one.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+      0
+    ],
+    [
+      "commit 7592d5ce9731c77f04b3c40538def9b9f9ea2bf3\nMerge: c0786f3 eb0f124\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:36 2026 +0000\n\n    Merge branch 'main' of /srv/hub/case\n",
+      0
+    ],
+    ["7592d5c Merge branch 'main' of /srv/hub/case\n", 0],
+    ["c0786f3 Two\neb0f124 One\n97b6417 Add a clue\n44e7fb9 Open the case\n", 0],
+    [
+      "commit eb0f124f0688a0b297401f1b4b20f9659c92bdf9\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:35 2026 +0000\n\n    One\n\n one.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+      0
+    ],
+    ["c0786f3 Two\n two.txt | 1 +\n 1 file changed, 1 insertion(+)\n", 0],
+    ["[main 25710ce] Another story\n Date: Thu Dec 31 00:42:36 2026 +0000\n", 0],
+    [
+      "To /srv/hub/case.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/srv/hub/case.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      1
+    ],
+    ["To /srv/hub/case.git\n + 7592d5c...25710ce main -> main (forced update)\n", 0],
+    ["From /srv/hub/case\n   eb0f124..25710ce  main       -> origin/main\n", 0],
+    [
+      "On branch main\nYour branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["HEAD is now at 25710ce Another story\n", 0],
+    [
+      "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    [
+      "Switched to a new branch 'tidy'\nTo /srv/hub/case.git\n * [new branch]      tidy -> tidy\nbranch 'tidy' set up to track 'origin/tidy'.\n",
+      0
+    ],
+    ["From /srv/hub/case\n * [new branch]      tidy       -> origin/tidy\n", 0],
+    [
+      "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n  remotes/origin/tidy\n",
+      0
+    ],
+    ["Switched to a new branch 'tidy'\nbranch 'tidy' set up to track 'origin/tidy'.\n", 0],
+    ["  main 25710ce [origin/main] Another story\n* tidy 25710ce [origin/tidy] Another story\n", 0],
+    ["To /srv/hub/case.git\n - [deleted]         tidy\n", 0],
+    ["", 0],
+    ["From /srv/hub/case\n - [deleted]         (none)     -> origin/tidy\n", 0],
+    [
+      "  main 25710ce [origin/main] Another story\n* tidy 25710ce [origin/tidy: gone] Another story\n",
+      0
+    ],
+    [
+      "On branch tidy\nYour branch is based on 'origin/tidy', but the upstream is gone.\n  (use \"git branch --unset-upstream\" to fixup)\n\nnothing to commit, working tree clean\n",
+      0
+    ],
+    ["Everything up-to-date\n", 0],
+    [
+      "error: src refspec nope does not match any\nerror: failed to push some refs to '/srv/hub/case.git'\n",
+      1
+    ],
+    ["* remote origin\n  Fetch URL: /srv/hub/case.git\n", 0],
+    ["/srv/hub/case.git\n", 0]
+  ],
+  [
+    [
+      "Initialized empty Git repository in /home/you/p/.git/\n[main (root-commit) 1483b75] start\n 1 file changed, 9 insertions(+)\n create mode 100644 f\n",
+      0
+    ],
+    [
+      "Switched to a new branch 'one'\n[one 2335b5b] two\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Switched to branch 'main'\n[main b6c13ab] eight\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Auto-merging f\nMerge made by the 'ort' strategy.\n f | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    ["1\ntwo\n3\n4\n5\n6\n7\neight\n9\n", 0],
+    [
+      "diff --git a/f b/f\nindex c93b811..e931c27 100644\n--- a/f\n+++ b/f\n@@ -1,5 +1,5 @@\n 1\n-2\n+two\n 3\n 4\n 5\n",
+      0
+    ],
+    ["diff --git a/f b/f\nindex c93b811..e931c27 100644\n--- a/f\n", 0],
+    [
+      "diff --git a/f b/f\nindex e931c27..975f1c1 100644\n--- a/f\n+++ b/f\n@@ -1,4 +1,4 @@\n-1\n+uno\n two\n 3\n 4\n@@ -6,4 +6,4 @@ two\n 6\n 7\n eight\n-9\n+nove\n",
+      0
+    ],
+    [
+      "Saved working directory and index state WIP on main: a995d67 Merge branch 'one'\n[main 6459de6] eins\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Auto-merging f\nCONFLICT (content): Merge conflict in f\nOn branch main\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nThe stash entry is kept in case you need it again.\n",
+      1
+    ],
+    [
+      "On branch main\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "<<<<<<< Updated upstream\neins\n=======\nuno\n>>>>>>> Stashed changes\ntwo\n3\n4\n5\n6\n7\neight\nnove\n",
+      0
+    ],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["stash@{0}: WIP on main: a995d67 Merge branch 'one'\n", 0],
+    [
+      "Dropped refs/stash@{0} (523ce2f0bc2078441416dcfbbb5418867f6b38f7)\n* 6459de6 eins\n*   a995d67 Merge branch 'one'\n|\\  \n| * 2335b5b two\n* | b6c13ab eight\n|/  \n* 1483b75 start\n",
+      0
+    ],
+    [
+      "6459de63 (you 2026-12-31 00:42:36 +0000 1) eins\n2335b5bc (you 2026-12-31 00:42:36 +0000 2) two\n^1483b75 (you 2026-12-31 00:42:36 +0000 3) 3\n^1483b75 (you 2026-12-31 00:42:36 +0000 4) 4\n^1483b75 (you 2026-12-31 00:42:36 +0000 5) 5\n^1483b75 (you 2026-12-31 00:42:36 +0000 6) 6\n^1483b75 (you 2026-12-31 00:42:36 +0000 7) 7\nb6c13ab7 (you 2026-12-31 00:42:36 +0000 8) eight\n^1483b75 (you 2026-12-31 00:42:36 +0000 9) 9\n",
+      0
+    ],
+    [
+      "6459de63 (you 2026-12-31 00:42:36 +0000 1) eins\n2335b5bc (you 2026-12-31 00:42:36 +0000 2) two\n",
+      0
+    ],
+    [
+      "error: commit a995d67e9b01b9c5b09a8e59ed7eba0efc0787cd is a merge but no -m option was given.\nfatal: revert failed\n",
+      128
+    ],
+    [
+      "Switched to a new branch 'x'\n[x cb9fd90] five\n 1 file changed, 1 insertion(+), 1 deletion(-)\n[x 7e88607] n\n 1 file changed, 1 insertion(+)\n create mode 100644 n\n",
+      0
+    ],
+    [
+      "Switched to branch 'main'\n[main 8784ee5] cinq\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      0
+    ],
+    [
+      "Switched to branch 'x'\nRebasing (1/2)\nAuto-merging f\nCONFLICT (content): Merge conflict in f\nerror: could not apply cb9fd90... five\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply cb9fd90... five\n",
+      1
+    ],
+    [
+      "interactive rebase in progress; onto 8784ee5\nLast command done (1 command done):\n   pick cb9fd90 five\nNext command to do (1 remaining command):\n   pick 7e88607 n\n  (use \"git rebase --edit-todo\" to view and edit)\nYou are currently rebasing branch 'x' on '8784ee5'.\n  (fix conflicts and then run \"git rebase --continue\")\n  (use \"git rebase --skip\" to skip this patch)\n  (use \"git rebase --abort\" to check out the original branch)\n\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "diff --cc f\nindex a5c7d11,f00e7f8..0000000\n--- a/f\n+++ b/f\n@@@ -2,7 -2,7 +2,11 @@@ ein\n  two\n  3\n  4\n++<<<<<<< HEAD\n +cinq\n++=======\n+ five\n++>>>>>>> cb9fd90 (five)\n  6\n  7\n  eight\n",
+      0
+    ],
+    [
+      "f: needs merge\nYou must edit all merge conflicts and then\nmark them as resolved using git add\n",
+      1
+    ],
+    [
+      "Rebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/x.\n",
+      0
+    ],
+    [
+      "2505c16 n\n8784ee5 cinq\n6459de6 eins\na995d67 Merge branch 'one'\nb6c13ab eight\n2335b5b two\n1483b75 start\n",
+      0
+    ],
+    ["HEAD is now at 7e88607 n\n", 0],
+    [
+      "Auto-merging f\nCONFLICT (content): Merge conflict in f\nerror: could not apply 8784ee5... cinq\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\n",
+      1
+    ],
+    [
+      "On branch x\nYou are currently cherry-picking commit 8784ee5.\n  (fix conflicts and run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   f\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "On branch x\nYou are currently cherry-picking commit 8784ee5.\n  (all conflicts fixed: run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nChanges to be committed:\n\tmodified:   f\n\n",
+      0
+    ],
+    [
+      "[x fcfa8de] cinq\n Date: Thu Dec 31 00:42:36 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+      0
+    ],
+    [
+      "* fcfa8de cinq\n* 7e88607 n\n* cb9fd90 five\n| * 8784ee5 cinq\n| * 6459de6 eins\n|/  \n*   a995d67 Merge branch 'one'\n|\\  \n| * 2335b5b two\n* | b6c13ab eight\n|/  \n* 1483b75 start\n",
+      0
+    ],
+    ["x\n  main\n  one\n* x\n", 0],
+    [
+      "fcfa8de HEAD@{0}: commit (cherry-pick): cinq\n7e88607 HEAD@{1}: reset: moving to ORIG_HEAD\n2505c16 HEAD@{2}: rebase (finish): returning to refs/heads/x\n2505c16 HEAD@{3}: rebase (pick): n\n",
+      0
+    ],
+    [
+      "fcfa8de HEAD@{0}: commit (cherry-pick): cinq\n7e88607 HEAD@{1}: reset: moving to ORIG_HEAD\n",
+      0
+    ],
+    [
+      "Switched to branch 'main'\nAuto-merging f\nCONFLICT (content): Merge conflict in f\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      1
+    ],
+    ["On branch main\nnothing to commit, working tree clean\n", 0],
+    ["merge: nope - not something we can merge\n", 1],
+    [
+      "Auto-merging f\nCONFLICT (content): Merge conflict in f\nAutomatic merge failed; fix conflicts and then commit the result.\nA  n\n",
+      0
+    ],
+    ["[main ae37424] All of it\nae37424 All of it\n", 0]
+  ],
+  [
+    [
+      "Initialized empty Git repository in /home/you/q/.git/\nOn branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tREADME.md\n\tsrc/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    [
+      "On branch main\n\nNo commits yet\n\nChanges to be committed:\n  (use \"git rm --cached <file>...\" to unstage)\n\tnew file:   src/a.txt\n\tnew file:   src/deep/b.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tREADME.md\n\n",
+      0
+    ],
+    ["A  src/a.txt\nA  src/deep/b.txt\n?? README.md\n", 0],
+    [
+      "[main (root-commit) 1dc91d8] Sources\n 2 files changed, 2 insertions(+)\n create mode 100644 src/a.txt\n create mode 100644 src/deep/b.txt\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tREADME.md\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    [
+      "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t../README.md\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    ["A  ../README.md\n", 0],
+    ["[main 6deda6a] Readme\n 1 file changed, 1 insertion(+)\n create mode 100644 README.md\n", 0],
+    [
+      "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\trenamed:    src/a.txt -> src/z.txt\n\n",
+      0
+    ],
+    ["R  src/a.txt -> src/z.txt\n", 0],
+    [
+      "[main 3eb3857] Move\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename src/{a.txt => z.txt} (100%)\ncommit 3eb3857e8ebdbc5afa784c01b6661336d24a3231\nAuthor: you <you@tower.example>\nDate:   Thu Dec 31 00:42:36 2026 +0000\n\n    Move\n\n src/{a.txt => z.txt} | 0\n 1 file changed, 0 insertions(+), 0 deletions(-)\n",
+      0
+    ],
+    [
+      "On branch main\nChanges not staged for commit:\n  (use \"git add/rm <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tdeleted:    src/deep/b.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+      0
+    ],
+    [
+      "[main 5949f48] Gone\n 1 file changed, 1 deletion(-)\n delete mode 100644 src/deep/b.txt\ndeep\nz.txt\n",
+      0
+    ],
+    ["5949f48 Gone\n src/deep/b.txt | 1 -\n 1 file changed, 1 deletion(-)\n", 0],
+    ["b\n?? src/deep/\n", 0],
+    ["b\n", 0],
+    ["fatal: path 'nope' does not exist in 'HEAD'\n", 128],
+    [
+      " src/deep/b.txt       | 1 -\n src/{a.txt => z.txt} | 0\n 2 files changed, 1 deletion(-)\n",
+      0
+    ],
+    ["5949f48 Gone\n1dc91d8 Sources\n", 0],
+    [
+      "fatal: ambiguous argument 'nope': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+      128
+    ],
+    [
+      "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.gitignore\n\tkeep.log\n\tsrc/deep/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+      0
+    ],
+    [
+      "The following paths are ignored by one of your .gitignore files:\na.log\nhint: Use -f if you really want to add them.\nhint: Turn this message off by running\nhint: \"git config advice.addIgnoredFile false\"\n",
+      1
+    ],
+    ["a.log\nbuild/x\n", 0],
+    ["A  .gitignore\nA  keep.log\nA  src/deep/b.txt\n", 0],
+    [
+      "[main 6c28c98] log\n 1 file changed, 1 insertion(+)\n create mode 100644 a.log\nrm 'a.log'\nOn branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tdeleted:    a.log\n\n",
+      0
+    ],
+    [
+      "a.log\n[main 0cf951e] Not the log\n 1 file changed, 1 deletion(-)\n delete mode 100644 a.log\n",
+      0
+    ],
+    ["rm 'README.md'\nD  README.md\n", 0],
+    ["README.md\na.log\nbuild\nkeep.log\nsrc\n", 0],
+    ["fatal: pathspec 'nope' did not match any files\n", 128],
+    ["fatal: bad source, source=nope, destination=x\n", 128],
+    ["Would remove loose\nRemoving loose\nREADME.md\na.log\nbuild\nkeep.log\nsrc\n", 0],
+    ["error: pathspec 'nope' did not match any file(s) known to git\n", 1],
+    ["fatal: invalid reference: nope\n", 128],
+    ["HEAD is now at 6c28c98 log\n", 0],
+    ["* (HEAD detached at 6c28c98)\n  main\n", 0],
+    ["Previous HEAD position was 6c28c98 log\nSwitched to branch 'main'\n", 0],
+    [
+      "fatal: a branch is expected, got tag 'v1'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.\n",
+      128
+    ],
+    ["HEAD is now at 0cf951e Not the log\n", 0],
+    ["[detached HEAD 0d9c16f] Lost?\n 1 file changed, 1 insertion(+)\n create mode 100644 q\n", 0],
+    [
+      "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  0d9c16f Lost?\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 0d9c16f\n\nSwitched to branch 'main'\n",
+      0
+    ],
+    ["", 0],
+    ["0d9c16f Lost?\n", 0],
+    [
+      "error: the branch 'saved' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D saved'\n",
+      1
+    ],
+    ["Deleted branch saved (was 0d9c16f).\n", 0]
+  ]
+]

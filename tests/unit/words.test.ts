@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadSql, newDatabase, query } from '../../src/engine/sql';
 import { games } from '../../src/games';
-import { address } from '../../src/games/networking/drawings';
+import { address } from '../../src/games/net/drawings';
 import { joinGroups, takeApart } from '../../src/games/regex/drawings';
 import { clauses, drawQuery } from '../../src/games/sql/drawings';
 import { hotel } from '../../src/games/sql/hotel';

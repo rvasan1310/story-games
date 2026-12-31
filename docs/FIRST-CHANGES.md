@@ -49,7 +49,7 @@ _You learn: functions, and how the terminal finds a command._
 
 ### 8. Change a song
 
-In `src/engine/songs.ts`, change `stepLength` for one game. Then change some notes. 60 is middle C.
+In `src/engine/music/songs.ts`, change `stepLength` for one game. Then change some notes. 60 is middle C.
 _You learn: that music is mostly numbers._
 
 ### 9. Make another game's pictures react

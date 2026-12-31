@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { GAME_IDS } from '../../src/engine/state';
 import { games } from '../../src/games';
-import { why } from '../../src/games/why';
+import { why } from '../../src/games/shared/why';
 
 it('every game says what it is good for, in few words', () => {
   expect(Object.keys(why).sort()).toEqual([...GAME_IDS].sort());

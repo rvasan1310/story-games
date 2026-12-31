@@ -1,5 +1,5 @@
 /** Something Is Loose: the cybersecurity game. */
-import { diffLines } from '../../engine/git';
+import { diffLines } from '../../engine/git/compare';
 import { say, tip } from '../../engine/print';
 import { sha256 } from '../../engine/sha256';
 import {

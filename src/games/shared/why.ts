@@ -256,4 +256,32 @@ export const why: Record<string, Why> = {
       'Forms, search tools and code editors all use patterns that somebody built like this, piece by piece.',
     ],
   },
+  git2: {
+    title: 'How do people work on one project together?',
+    what: 'Everybody has a full copy. You send your commits to a shared place, and get the ones from the others.',
+    who: 'Every team that writes software, on GitHub, GitLab or something like it. Writers and scientists use it too.',
+    after:
+      'join a project on GitHub, work on a branch, ask for a review, and solve a conflict without panic.',
+    chapters: [
+      'Your first day in a new team. You clone the project, look at who did what, and send your first small change.',
+      'Your push is rejected, because somebody was faster. This happens every day, and it takes one minute.',
+      'Most teams never write in main directly. They make a branch and a pull request, and somebody else reads it.',
+      'Somebody put a password in a public project. Robots find it within minutes. Now you know what to do first.',
+      'Four people, three branches, and one report that has to be ready at ten. A normal morning in a team.',
+    ],
+  },
+  git3: {
+    title: 'What do you do when Git goes wrong?',
+    what: 'Git keeps nearly everything, even what looks deleted. These commands find it, repair it, and make it tidy.',
+    who: 'The person in the team that everybody asks for help. That is a good person to be.',
+    after:
+      'undo nearly any mistake, get lost work back, clean up your commits, and find the one that broke something.',
+    chapters: [
+      'A typo in a message, a file that you forgot, three commits called "wip". You repair it before anybody sees it.',
+      'You did a hard reset, and a day of work is gone. It is not. You find it in the reflog and bring it back.',
+      'Your branch is a week old and full of small repairs. You make it tidy before the others have to read it.',
+      'It worked last month, and there are three hundred commits since then. Git finds the bad one in nine tests.',
+      'A repair has to go live tonight, without the ten unfinished things around it. Pick one commit, tag it, send it.',
+    ],
+  },
 };

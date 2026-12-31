@@ -3,12 +3,11 @@
  *
  * The big idea is the same as real Git: a commit is a snapshot of every file plus a link to the
  * commit before it. A branch is only a name that points at a commit.
- * tests/unit/git.test.ts runs the same commands through real Git and compares the results.
+ * tests/unit/git-small.test.ts runs the same commands through real Git and compares the results.
  */
-import { fail } from './shell';
+import { fail } from '../shell';
+import { diffLines, type Snapshot } from './compare';
 
-/** Every file and its text, at one moment. */
-export type Snapshot = Record<string, string>;
 export interface Commit {
   id: string;
   message: string;
@@ -97,31 +96,6 @@ export function historyOf(repo: Repo, id = repo.branches[repo.head]): Commit[] {
 }
 
 /* ---------- comparing ---------- */
-
-/** Lines that are the same, added (+) or removed (-) between two texts. */
-export function diffLines(before = '', after = ''): string[] {
-  const a = before ? before.split('\n') : [];
-  const b = after ? after.split('\n') : [];
-  // The longest list of lines both texts share, in order.
-  const common = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--)
-    for (let j = b.length - 1; j >= 0; j--)
-      common[i][j] =
-        a[i] === b[j] ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
-  const lines: string[] = [];
-  let i = 0;
-  let j = 0;
-  while (i < a.length || j < b.length) {
-    if (i < a.length && j < b.length && a[i] === b[j]) {
-      lines.push(' ' + a[i]);
-      i++;
-      j++;
-    } else if (i < a.length && (j >= b.length || common[i + 1][j] >= common[i][j + 1]))
-      lines.push('-' + a[i++]);
-    else lines.push('+' + b[j++]);
-  }
-  return lines;
-}
 
 export const changedFiles = (from: Snapshot, to: Snapshot) =>
   [...new Set([...Object.keys(from), ...Object.keys(to)])]

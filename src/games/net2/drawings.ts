@@ -2,7 +2,7 @@
 import { common, flow, node, page, row, rowsOf, shut, word } from '../../engine/draw';
 import { arrow, b } from '../../engine/show';
 import type { Draw } from '../../types';
-import { address, directions } from '../networking/drawings';
+import { address, directions } from '../net/drawings';
 
 const field = (text: string, name: string) =>
   text.match(new RegExp(`${name}:\\s+(\\S+)`))?.[1] || '';

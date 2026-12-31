@@ -12,7 +12,7 @@ const PICKS = [
 
 const GAMES = (
   process.env.GAMES ||
-  'linux,python,net,git,sql,cyber,cyber2,net2,linux2,linux3,linux4,cloud,docker,regex,cyber3,python2,python4,python3'
+  'linux,python,net,git,sql,cyber,cyber2,net2,linux2,linux3,linux4,git2,git3,cloud,docker,regex,cyber3,python2,python4,python3'
 ).split(',');
 
 /** Endings the player reaches by typing: [chapter, goal phrase, answers]. */
@@ -64,7 +64,9 @@ for (const id of GAMES) {
       for (const picks of PICKS) await playChapter(page, n, picks);
     for (const [n, script] of TYPED[id] || []) await playChapter(page, n, [0], script);
     await page.click('#back');
-    const missing = await page.locator('#list li:not(.got)').count();
+    // Every chapter says, for example, "3 of 3 endings found".
+    const counts = await page.locator('#list li:not(.got)').allInnerTexts();
+    const missing = counts.filter((text) => !/^(\d+) of \1 /.test(text)).length;
     await page
       .locator('#sheet details')
       .evaluateAll((all) => all.forEach((d: any) => (d.open = true)));

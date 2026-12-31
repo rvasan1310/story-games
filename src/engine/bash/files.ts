@@ -17,6 +17,8 @@ export interface Node {
   size?: number;
   /** What is inside an archive: names with a / between folders. */
   pack?: { kind: 'tar' | 'zip' | 'gz'; files: [string, Node][] };
+  /** Only for .git: everything that Git remembers about the folder around it. */
+  repo?: any;
   /** A program that is written in TypeScript, and not in bash. */
   program?: string;
 }

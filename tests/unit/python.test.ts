@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runPython } from '../../src/engine/python';
-import answers from './python-answers.json';
+import answers from './real/python-answers.json';
 
 interface Answer {
   code: string;
@@ -11,7 +11,7 @@ interface Answer {
   after?: Record<string, string>;
 }
 
-/** python-answers.json holds small programs and what real Python 3 did with them: see real-python.py. */
+/** python-answers.json holds small programs and what real Python 3 did with them: see real/python.py. */
 describe('our Python gives the same answers as real Python', () => {
   for (const { code, out, error, input, files, after } of answers as Answer[])
     it(code.split('\n')[0].slice(0, 60) || 'blank first line', () => {

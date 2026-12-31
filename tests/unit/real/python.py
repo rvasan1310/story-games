@@ -1,6 +1,6 @@
 """Runs small programs in real Python 3 and writes down what they did, in python-answers.json.
 
-    python3 tests/unit/real-python.py < programs.json
+    python3 tests/unit/real/python.py < programs.json
 
 `programs.json` is a list of {"code": ..., "input": [...], "files": {...}}. Only new ones are added.
 """

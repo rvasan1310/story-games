@@ -41,12 +41,15 @@ A chapter is one entry in a game's `chapters.ts`. This is a complete, very small
 
 The dashboard shows every chapter in the file, so a sixth one appears by itself.
 
-## Linux part 3 and 4 are a little different
+## Linux part 3 and 4, and Git part 2 and 3, are a little different
 
 They have a real small bash under them, so a chapter has `computer()` and not `files`: it gives back every file
 on the computer, and its programs, services and disks. Look at `src/games/linux3/computer.ts`.
 A task is written with `task(goal, hint, learn, check, onPass)`. Let `check` look at **what happened** on the
 computer, and not at what was typed. Then every way that works in real life works here too.
+
+The Git parts build their histories with `past()` from `src/engine/git/past.ts`: a list of who, the message, and what changed.
+See `src/games/git2/story.ts`. After every task you can ask `repo()` and `theHub()` what is in them now.
 
 ## Rules that keep it working
 
@@ -86,15 +89,16 @@ chapters are coming. Take the line out when the last chapter is done.
 1. Copy a folder in `src/games/` that works like yours: `git` for a terminal, `sql` for a code editor.
 2. Give it a new `id`, and add that id to `GAME_IDS` in `src/engine/state.ts`.
 3. Add it to `src/games/index.ts`.
-4. Add a song with the same id in `src/engine/songs.ts`.
-5. Add the id to `GAMES` in `tests/play/games.spec.ts`, and let the robot play it.
+4. Add a song with the same id in `src/engine/music/songs.ts`.
+5. Add colours for it to `src/styles/themes.css`.
+6. Add the id to `GAMES` in `tests/play/games.spec.ts`, `moves.spec.ts` and `show.spec.ts`, and let the robot play it.
 
 ## Say what it is good for
 
-Open `src/games/why.ts`. It has the "What is this?" text of every game, and one "In real life" line for each chapter.
+Open `src/games/shared/why.ts`. It has the "What is this?" text of every game, and one "In real life" line for each chapter.
 If your chapter teaches something new, change that line, so that players know when they would use it.
 
-Then open `src/games/examples.ts`. Everything in your game's `glossary` needs a line there: something to type, what it does,
+Then open `src/games/shared/examples.ts`. Everything in your game's `glossary` needs a line there: something to type, what it does,
 and when you would use it. Players see it when they tap that line in the cheat sheet. `npm test` tells you if one is missing.
 
 ## The Python course
@@ -109,7 +113,7 @@ It has four parts, in this order: `python` (the basics), `python2` (real program
 - **Checks** are in `src/games/python/checks.ts`. Try the player's code with other values too, so that nobody passes by typing the
   answer.
 - **Our Python** is `src/engine/python.ts`. If you need something new in it, add a small program to
-  `tests/unit/python-answers.json` with `real-python.py`. It writes down what real Python does, and `npm test` compares.
+  `tests/unit/real/python-answers.json` with `tests/unit/real/python.py`. It writes down what real Python does, and `npm test` compares.
 
 ## Words and drawings
 

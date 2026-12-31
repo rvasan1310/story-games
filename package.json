@@ -1,7 +1,10 @@
 {
   "name": "story-games",
   "version": "1.0.0",
-  "description": "Story games that teach Linux, Python, networking, Git, SQL and cybersecurity",
+  "author": "Ram Vasani",
+  "homepage": "https://typethestory.com",
+  "license": "UNLICENSED",
+  "description": "Story games that teach Linux, Python, Git, networking, cybersecurity, SQL, cloud, Docker and regex",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

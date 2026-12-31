@@ -1,6 +1,6 @@
 /**
  * A very small part of bash: variables, `for` loops, and scripts with one command on each line.
- * tests/unit/first-winter.test.ts runs the same scripts in the real bash and compares.
+ * tests/unit/linux2.test.ts runs the same scripts in the real bash and compares.
  */
 import { builtins, fail, tokens } from '../../engine/shell';
 import { game } from '../../engine/state';

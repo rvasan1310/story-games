@@ -1,8 +1,8 @@
 /** The front page (pick a subject) and each game's own dashboard. */
 import { byId, escapeHtml } from '../engine/dom';
 import { sync } from '../engine/music';
-import { why } from '../games/why';
-import { examples } from '../games/examples';
+import { why } from '../games/shared/why';
+import { examples } from '../games/shared/examples';
 import { allSaves, game, resetSave, save, setGame, writeSave } from '../engine/state';
 import { play, stopClock } from '../engine/story';
 import { games } from '../games';

@@ -1,6 +1,6 @@
 /** What the commands of One Night, Twice do. They stay small, so that the history behind them is in sight. */
 import { cards, flow, node, page, paper, row, rowsOf, word } from '../../engine/draw';
-import { historyOf, type Repo } from '../../engine/git';
+import { historyOf, type Repo } from '../../engine/git/small';
 import { arrow, b } from '../../engine/show';
 import { state } from '../../engine/state';
 import type { Draw } from '../../types';

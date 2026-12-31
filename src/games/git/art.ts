@@ -1,6 +1,6 @@
 /** Pictures for One Night, Twice. The scene is a live drawing of the player's own Git history. */
 import { escapeHtml, wideScreen } from '../../engine/dom';
-import { changedFiles, headFiles, type Repo } from '../../engine/git';
+import { changedFiles, headFiles, type Repo } from '../../engine/git/small';
 import { state } from '../../engine/state';
 
 const LANES = ['var(--glow)', '#8ec8ff', '#ffd98a', '#a7e3a1'];

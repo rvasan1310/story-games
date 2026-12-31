@@ -3,7 +3,9 @@ import { openGame, playChapter } from './helpers';
 
 /** Everything that the player types shows what it does, in every chapter of these games. */
 const GAMES =
-  'linux,linux2,linux3,linux4,net,net2,git,sql,cyber,cyber2,cyber3,cloud,docker,regex'.split(',');
+  'linux,linux2,linux3,linux4,git2,git3,net,net2,git,sql,cyber,cyber2,cyber3,cloud,docker,regex'.split(
+    ',',
+  );
 /** These end their chapter, so the ending takes the place of the drawing. */
 const LAST = ['./plan.sh'];
 /** The start of commands that need no drawing, because they show nothing new. */

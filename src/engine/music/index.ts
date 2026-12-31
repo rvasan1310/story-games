@@ -1,8 +1,8 @@
 /** Plays the soundtrack and the small beeps. The songs themselves are in songs.ts. */
-import { byId } from './dom';
+import { byId } from '../dom';
 import { mixer } from './sound-kit';
 import { songs } from './songs';
-import { allSaves, game, replaying, state, writeSave } from './state';
+import { allSaves, game, replaying, state, writeSave } from '../state';
 
 let audio: AudioContext | null = null;
 let playing: any = null;

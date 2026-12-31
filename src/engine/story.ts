@@ -6,7 +6,7 @@
  *          -> passTask() -> nextStep() -> ... -> finish('ending')
  */
 import { hideCommand } from './show';
-import { why } from '../games/why';
+import { why } from '../games/shared/why';
 import { byId, escapeHtml } from './dom';
 import { sync } from './music';
 import { beep } from './music';

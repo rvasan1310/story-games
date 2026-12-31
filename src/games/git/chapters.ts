@@ -3,7 +3,8 @@
  *
  * `past` builds the history a chapter starts with. Files on the desk are plain text.
  */
-import { addCommit, findCommit, newRepo, type Repo, type Snapshot } from '../../engine/git';
+import type { Snapshot } from '../../engine/git/compare';
+import { addCommit, findCommit, newRepo, type Repo } from '../../engine/git/small';
 import { changeMeter, chip, output, say, speaker, tip } from '../../engine/print';
 import { state } from '../../engine/state';
 import { finish } from '../../engine/story';

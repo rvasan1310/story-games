@@ -2,28 +2,28 @@
 
 Story games that teach real tech skills. Play them at [typethestory.com](https://typethestory.com).
 
-Nine browser games, and a part 2 for three of them. Each one has five chapters, choices that matter, several endings and its own music.
+Nine subjects, 20 stories and 100 chapters. Players type real commands and real code. Every chapter has choices that matter and several endings, and every story has a quiz, a cheat sheet and music.
 
-| Learn                 | Story                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Linux                 | **Wake up, Pod 7**: escape a dying spaceship from its last working terminal                                  |
-| Python                | **Pip and the Storm**: relight a lighthouse with a robot that only understands Python                        |
-| Networking            | **The City Goes Dark**: get a hospital back online at 2 a.m.                                                 |
-| Git                   | **One Night, Twice**: save, split and rewind a night that keeps changing                                     |
-| SQL                   | **The Guest in 313**: find out who is staying in a room that does not exist                                  |
-| Cybersecurity         | **Something Is Loose**: stop an attack on a zoo before the gates open                                        |
-| Cybersecurity, part 2 | **The Night Shift**: sort real alarms from false ones and follow a thief through the logs                    |
-| Networking, part 2    | **Ten Thousand Phones**: keep a festival online with DHCP, subnets and NAT                                   |
-| Linux, part 2         | **First Winter**: permissions, `sudo`, services, scripts and schedules on a frozen planet                    |
-| Linux, part 3         | **The Station Under the Ice**: files, manuals, `nano`, `vim`, `grep`, `sed`, `awk`, variables and errors     |
-| Linux, part 4         | **The Line to the Valley**: slow computers, full disks, `apt`, `tar`, `ssh`, `rsync` and scripts that decide |
-| Cloud                 | **The Lemon Cake Incident**: move a famous bakery to AWS before the laptop burns down                        |
-| Docker                | **The Elephant in the Box**: pack a small circus into boxes that run on any computer                         |
-| Regex                 | **The Room of Lost Letters**: search four million letters for one person, with patterns that really run      |
+| Learn             | Stories, in order                                                                                                                                                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Linux**         | **Wake up, Pod 7**: escape a dying spaceship from its last terminal<br>**First Winter**: permissions, services and scripts on a frozen planet<br>**The Station Under the Ice**: `nano`, `vim`, `grep`, `sed`, `awk`, pipes and variables<br>**The Line to the Valley**: slow computers, full disks, `apt`, `ssh`, `rsync` and scripts that decide |
+| **Python**        | **Pip and the Storm**: relight a lighthouse with a robot that only understands Python<br>**The Keeper's Logbook**: files, errors and real programs<br>**The Long Week**: thinking in steps<br>**Thirty Lighthouses**: classes and objects                                                                                                         |
+| **Git**           | **One Night, Twice**: save, split and rewind a night that keeps changing<br>**A New Boat Every Morning**: `clone`, `push`, `pull`, conflicts, pull requests and secrets<br>**The Missing Hour**: `reset`, `reflog`, `rebase`, `bisect` and `cherry-pick`                                                                                          |
+| **Networking**    | **The City Goes Dark**: get a hospital back online at 2 a.m.<br>**Ten Thousand Phones**: keep a festival online with DHCP, subnets and NAT                                                                                                                                                                                                        |
+| **Cybersecurity** | **Something Is Loose**: stop an attack on a zoo before the gates open<br>**The Night Shift**: sort real alarms from false ones, and follow a thief through the logs<br>**The Inspector**: signatures, weak spots, firewalls and proof                                                                                                             |
+| **SQL**           | **The Guest in 313**: find out who is staying in a room that does not exist                                                                                                                                                                                                                                                                       |
+| **Cloud**         | **The Lemon Cake Incident**: move a famous bakery to AWS before the laptop burns down                                                                                                                                                                                                                                                             |
+| **Docker**        | **The Elephant in the Box**: pack a small circus into boxes that run on any computer                                                                                                                                                                                                                                                              |
+| **Regex**         | **The Room of Lost Letters**: search four million letters for one person                                                                                                                                                                                                                                                                          |
 
-Every game also has a **Review** quiz on everything you have learned so far.
+There are no accounts. Progress is saved in the player's own browser, and can move to another device with a code. Cloudflare counts visits to the site, without cookies.
 
-No accounts, no server and no tracking. Progress is saved in the player's own browser.
+## What is interesting about the code
+
+- **Our own Git, bash and Python**, small enough to run in a browser. They are compared with the real programs: 474 lines for Git, 376 for bash, and a set of small programs for Python. See `tests/unit/real`.
+- **A saved game is a list of what you typed.** Coming back replays it, so there is no big state to save. See `src/engine/story.ts`.
+- **A robot plays every chapter to every ending**, using only the hints that a stuck player would get. See `tests/play/games.spec.ts`.
+- **No framework.** Every picture is an SVG that the code draws from the state of the game.
 
 ## Run it on your computer
 
@@ -38,26 +38,22 @@ Leave `npm run dev` running. When you save a file, the page updates by itself. P
 
 ## The other commands
 
-| Command             | What it does                                                            |
-| ------------------- | ----------------------------------------------------------------------- |
-| `npm run check`     | TypeScript looks for mistakes without running anything                  |
-| `npm test`          | Quick tests: is our Python like real Python, and our Git like real Git? |
-| `npm run test:play` | Plays every game to every ending in a real browser. Takes a few minutes |
-| `npm run build`     | Makes the finished site in the `dist` folder                            |
-| `npm run preview`   | Shows you that finished site                                            |
-| `npm run format`    | Tidies up the code                                                      |
+| Command             | What it does                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `npm run check`     | TypeScript looks for mistakes without running anything                                    |
+| `npm test`          | Quick tests: is our Python like real Python, and our Git like real Git? Takes ten seconds |
+| `npm run test:play` | Plays every game to every ending in a real browser. Takes about 20 minutes                |
+| `npm run build`     | Makes the finished site in the `dist` folder                                              |
+| `npm run preview`   | Shows you that finished site                                                              |
+| `npm run format`    | Tidies up the code                                                                        |
 
 Before your first `npm run test:play`, run `npx playwright install chromium`.
 
-## Put it online (free, on Cloudflare Pages)
+## How it goes online
 
-1. Push this folder to a GitHub repository.
-2. In Cloudflare: **Workers & Pages > Create application > Pages > Connect to Git**, and choose the repository.
-3. Use these settings:
-   - Framework preset: **None**
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. Click deploy. From now on, every push to `main` updates the site.
+The site runs on Cloudflare Workers. Every push to `main` builds it (`npm run build`) and puts the `dist` folder online, in about a minute. GitHub Actions runs all tests at the same time.
+
+Work on a branch, and only merge into `main` what you want people to see.
 
 ## Where to go next
 
@@ -68,8 +64,10 @@ Before your first `npm run test:play`, run `npx playwright install chromium`.
 ## Built with
 
 TypeScript, Vite, SVG and the Web Audio API. SQL runs on [sql.js](https://sql.js.org) (SQLite, MIT licence).
-Tests use Vitest and Playwright. Fonts are JetBrains Mono and Saira Condensed (SIL Open Font License).
+Tests use Vitest and Playwright. Fonts are Saira Condensed, Atkinson Hyperlegible Next and JetBrains Mono (SIL Open Font License).
 
 The cloud game teaches AWS commands, but it is not made by or connected to Amazon. The same goes for the Docker game and Docker, Inc.
 
 Much of the code and story was written with Claude, an AI model made by Anthropic.
+
+© 2026 Ram Vasani. All rights reserved.

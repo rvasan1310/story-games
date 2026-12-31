@@ -1,6 +1,6 @@
-/** An empty Linux computer for the tests, like the one that real-bash.py uses. */
-import { bashState } from '../../src/engine/bash';
-import { dir, text } from '../../src/engine/bash/files';
+/** An empty Linux computer for the tests, like the one that real/bash.py uses. */
+import { bashState } from '../../../src/engine/bash';
+import { dir, text } from '../../../src/engine/bash/files';
 
 export const computer = () =>
   bashState(

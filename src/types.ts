@@ -41,8 +41,8 @@ export interface Task {
   wrong?: (rows: number) => string;
   /** SQL: the player writes the ending. */
   final?: boolean;
-  /** Linux 3 and 4: what a good file looks like, for a task that opens an editor. */
-  fill?: string;
+  /** Terminal games: what a good file looks like, for a task that opens an editor. */
+  fill?: string | (() => string);
   /** Regex: the lines to search. The parts that should be found are marked: '«14» Lantern Street' */
   tray?: string[];
   /** Regex: a second tray, shown only if the first one is right. It catches lucky patterns. */
@@ -194,6 +194,10 @@ export interface Game {
   forget?: Record<number, string[]>;
   /** Extra terminal commands for games that use the shared shell. */
   commands?: Record<string, (args: string[], stdin?: string) => string>;
+  /** Terminal games: how many minutes every line takes in the story. */
+  clock?: number;
+  /** Terminal games: a friendly sentence about an error, if this game knows one. */
+  explain?: (error: string) => string | undefined;
   /** What happens on sudo or rm. */
   onForbidden?: (command: string) => void;
   /** Loads anything big before the first chapter, such as the SQL engine. */

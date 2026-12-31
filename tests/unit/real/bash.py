@@ -1,6 +1,6 @@
 """Runs every line of bash-lines.json in the real bash, as a normal user in an empty folder.
 
-    sudo useradd -m you && sudo python3 tests/unit/real-bash.py
+    sudo useradd -m you && sudo python3 tests/unit/real/bash.py
 
 It writes bash-answers.json. bash.test.ts then compares our own small bash with it.
 """

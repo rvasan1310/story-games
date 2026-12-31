@@ -215,3 +215,34 @@
   --ink: #1f2a16;
   --soft: #4c5c3a;
 }
+
+/* A museum in the evening. */
+.gallery {
+  color-scheme: light;
+  --alarm: #a52716;
+  --bg: #f7f1e4;
+  --deep: #eadfc8;
+  --mid: #c9b48c;
+  --lit: #927a52;
+  --glow: #8c2f2b;
+  --second: #2f6470;
+  --third: #6d4f86;
+  --wall: #d5c3b4;
+  --ink: #2a2018;
+  --soft: #5d4b39;
+}
+
+/* The top of the tower, in the snow, before it gets light. */
+.belfry {
+  --alarm: #ff8f7a;
+  --bg: #141a2c;
+  --deep: #1d2540;
+  --mid: #36416a;
+  --lit: #6f7cab;
+  --glow: #ffc56b;
+  --second: #8fd0d8;
+  --third: #d9a5e0;
+  --wall: #232c4c;
+  --ink: #f4f1ea;
+  --soft: #b9c0dc;
+}

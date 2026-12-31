@@ -1,7 +1,7 @@
 /**
  * The extra commands of the night shift.
  *
- * cut, uniq and sort copy the real Linux ones, and tests/unit/night-shift.test.ts compares them.
+ * cut, uniq and sort copy the real Linux ones, and tests/unit/cyber2.test.ts compares them.
  * `alerts`, `close`, `raise` and `restore` belong to the zoo's own (made up) alarm system.
  */
 import { fail, find } from '../../engine/shell';

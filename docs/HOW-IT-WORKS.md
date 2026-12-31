@@ -7,43 +7,51 @@ index.html            the empty page: a front page, a dashboard and a playing sc
 src/
   main.ts             starts everything
   types.ts            the shape of a Game, a Chapter, a Task and a Choice
-  engine/             things every game shares
+  engine/             what every game shares
     state.ts            what is happening now, and what we save
     story.ts            chapters, steps, choices and endings
     print.ts            writes text into the story window
-    shell.ts            the pretend Linux terminal
-    python.ts           the small Python
-    git.ts              the small Git
-    sql.ts              runs real SQLite
+    show.ts, draw.ts    the small drawing of what a command does
     save-code.ts        turns progress into a code, and back
     command-check.ts    checks typed commands in the review quizzes
-    sha256.ts           makes fingerprints of text
-    music.ts            starts and stops the music
-    songs.ts            the songs
-    sound-kit.ts        the instruments
-  ui/                 things you can see and click
+    shell.ts            the simple terminal of most part 1 games
+    python.ts           our Python
+    sql.ts              runs real SQLite
+    bash/               our bash: Linux part 3 and 4, and under Git part 2 and 3
+    git/                our Git
+    music/              the songs, and the instruments that play them
+  ui/                 what you can see and click
+    dashboard.ts        the front page and each game's dashboard
     screen.ts           draws the playing screen
     input.ts            the command line, the code editor and the quick buttons
-    dashboard.ts        the front page and each game's dashboard
+    editor.ts           nano and vim
     review.ts           runs the review quiz
     transfer.ts         the window for save codes
-  games/              one folder per game
+  games/              one folder for each game. The name of the folder is its id
+    index.ts            all games, in order
+    shared/             moving.ts (people, fish, steam), why.ts and examples.ts
     git/
-      index.ts            the game's settings, and what happens when you type
+      index.ts            the settings of the game
       chapters.ts         the story
       art.ts              the pictures
-      review.ts           the review questions
-  styles/             colours and layout
+      words.ts            the words that it explains
+      review.ts           the quiz
+  styles/             one file for each part of the screen. themes.css has the colours
 tests/
-  unit/               quick tests of the engines
-  play/               a robot that plays every game in a browser
+  unit/               quick tests
+    real/               what the real bash, Git and Python answered, and the scripts that asked them
+    helpers/            things that several tests use
+  play/               a robot that plays in a real browser
 ```
+
+Some games have more files, if there is more to say. A computer that a chapter begins with is in `computer.ts` or `story.ts`,
+and evidence for a crime is in `evidence.ts`. Each one says what it is for in its first line.
 
 ## What happens when you press Enter
 
 1. `ui/input.ts` takes your text and calls **`act()`** in `engine/story.ts`.
 2. `act()` writes it in the **log** and gives it to the game's own **`run()`**.
-3. `run()` carries it out. A terminal game uses `shell.ts`, and Python uses `python.ts`.
+3. `run()` carries it out. A terminal game uses `shell.ts` or `bash/`, and Python uses `python.ts`.
 4. The current **task** has a `check`. If it says yes, **`passTask()`** moves the story on.
 5. **`refresh()`** redraws the screen, and the log is saved.
 
@@ -78,6 +86,17 @@ halfway, because it only takes a few minutes.
 
 **To add a question**, copy one in that game's `review.ts`, give it a new `id`, and run `npm test`.
 
+## Real Git, and ours
+
+`src/engine/git/index.ts` says what each file does. The history of a project is an object on its `.git` folder, so `cp`, `cd`,
+`nano` and `git` all see the same files. `tests/unit/real/git-lines.json` has the lines that we compare. To add some:
+
+1. Add your lines to a group in `git-lines.json`.
+2. Run `sudo python3 tests/unit/real/git.py` on Linux. It types them into the real Git, and writes down the answers.
+3. Run `npm test`. It shows every line where ours says something else.
+
+The codes of commits are different from the real ones, but always the same for the same story. A saved game needs that.
+
 ## The Linux game is a bit different
 
 It was built first. Its chapters react to events (`on: { read() {...} }`) instead of using a list of
@@ -85,16 +104,17 @@ steps. Moving it to `steps` would be a very good advanced project.
 
 ## What is real and what is not
 
-|                                                |                                                                                                                                                 |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| SQL                                            | Real SQLite                                                                                                                                     |
-| Python                                         | Our own small version. The tests compare it with real Python 3                                                                                  |
-| Git                                            | Our own small version. The tests run the same commands in real Git                                                                              |
-| Hashes                                         | Real SHA-256                                                                                                                                    |
-| `cut`, `sort` and `uniq` in The Night Shift    | Our own. The tests compare them with real Linux                                                                                                 |
-| Permissions, loops and scripts in First Winter | Our own. The tests compare them with real `chmod` and `bash`                                                                                    |
-| The whole terminal in Linux part 3 and 4       | Our own small bash, in `src/engine/bash`. `tests/unit/real-bash.py` runs hundreds of lines in the real bash, and the tests compare every answer |
-| Regex                                          | Real. The browser's own regex engine, on one line of text at a time                                                                             |
-| Docker                                         | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile                                       |
-| Cloud                                          | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected                                                  |
-| Linux, networking, security tools              | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                                                             |
+|                                             |                                                                                                                                                                                     |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SQL                                         | Real SQLite                                                                                                                                                                         |
+| Python                                      | Our own small version. The tests compare it with real Python 3                                                                                                                      |
+| Git, part 1                                 | Our own simple version. The tests run the same commands in real Git                                                                                                                 |
+| Git, part 2 and 3                           | Our own Git, in `src/engine/git`. 474 lines give the same answer as real Git 2.43. The hub is pretend, and so are the pull requests: `gh` is a copy of the real one from its manual |
+| Hashes                                      | Real SHA-256                                                                                                                                                                        |
+| `cut`, `sort` and `uniq` in Cybersecurity 2 | Our own. The tests compare them with real Linux                                                                                                                                     |
+| Permissions, loops and scripts in Linux 2   | Our own. The tests compare them with real `chmod` and `bash`                                                                                                                        |
+| The whole terminal in Linux part 3 and 4    | Our own small bash, in `src/engine/bash`. `tests/unit/real/bash.py` runs hundreds of lines in the real bash, and the tests compare every answer                                     |
+| Regex                                       | Real. The browser's own regex engine, on one line of text at a time                                                                                                                 |
+| Docker                                      | Pretend, but it keeps real images, containers, volumes and a build cache, and really reads the Dockerfile                                                                           |
+| Cloud                                       | Pretend. The commands, options and most errors are the real AWS ones, but nothing is connected                                                                                      |
+| Linux, networking, security tools           | Pretend. They print what the real ones would, shortened. Nothing leaves the browser                                                                                                 |

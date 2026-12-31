@@ -27,6 +27,8 @@ export const GAME_IDS = [
   'python4',
   'linux3',
   'linux4',
+  'git2',
+  'git3',
 ];
 
 export const emptySave = (): GameSave => ({

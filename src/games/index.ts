@@ -6,12 +6,14 @@ import cyber2 from './cyber2';
 import cyber3 from './cyber3';
 import docker from './docker';
 import git from './git';
+import git2 from './git2';
+import git3 from './git3';
 import linux from './linux';
 import linux2 from './linux2';
 import linux3 from './linux3';
 import linux4 from './linux4';
 import net2 from './net2';
-import networking from './networking';
+import net from './net';
 import python from './python';
 import python2 from './python2';
 import python3 from './python3';
@@ -22,7 +24,7 @@ import sql from './sql';
 export const games: Record<string, Game> = {
   linux,
   python,
-  net: networking,
+  net,
   git,
   sql,
   cyber,
@@ -34,6 +36,8 @@ export const games: Record<string, Game> = {
   linux2,
   linux3,
   linux4,
+  git2,
+  git3,
   cyber3,
   // Parts go in this order. python4 came later, and saved games already used the name python3.
   python2,
